@@ -24,7 +24,7 @@ import { getLearningProgress } from '@/lib/learningStorage';
 import type { Catalog } from '@/lib/learningCatalog';
 import { LearningCards } from './LearningCards';
 import PondGreeting from './PondGreeting';
-import { Frog } from './Frog';
+import { CourseFrog } from './Frog';
 import StudyCalendar from './StudyCalendar';
 import StudyPlan from './StudyPlan';
 import { ArrowRight, BookmarkCheck, RotateCcw } from 'lucide-react';
@@ -272,7 +272,7 @@ export default function StudyOverview({
   const resume = (
     <section className="study-banner lesson-pick space-y-3">
       <div className="lesson-friend">
-        <Frog pose={(active ? active.id.startsWith('tango:') : suggestion.id === 'tango') ? 'listen' : 'read'} />
+        <CourseFrog id={active?.id ?? suggestion.id} />
       </div>
       <p className="eyebrow flex gap-2 items-center">
         <BookmarkCheck size={17} />

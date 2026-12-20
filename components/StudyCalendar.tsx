@@ -16,6 +16,7 @@ function summary(day?: StudyDay) {
     day.learned.length && `${day.learned.length} mục mới`,
     day.reviewed.length && `${day.reviewed.length} mục đã ôn`,
     day.lessons?.length && `${day.lessons.length} bài đã học`,
+    day.tree && 'Đã chăm cây',
   ].filter(Boolean).join(' · ');
 }
 

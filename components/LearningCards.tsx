@@ -3,31 +3,14 @@ import { progressPercent } from '@/lib/study';
 import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import {
-  ArrowRight,
-  Headphones,
-  MessagesSquare,
-  BookOpen,
-  Users,
-  Languages,
-  BookMarked,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getLearningProgress } from '@/lib/learningStorage';
-import { Frog } from './Frog';
+import { CourseFrog, Frog } from './Frog';
 import type { Catalog } from '@/lib/learningCatalog';
 import { canResume, courseSections, matchesLevel, resumable, studyLevel, type StudyData } from '@/lib/study';
 import { useStudyData } from './useStudy';
 import { StudyLevelPicker } from './StudyLevelPicker';
 import { PondHeader } from './PondGreeting';
-
-const icons: Record<string, typeof BookOpen> = {
-  tango: Headphones,
-  ono: MessagesSquare,
-  'verb-forms': BookOpen,
-  keigo: Users,
-  translation: Languages,
-  mimikara: BookMarked,
-};
 
 export function LearningCards({
   catalog,
@@ -79,7 +62,6 @@ export function LearningCards({
     return (
       <div className="grid gap-3 sm:grid-cols-2">
         {courses.map((c) => {
-          const Icon = icons[c.id];
           const count = Math.min(history[c.id] || 0, c.total);
           const session = sessions.find((s) =>
             s.id.startsWith((c.group === 'Ngữ pháp' ? 'grammar:' : '') + c.id + ':'),
@@ -88,8 +70,8 @@ export function LearningCards({
             <article className="catalog-card" data-course={c.id} key={c.href}>
               <Link href={c.href} className="block space-y-2">
                 <div className="flex items-center gap-3">
-                  <span className="lesson-number">
-                    <Icon size={20} />
+                  <span className="lesson-number course-mascot">
+                    <CourseFrog id={c.id} />
                   </span>
                   <div className="flex-1">
                     <h3 className="font-bold">{c.title}</h3>

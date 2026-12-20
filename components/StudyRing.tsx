@@ -1,9 +1,9 @@
 import { progressPercent } from '@/lib/study';
-import { Frog } from './Frog';
+import { CourseFrog, Frog } from './Frog';
 
-type Props = { done: number; total: number; unit: 'bài' | 'từ' };
+type Props = { done: number; total: number; unit: 'bài' | 'từ'; courseId?: string };
 
-export default function StudyRing({ done, total, unit }: Props) {
+export default function StudyRing({ done, total, unit, courseId }: Props) {
   const course = unit === 'bài';
   const percent = progressPercent(done, total);
   const fraction = total ? done / total : 0;
@@ -28,7 +28,7 @@ export default function StudyRing({ done, total, unit }: Props) {
           />
         )}
       </svg>
-      {course && <Frog pose={fraction === 1 ? 'cheer' : fraction > 0 ? 'read' : 'wave'} />}
+      {course && (fraction === 1 ? <Frog pose="cheer" /> : <CourseFrog id={courseId} />)}
       <strong>{percent}</strong>
     </div>
   );

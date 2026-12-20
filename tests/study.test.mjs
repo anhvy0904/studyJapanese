@@ -389,6 +389,101 @@ test('week starts Monday, streak survives midnight, repeated reviews count once'
   assert.equal(plan.week[0], '2026-12-07');
 });
 
+test('a seed only sprouts after both goals and duplicate items do not count', () => {
+  const { api, events } = setup();
+  const today = api.dayKey();
+  const garden = () => api.studyGarden(api.readStudy());
+  api.updateStudy(d => {
+    d.goals = { minutes: 2, items: 2, days: 5 };
+    d.days[today] = { seconds: 1200, learned: ['a'], reviewed: ['a'] };
+  });
+  assert.equal(garden().stage, 0);
+  assert.ok(!events.includes('garden-watered'));
+  api.updateStudy(d => { d.days[today].reviewed.push('b'); });
+  assert.equal(garden().stage, 1);
+  api.updateStudy(d => { d.days[today].seconds += 12000; });
+  assert.equal(garden().stage, 1);
+  assert.equal(garden().grown.length, 0);
+  assert.equal(events.filter(e => e === 'garden-watered').length, 1);
+});
+
+test('a failed save cannot trigger the watering animation', () => {
+  const { api, events, storage } = setup();
+  storage.setItem = () => { throw new Error('quota'); };
+  api.updateStudy(d => {
+    d.goals = { minutes: 1, items: 1, days: 5 };
+    d.days[api.dayKey()] = { seconds: 60, learned: ['a'], reviewed: [] };
+  });
+  assert.ok(events.includes('study-storage-error'));
+  assert.ok(!events.includes('garden-watered'));
+});
+
+test('the first care day fixes the species and later goal or seed edits preserve it', () => {
+  const { api } = setup();
+  const today = api.dayKey();
+  api.updateStudy(d => {
+    d.seed = 'cherry';
+    d.goals = { minutes: 1, items: 1, days: 5 };
+  });
+  assert.equal(api.studyPlan(api.readStudy()).hasHistory, false);
+  api.updateStudy(d => { d.days[today] = { seconds: 60, learned: [], reviewed: [] }; });
+  assert.equal(api.readStudy().days[today].tree, undefined);
+  api.recordStudyItem(item);
+  assert.equal(api.readStudy().days[today].tree, 'cherry');
+  api.updateStudy(d => { d.seed = 'pine'; d.goals.minutes = 20; });
+  api.recordStudyItem(item);
+  const data = api.readStudy();
+  assert.equal(data.days[today].tree, 'cherry');
+  const garden = api.studyGarden(data);
+  assert.equal(garden.kind, 'cherry');
+  assert.equal(garden.stage, 1);
+  assert.equal(garden.caredToday, true);
+  assert.equal(Object.keys(data.days).length, 1);
+  assert.equal(data.seed, 'pine');
+});
+
+test('time can earn a care day without a home visit and only today is rewarded', () => {
+  const { api } = setup();
+  const today = api.dayKey();
+  api.updateStudy(d => {
+    d.goals = { minutes: 1, items: 1, days: 1 };
+    d.days['2020-03-12'] = { seconds: 180, learned: ['a'], reviewed: [] };
+  });
+  api.recordStudyItem(item);
+  assert.equal(api.readStudy().days[today].tree, undefined);
+  api.updateStudy(d => { d.days[today].seconds += 59; });
+  assert.equal(api.studyGarden(api.readStudy()).stage, 0);
+  api.updateStudy(d => { d.days[today].seconds += 1; });
+  const data = api.readStudy();
+  assert.equal(data.days[today].tree, 'orange');
+  assert.equal(data.days['2020-03-12'].tree, undefined);
+});
+
+test('seven separate goals grow one tree through every stage, with breaks and new seeds', () => {
+  const { api } = setup();
+  const data = api.emptyStudy();
+  data.seed = 'pine';
+  const key = n => api.dayKey(new Date(2026, 11, n));
+  for (let n = 1; n <= 14; n++) {
+    data.days[key(n * 2)] = { seconds: 900, learned: ['a'], reviewed: [], tree: n === 1 ? 'cherry' : 'pine' };
+  }
+  for (let n = 1; n <= 14; n++) {
+    const active = api.studyGarden(data, key(n * 2));
+    assert.equal(active.stage, (n - 1) % 7 + 1);
+    assert.equal(active.kind, n <= 7 ? 'cherry' : 'pine');
+    assert.equal(active.grown.length, Math.floor(n / 7));
+    const rest = api.studyGarden(data, key(n * 2 + 1));
+    assert.equal(rest.stage, n % 7);
+    assert.equal(rest.caredToday, false);
+    assert.equal(rest.grown.length, active.grown.length);
+  }
+  const garden = api.studyGarden(data, key(29));
+  assert.equal(garden.grown[1].date, key(14));
+  assert.equal(garden.grown[1].kind, 'cherry');
+  assert.equal(garden.grown[0].date, key(28));
+  assert.equal(garden.grown[0].kind, 'pine');
+});
+
 test('retired Tango listening modes resolve to a single dictation without changing history', () => {
   const { api } = setup();
   const history = api.readStudy();

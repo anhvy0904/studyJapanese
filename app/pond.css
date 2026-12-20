@@ -81,6 +81,11 @@ body { font-family: 'Nunito Variable', 'Noto Sans JP', sans-serif; font-weight: 
 .catalog-card:hover { transform: translateY(-3px); border-color: #b3cf9d; box-shadow: 0 7px 20px #3455250d; }
 .catalog-card h3 { font-size: 1.05rem; font-weight: 850; }
 .lesson-number { background: #e6f2da; color: #46753f; }
+.lesson-number.course-mascot {
+  width: clamp(3.75rem, 6vw, 4.6rem); height: auto; aspect-ratio: 1; border-radius: 35%;
+  background: #e6f2da;
+}
+.course-mascot .frog { width: 93%; filter: drop-shadow(0 2px 0 #38522920); }
 [data-course="tango"] .lesson-number, [data-course="exam"] .lesson-number { background: #ffefc8; color: #9a6122; }
 [data-course="ono"] .lesson-number, [data-course="keigo"] .lesson-number { background: #ffe5da; color: #ab543f; }
 [data-course="translation"] .lesson-number { background: #deefec; color: #26726e; }
@@ -146,6 +151,11 @@ body { font-family: 'Nunito Variable', 'Noto Sans JP', sans-serif; font-weight: 
 .lesson-friend { position: absolute; width: 30%; max-width: 9.8rem; right: 4%; top: 10%; z-index: -1; }
 .lesson-friend::before { content: ''; position: absolute; bottom: 2%; right: 4%; left: 4%; height: 11%; border-radius: 100%; background: #a6cc8099; z-index: -1; }
 .lesson-friend .frog { width: 100%; }
+@media (min-width: 768px) {
+  .home-actions .lesson-pick { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .home-actions .lesson-friend { top: 50%; transform: translateY(-60%); }
+  .home-actions .lesson-pick h2 { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+}
 .daily-goals .grid-cols-2 > div { font-weight: 800; }
 .daily-goals .grid-cols-2 strong { font-size: 1rem; }
 .daily-goals progress { background: #edf0e6; height: .6rem; }
@@ -156,6 +166,73 @@ body { font-family: 'Nunito Variable', 'Noto Sans JP', sans-serif; font-weight: 
 .daily-goals summary:hover { color: #215337; }
 .daily-goals details { margin-top: .6rem; }
 .daily-goals details summary { padding-block: .3rem; }
+.home-page .daily-goals > * + * { margin-top: .75rem; }
+.home-page .daily-goals > details { margin-top: 0; }
+.study-garden {
+  container-type: inline-size;
+  display: flex; align-items: center; gap: .65rem; border-radius: 1.1rem;
+  background: linear-gradient(110deg, #f4fae6, #f4f8ea);
+  color: #365536; font-size: .88rem; line-height: 1.4;
+}
+.garden-scene {
+  position: relative; isolation: isolate; flex: none; width: min(33%, 8rem);
+  align-self: stretch; display: grid; place-items: end center; overflow: hidden;
+  background: radial-gradient(circle at 20% 23%, #ffe18a 8%, transparent 9%),
+    linear-gradient(180deg, #d7f2ea, #f9fbdc 72%);
+  border-radius: 1.1rem 45% 45% 1.1rem;
+}
+.garden-scene::before, .garden-scene::after {
+  content: ''; position: absolute; z-index: -1; border-radius: 50%;
+  bottom: -25%; width: 160%; height: 60%; left: 9%; background: #d5ebb1;
+}
+.garden-scene::after { left: -50%; bottom: -33%; background: #c4e590; }
+.garden-scene > svg { width: 90%; padding: .25rem 0; }
+.garden-info { padding: .55rem .7rem .65rem 0; flex: 1; }
+.garden-info p { margin-top: .25rem; text-wrap: pretty; }
+.growth-meter { display: flex; gap: 4px; margin: .35rem 0; }
+.growth-meter span { flex: 1; height: 6px; border-radius: 1rem; background: #dce8c8; }
+.growth-meter [data-filled="true"] { background: #509259; }
+.growth-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; margin: .65rem 0; }
+.growth-stages li {
+  text-align: center; padding: .15rem 0 .4rem; border-radius: .85rem;
+  background: #f4f4ee; color: #566356; font-size: clamp(.69rem, 3.25vw, .8rem); font-weight: 750;
+}
+.growth-stages svg { margin: auto; width: min(96%, 4.1rem); }
+.growth-stages [data-reached="false"] svg { filter: grayscale(.7); opacity: .63; }
+.growth-stages [data-reached="true"] { color: #2b5b38; background: #edf6db; }
+.growth-stages [aria-current] { box-shadow: inset 0 0 0 2px #498344; background: #def2b8; }
+.garden-info button {
+  display: inline-flex; align-items: center; gap: .25rem; min-height: 2.1rem;
+  color: #275c3c; font-weight: 850; font-size: .85rem; border-radius: .8rem;
+}
+.seed-picker { background: #fffef9; padding: .25rem .55rem; box-shadow: 0 1px 3px #45652330; }
+.garden-link { margin-left: auto; }
+@container (max-width: 22rem) {
+  .garden-link span { display: none; }
+  .garden-info button { font-size: .8rem; }
+  .seed-picker { padding-inline: .4rem; }
+}
+.garden-link:hover { text-decoration: underline; }
+.seed-picker:hover { background: #fff7d9; }
+.garden-dialog {
+  width: min(94vw, 30rem); max-width: none; max-height: 86dvh; margin: auto;
+  border-radius: 1.5rem; background: #fffef9; color: var(--forest); font-size: 1rem;
+  overscroll-behavior: contain;
+}
+.garden-dialog::backdrop { background: #17352999; backdrop-filter: blur(3px); }
+body:has(.garden-dialog[open]) { overflow: hidden; }
+.seed-choice {
+  border: 2px solid #dde9d6; background: white; border-radius: 1rem; font-weight: 800;
+  font-size: .9rem; padding: .35rem 0 .6rem;
+}
+.seed-choice svg { width: min(90%, 5.7rem); margin: auto; }
+.seed-choice[aria-pressed="true"], .seed-choice:hover { border-color: #6ca654; background: #edf8dc; }
+.garden-history {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .8rem .4rem;
+  margin-top: .65rem; padding: .8rem .5rem; text-align: center; border-radius: 1rem;
+  background: #eef7dc; font-size: .82rem;
+}
+.garden-history time { display: block; font-size: .75rem; }
 .calendar [data-shade="0"] { background: #edf1e7; }
 .calendar [data-shade="1"] { background: #c2e595; }
 .calendar [data-shade="2"] { background: #8aca63; }

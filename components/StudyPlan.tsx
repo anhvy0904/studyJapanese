@@ -2,10 +2,12 @@
 import Link from 'next/link';
 import { Target, Settings2, Check, Leaf } from 'lucide-react';
 import { studyPlan, updateStudy, type StudyData } from '@/lib/study';
+import StudyGarden from './StudyGarden';
 export default function StudyPlan({ data, action, href, showStreak = true }: {
   data: StudyData; action: string; href: string; showStreak?: boolean;
 }) {
-  const { goals, minutes, count, week, activeDays, today, streak, hasHistory } = studyPlan(data);
+  const plan = studyPlan(data);
+  const { goals, minutes, count, week, activeDays, today, streak, hasHistory } = plan;
   const metrics: [number, number, string][] = [
     [minutes, goals.minutes, 'phút'],
     [count, goals.items, 'mục'],
@@ -19,6 +21,7 @@ export default function StudyPlan({ data, action, href, showStreak = true }: {
         </h2>
         {showStreak && streak > 0 && <strong className="text-sm text-emerald-800">{streak} ngày liên tiếp</strong>}
       </div>
+      {!showStreak && <StudyGarden data={data} plan={plan} />}
       {hasHistory || !showStreak ? (
         <div className="grid grid-cols-2 gap-4">
           {metrics.map(([done, total, unit]) => (
@@ -87,11 +90,11 @@ export default function StudyPlan({ data, action, href, showStreak = true }: {
           </ol>}
         </div>
       )}
-      {hasHistory &&
+      {showStreak && hasHistory &&
         (count >= goals.items && minutes >= goals.minutes ? (
           <p className="font-medium text-emerald-800">Bạn đã đạt mục tiêu hôm nay!</p>
         ) : (
-          showStreak && <Link href={href} className="study-back">
+          <Link href={href} className="study-back">
             {action} · Còn{' '}
             {count < goals.items ? goals.items - count + ' mục' : goals.minutes - minutes + ' phút'}
           </Link>

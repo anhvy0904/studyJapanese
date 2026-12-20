@@ -1,0 +1,101 @@
+.garden-scene .watering-replay {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: flex;
+  padding: .3rem; align-items: flex-start; border-radius: inherit;
+}
+.watering-replay svg {
+  background: #fffef4f0; color: #35643d; border-radius: 50%; padding: .27rem;
+  width: 1.55rem; height: 1.55rem; box-shadow: 0 1px 3px #415d2533;
+}
+.watering-replay:hover svg { background: #fff; }
+.garden-scene .watering-replay:focus-visible { outline-offset: -3px; }
+
+.watering-reward {
+  position: fixed; z-index: 100; inset: auto 1.2rem max(1.2rem, env(safe-area-inset-bottom)) auto;
+  width: min(22.5rem, 94vw, 74dvh); margin: 0; padding: 0; overflow: hidden; pointer-events: none;
+  border-radius: 1.5rem; border: 2px solid #fffef7; background: #fffef7; color: var(--forest);
+  box-shadow: 0 8px 36px #173e2d38, 0 2px 5px #415d2526;
+}
+.watering-reward > button {
+  position: absolute; right: .3rem; top: .3rem; display: grid; place-items: center; pointer-events: auto;
+  width: 2.2rem; height: 2.2rem; background: #ffffffc9; border-radius: 50%;
+}
+.watering-scene { display: block; width: 100%; background: linear-gradient(#c1edf2, #fff9d8 75%); }
+.watering-caption { display: grid; text-align: center; padding: .55rem .5rem .75rem; font-size: .88rem; }
+.watering-caption strong { font-size: 1.1rem; font-weight: 900; overflow-wrap: anywhere; }
+.watering-caption span { grid-area: 2 / 1; overflow-wrap: anywhere; }
+.watering-before, .watering-rain, .watering-splash, .watering-star, .watering-message { opacity: 0; }
+@media (max-width: 640px) {
+  .watering-reward { inset: max(.65rem,env(safe-area-inset-top)) 0 auto; margin: 0 auto; width: min(18rem, 90vw); }
+}
+
+/* The can tips first, water falls from 1s to 2.6s, then the new growth unfolds. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="true"] .watering-reward {
+    animation: watering-appear .35s ease-out both, watering-dismiss .35s 5.85s ease-in forwards;
+  }
+  [data-motion="true"] .watering-message { animation: old-growth .3s 3.5s both; }
+  [data-motion="true"] .watering-result { animation: new-growth .4s 3.8s both; }
+  [data-motion="true"] .watering-scene {
+    .watering-can { transform-origin: 120px 126px; animation: can-tip 3.25s ease-in-out both; }
+    .frog-body { animation: gardener-hop .65s 4.15s ease-in-out; }
+    .watering-rain { animation: rain-fall 1.65s 1s linear; }
+    .water-drop { opacity: 0; animation: water-flight .68s linear infinite; }
+    .stream-0 { --travel: 46px; --fall: 33px; }
+    .stream-1 { --travel: 34px; --fall: 30px; }
+    .stream-2 { --travel: 23px; --fall: 26px; }
+    .watering-splash { transform-origin: 233px 135px; animation: water-splash .35s 1.45s ease-out 4; }
+    .watering-before { animation: old-growth .75s 2.7s ease both; }
+    .watering-after { animation: new-growth .65s 2.7s ease both; }
+    &[data-stage="1"] .tree-sprout,
+    &[data-stage="2"] .watering-after .growing-tree,
+    &[data-stage="3"] .watering-after .tree-branch,
+    &[data-stage="4"] .tree-leaves,
+    &[data-stage="5"] .tree-crown,
+    &[data-stage="6"] .tree-bud,
+    &[data-stage="7"] .tree-fruit {
+      transform-box: fill-box; transform-origin: center bottom;
+      animation: unfurl 1.65s 2.7s cubic-bezier(.3,.05,.25,1) both;
+    }
+    &[data-stage="3"] .tree-branch:first-of-type { transform-origin: right bottom; }
+    &[data-stage="3"] .tree-branch:nth-of-type(2) { transform-origin: left bottom; }
+    &[data-stage="4"] .tree-leaves, .tree-fruit, .tree-bud { transform-origin: center; }
+    .watering-star { animation: garden-sparkle 1.1s ease both; }
+  }
+}
+@keyframes watering-appear { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+@keyframes watering-dismiss { to { opacity: 0; transform: translateY(8px); } }
+@keyframes can-tip {
+  0%, 13%, 100% { transform: rotate(-6deg); }
+  32%, 79% { transform: rotate(31deg); }
+  58% { transform: rotate(33deg); }
+}
+@keyframes rain-fall { 0%, 100% { opacity: 0; } 10%, 92% { opacity: 1; } }
+@keyframes water-flight {
+  0% { opacity: 0; transform: translate(0,0) scale(.55); }
+  12% { opacity: 1; }
+  50% { transform: translate(calc(var(--travel) * .5), calc(var(--fall) * .27)) rotate(28deg); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--travel), var(--fall)) rotate(60deg) scale(.85); }
+}
+@keyframes water-splash {
+  0% { transform: scale(.25); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+@keyframes old-growth { from { opacity: 1; } to { opacity: 0; } }
+@keyframes new-growth { from { opacity: 0; } to { opacity: 1; } }
+@keyframes unfurl {
+  from { transform: scale(.05,.02); }
+  75% { transform: scale(.98,1.06); }
+  89% { transform: scale(1.02,.96); }
+  to { transform: scale(1); }
+}
+@keyframes garden-sparkle {
+  0% { opacity: 0; transform: translateY(8px) scale(.15); }
+  42% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: translateY(-12px) scale(.25); }
+}
+@keyframes gardener-hop {
+  18%, 82% { transform: scale(1.05,.93); }
+  50% { transform: translateY(-8%) scale(.98,1.03); }
+}
