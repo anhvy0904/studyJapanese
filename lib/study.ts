@@ -49,11 +49,15 @@ export type StudyLesson = {
 };
 export const studyLevels = ['N3', 'N2', 'N1'] as const;
 export type StudyLevel = (typeof studyLevels)[number];
-export type StudyDay = { seconds: number; learned: string[]; reviewed: string[]; lessons?: string[] };
+export const treeNames = { orange: 'Quýt', cherry: 'Anh đào', pine: 'Thông' };
+export type TreeKind = keyof typeof treeNames;
+export const growthDays = 7;
+export type StudyDay = { seconds: number; learned: string[]; reviewed: string[]; lessons?: string[]; tree?: TreeKind };
 export type StudyData = {
   version: 2;
   level?: StudyLevel;
   goals?: Goals;
+  seed?: TreeKind;
   sessions: Record<string, StudySession>;
   items: Record<string, StudyItem>;
   lessons: Record<string, StudyLesson>;
@@ -89,11 +93,14 @@ export function emptyStudy(): StudyData {
   return { version: 2, sessions: {}, items: {}, lessons: {}, days: {} };
 }
 const record = (v: unknown): v is Record<string, any> => !!v && typeof v === 'object' && !Array.isArray(v);
+const validTree = (kind: unknown) => kind === undefined ||
+  (typeof kind === 'string' && Object.prototype.hasOwnProperty.call(treeNames, kind));
 export function validStudy(v: unknown): v is StudyData {
   if (!record(v) || v.version !== 2 || !['sessions', 'items', 'lessons', 'days'].every((k) => record(v[k])))
     return false;
   const strings = (x: Record<string, any>, keys: string[]) => keys.every((k) => typeof x[k] === 'string');
   return (
+    validTree(v.seed) &&
     Object.values(v.sessions).every(
       (s) =>
         record(s) &&
@@ -125,6 +132,7 @@ export function validStudy(v: unknown): v is StudyData {
     Object.values(v.days).every(
       (d) =>
         record(d) &&
+        validTree(d.tree) &&
         Number.isFinite(d.seconds) &&
         d.seconds >= 0 &&
         Array.isArray(d.learned) &&
@@ -164,8 +172,16 @@ export function updateStudy(change: (data: StudyData) => void) {
     const data: unknown = raw === null ? emptyStudy() : JSON.parse(raw);
     if (!validStudy(data)) throw new Error('Unsupported study data');
     change(data);
+    // A date contributes at most one care day, even after a goal edit or another session.
+    const day = data.days[dayKey()];
+    const goals = dailyGoals(data);
+    const watered = day && !day.tree && day.seconds >= goals.minutes * 60 && studiedCount(day) >= goals.items;
+    if (watered) {
+      day.tree = data.seed ?? 'orange';
+    }
     learnerStorage.setItem(STUDY_KEY, JSON.stringify(data));
     window.dispatchEvent(new Event('study-updated'));
+    if (watered) window.dispatchEvent(new Event('garden-watered'));
   } catch {
     window.dispatchEvent(new Event('study-storage-error'));
   }
@@ -382,6 +398,28 @@ export function isStudyDay(day?: StudyDay) {
 export function studiedCount(day?: StudyDay) {
   return day ? new Set([...day.learned, ...day.reviewed]).size : 0;
 }
+function dailyGoals(data: StudyData): Goals {
+  const g = data.goals;
+  return g && [g.days, g.minutes, g.items].every((n) => Number.isInteger(n) && n > 0) && g.days <= 7
+    ? g
+    : { minutes: 15, items: 10, days: 5 };
+}
+
+export function studyGarden(data: StudyData, today = dayKey()) {
+  // Keep the original daily awards as care dates. The first date fixes each tree's species.
+  const dates = Object.keys(data.days).filter(date => date <= today && data.days[date].tree).sort();
+  const grown: { kind: TreeKind; date: string }[] = [];
+  for (let i = 0; i + growthDays <= dates.length; i += growthDays) {
+    grown.push({ kind: data.days[dates[i]].tree!, date: dates[i + growthDays - 1] });
+  }
+  const caredToday = !!data.days[today]?.tree;
+  // Show the mature tree on its last day. The next morning starts a fresh seed.
+  const stage = dates.length % growthDays || (caredToday ? growthDays : 0);
+  const seed = data.seed ?? 'orange';
+  const kind = stage ? data.days[dates[dates.length - stage]].tree! : seed;
+  return { stage, kind, seed, caredToday, grown: grown.reverse() };
+}
+
 export function studyPlan(data: StudyData, date = new Date()) {
   const today = dayKey(date);
   const offset = (n: number) => {
@@ -397,13 +435,8 @@ export function studyPlan(data: StudyData, date = new Date()) {
   while (active(offset(-streak - start))) streak++;
   const d = data.days[today];
   const count = studiedCount(d);
-  const g = data.goals;
-  const goals: Goals =
-    g && [g.days, g.minutes, g.items].every((n) => Number.isInteger(n) && n > 0) && g.days <= 7
-      ? g
-      : { minutes: 15, items: 10, days: 5 };
   return {
-    goals,
+    goals: dailyGoals(data),
     count,
     minutes: Math.floor((d?.seconds || 0) / 60),
     streak,

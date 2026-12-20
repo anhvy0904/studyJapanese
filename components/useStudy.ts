@@ -7,13 +7,13 @@ export function useStudyData() {
   const [data, setData] = useState(emptyStudy);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    // Refresh lesson menus and the review dashboard when a minute step expires.
-    const now = Date.now();
+    // Refresh today's goals at local midnight, or sooner for a due flashcard.
+    const date = new Date();
+    const now = date.getTime();
     const due = Object.values(data.items).reduce((first, item) => {
       const at = item.flashcard?.dueAt;
       return at && at > now ? Math.min(first, at) : first;
-    }, Infinity);
-    if (!Number.isFinite(due)) return;
+    }, date.setHours(24, 0, 0, 0));
     const timer = window.setTimeout(() => setData(readStudy()), due - now);
     return () => window.clearTimeout(timer);
   }, [data]);

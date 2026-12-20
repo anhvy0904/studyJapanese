@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { Frog } from './Frog';
+import GardenWatering from './GardenWatering';
 import { accessories, CompanionContext, companionKey, readCompanion, type Accessory } from './companionSettings';
 import { learnerStorage } from '@/lib/learnerStorage';
 import { useAccount } from './AccountProvider';
@@ -31,6 +32,7 @@ export default function FrogCompanion({ children }: { children: ReactNode }) {
     <CompanionContext.Provider value={{ settings, customize }}>
       <div className="companion-root" data-motion={settings.motion}>
         {children}
+        <GardenWatering />
         <dialog ref={modal} className="companion-dialog" aria-labelledby="companion-heading"
           onClick={e => { if (e.target === e.currentTarget) modal.current?.close(); }}>
           <form className="space-y-4 p-6" onSubmit={e => {

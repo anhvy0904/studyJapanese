@@ -46,6 +46,8 @@ export default function GuidePage() {
         <p>Tango, Mimikara và Tượng hình – tượng thanh đều mở từ bài 1. Làm hết trắc nghiệm và đạt ít nhất 80% số từ để mở bài tiếp theo. Bạn có thể kiểm tra lại từ sai. Bài đã mở vẫn được giữ khi ôn lại. Phần trăm đã luyện cho biết số từ bạn đã thực hành, còn điểm kiểm tra tính riêng.</p>
         <p>Chọn một ô trên lịch để xem ngày học, thời gian và số mục đã luyện ở mọi cấp. Bạn có thể cuộn ngang trên điện thoại. Ô xanh đậm dần khi đạt 5, 15 và 30 phút hoặc số mục tương ứng. Chỉ mở trang sẽ không làm đổi màu ô.</p>
         <p>Trên trang chủ, chọn “Tiếp tục học” để quay lại phiên gần nhất hoặc vào “Học bài” để chọn chủ đề. Bạn có thể điều chỉnh mục tiêu theo phút, số mục và ngày học trong tuần.</p>
+        <p>Trong “Mục tiêu hôm nay”, mở “Vườn cây” để chọn quýt, anh đào hoặc thông. Mỗi ngày học đủ số phút và luyện đủ số mục, cây lớn thêm một bước. Hạt nảy mầm, vươn thân, đâm cành rồi mới ra lá. Sau 7 ngày đạt mục tiêu, cây trưởng thành và được lưu vào vườn. Những ngày này không cần liên tiếp. Khi hạt đã nảy mầm, đổi giống chỉ áp dụng cho cây tiếp theo.</p>
+        <p>Khi bạn đạt mục tiêu, ếch sẽ tưới cây. Chạm vào cây ở trang chủ để xem lại cảnh tưới trong ngày. Xem lại không cộng thêm ngày chăm cây.</p>
         <p>Trong Tượng hình – tượng thanh, chọn bài rồi bấm “Học theo lộ trình” để xem danh sách, lật thẻ và kiểm tra. Bạn cũng có thể vào thẳng một hoạt động. Sau mỗi 10 mục, bạn có thể nghỉ và tiếp tục sau.</p>
         <p>Để được ghi nhận “Đã nắm”, hãy làm đủ bài kiểm tra và đạt ít nhất 80% số từ. Mỗi từ cần đúng ở tất cả ngữ cảnh. Ôn trắc nghiệm sẽ cập nhật mức độ nắm bài, còn tự đánh giá thẻ giúp lên lịch ôn.</p>
         <h3 className="text-lg font-bold">Ôn bằng flashcard</h3>

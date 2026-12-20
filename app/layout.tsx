@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import '@fontsource-variable/nunito';
 import "./globals.css";
 import "./pond.css";
+import "./watering.css";
 import FrogCompanion from '@/components/FrogCompanion';
 import { Navbar } from "@/components/Navbar";
 import { AccountProvider } from "@/components/AccountProvider";

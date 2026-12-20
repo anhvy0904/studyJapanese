@@ -196,7 +196,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
               <strong className="text-emerald-800">{completed}/{lessons.length} bài đã đạt</strong> · {data.entries.length} từ
             </p>
           </div>
-          <StudyRing done={completed} total={lessons.length} unit="bài" />
+          <StudyRing done={completed} total={lessons.length} unit="bài" courseId={course} />
           <p className="text-sm">
             {completed === lessons.length
               ? 'Bạn đã hoàn thành lộ trình! Hãy ôn lại những từ còn khó nhớ.'
