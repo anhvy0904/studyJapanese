@@ -4,6 +4,14 @@ Ngày khảo sát 29/12/2026 · [Quy trình soạn bài từ slide](docs/soan-ng
 
 **Chọn Bunpro làm mẫu chính cho cách tổ chức bài.** Học viên có thể đi theo thứ tự slide của lớp, mở từng mẫu để hiểu cách dùng, luyện trong tình huống mới và quay lại đúng phần còn yếu. Giữ tiếng Việt, bố cục thẻ, màu xanh và cách lưu tiến độ đang có của Học cùng VuyAnh.
 
+## Cập nhật Try N3 ngày 30/12/2026
+
+- [x] Mở [Học bài](https://websitereviewjlpt.vercel.app/learn) và xác nhận thẻ Try N3 xuất hiện một lần trong mục Ngữ pháp N3.
+- [x] Trong [Try N3](https://websitereviewjlpt.vercel.app/learn/grammar), chọn hoặc bỏ bài khỏi phạm vi tổng ôn ngay trên thẻ. Luyện bài từ danh mục chỉ tải bộ câu hỏi của bài vừa chọn.
+- [x] Trong [bài 01](https://websitereviewjlpt.vercel.app/learn/grammar/01), kiểm tra Luyện bài, Ôn nghĩa và Luyện cách nối. Đóng bằng Esc hoặc nút Đóng, giữ vị trí đọc và trả tiêu điểm về nút mở.
+- [x] Kiểm tra liên kết cũ, tải lại câu đang làm, gõ tiếng Nhật và ôn riêng không ghi đè điểm cả bài. Đã thử trên 21 bài, 157 cách dùng và 330 câu luyện.
+- [x] Tài khoản thử lưu tiến độ Try N3 trên máy chủ và khôi phục ở phiên thứ hai. [Xem kết quả](docs/audit-2026-12-27/kiem-tra-vercel.md).
+
 ## 1. Đánh giá và lý do chọn
 
 **Đánh giá của người dùng.** Trên App Store Việt Nam, [Bunpro](https://apps.apple.com/vn/app/bunpro-japanese-srs/id1615337616) và [Renshuu](https://apps.apple.com/vn/app/renshuu-japanese-learning/id1542730063) cùng đạt 4,9/5 với lần lượt 21 và 30 lượt đánh giá. [Migii JLPT](https://apps.apple.com/vn/app/migii-jlpt-jlpt-test-n5-n1/id1463267540) đạt 4,7/5 với khoảng 5.900 lượt. Các số này có thể thay đổi, thuộc về toàn bộ ứng dụng iOS và có cỡ mẫu rất khác nhau. Chưa có bộ điểm người dùng chung cho phần ngữ pháp trên cả năm website.
@@ -29,7 +37,7 @@ Ngày khảo sát 29/12/2026 · [Quy trình soạn bài từ slide](docs/soan-ng
 
 ## 2. Học viên sẽ thao tác thế nào?
 
-Trong bản mã tại máy, **Các thể động từ** có 12 bài, 24 câu luyện. **Kính ngữ** có 5 chủ đề, 10 câu luyện. Giữ nguyên hai mục và lịch sử học. Thêm **Ngữ pháp N3 theo bài giảng** trong Học bài. Khi mẫu yêu cầu thể ない hoặc cách nói kính ngữ, mở liên kết ôn nền tảng rồi quay lại đúng vị trí.
+Trong bản mã tại máy, **Các thể động từ** có 12 bài, 24 câu luyện. **Kính ngữ** có 5 chủ đề, 10 câu luyện. Giữ nguyên hai mục và lịch sử học. Trong **Học bài**, mục **Ngữ pháp N3** có thẻ **Try N3** bên dưới, cùng cách trình bày với Từ vựng N3 và Tango N3. Khi mẫu yêu cầu thể ない hoặc cách nói kính ngữ, mở liên kết ôn nền tảng rồi quay lại đúng vị trí.
 
 | Màn hình đề xuất | Thao tác | Kết quả |
 |---|---|---|

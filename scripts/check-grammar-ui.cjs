@@ -57,7 +57,22 @@ async function run() {
     const first=page.locator('main article').first();
     await first.getByRole('button',{name:'Thêm bài',exact:true}).click();
     await first.getByText('Đã chọn 1 bài để tổng ôn').waitFor();
-    const end=await exercise(first.getByRole('button',{name:'Luyện bài'}),/Luyện bài · Bài 01/);
+    const practiceButton=first.getByRole('button',{name:'Luyện bài'});
+    await page.route('**/api/grammar/01',route=>route.abort(),{times:1});
+    await practiceButton.click();
+    await dialog.getByRole('button',{name:'Thử lại'}).click();
+    await dialog.getByRole('button',{name:'Kiểm tra',exact:true}).waitFor();
+    await page.setViewportSize({width:800,height:300});
+    await dialog.getByRole('button',{name:'Kiểm tra',exact:true}).scrollIntoViewIfNeeded();
+    assert.ok(await dialog.evaluate(d=>{
+      const close=d.querySelector('header button').getBoundingClientRect();
+      const panel=d.querySelector('#practice');
+      return close.top>=0&&close.bottom<=innerHeight&&panel.scrollTop>0&&d.getBoundingClientRect().bottom<=innerHeight;
+    }));
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'detached'});
+    await page.setViewportSize({width:360,height:800});
+    const end=await exercise(practiceButton,/Luyện bài · Bài 01/);
     await end(true);
     await first.getByRole('button',{name:'Bỏ khỏi tổng ôn'}).click();
     await page.locator('main input[type=search]').fill('bat dau lam');

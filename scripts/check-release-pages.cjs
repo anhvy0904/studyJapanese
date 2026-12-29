@@ -18,11 +18,12 @@ async function run(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
     async function worker(){
-      const page=await browser.newPage({reducedMotion:'reduce',locale:'vi-VN'});
+      const page=await browser.newPage({viewport:{width:320,height:800},reducedMotion:'reduce',locale:'vi-VN'});
       page.on('pageerror',err=>errors.push([page.url(),err.message]));
       while(paths.length){
         const path=paths.shift();
         try{
+          await page.setViewportSize({width:320,height:800});
           const res=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:40000});
           assert.ok([200,304].includes(res.status()),'HTTP '+res.status());
           await page.locator('main').first().waitFor();
@@ -38,6 +39,12 @@ async function run(){
           await page.evaluate(()=>document.fonts.ready.then(()=>true));
           for(const width of [320,360,1366]){
             await page.setViewportSize({width,height:width===1366?850:800});
+            // Measure after CSS has switched from the desktop sidebar to the mobile header, or vice versa.
+            await page.waitForFunction(width=>{
+              const frame=document.querySelector('.app-frame');
+              return window.innerWidth===width&&frame&&
+                (parseFloat(getComputedStyle(frame).paddingLeft)>0)===(width>=1024);
+            },width,{timeout:5000});
             const metrics=await page.evaluate(async()=>{
               await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
               return [document.documentElement.scrollWidth,document.querySelector('main').innerText.trim()];

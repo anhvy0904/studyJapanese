@@ -66,7 +66,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
     window.addEventListener('hashchange',jump);
     return ()=>window.removeEventListener('hashchange',jump);
   },[l.id]);
-  return <div className="study-page !max-w-4xl space-y-5 [&_section]:scroll-mt-24 [&_article]:scroll-mt-24">
+  return <div className="study-page grammar-reader !max-w-4xl space-y-5 [&_section]:scroll-mt-24 [&_article]:scroll-mt-24">
     <Link className="study-back" href={base}>← Ngữ pháp Try N3</Link>
     <header className="space-y-2">
       <p className="font-semibold text-emerald-700">{titleOf(l.id)} · {lessonStatus(data,key)}</p>
