@@ -13,7 +13,7 @@ function Sentence({text,show}:{text:string;show:boolean}){
   return <span lang="ja" className="text-xl leading-[2.3]">{text.split(/(\[[^|]+\|[^\]]+\])/).map((s,i)=>{
     if(!s.startsWith('['))return s;
     const [word,reading]=s.slice(1,-1).split('|');
-    return show?<ruby key={i}>{word}<rt>{reading}</rt></ruby>:word;
+    return show?<ruby key={i}>{word}<rt aria-hidden="true">{reading}</rt></ruby>:word;
   })}</span>;
 }
 
@@ -63,8 +63,8 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
     {error&&<p role="alert">{error}</p>}
     {l.points.map((p,i)=><article key={p.id} id={'m-'+p.id} className="study-surface space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2><span className="text-emerald-700">{i+1}. {p.pattern}</span> · {p.meaning}</h2>
-        <button className="study-secondary" disabled={!ready} onClick={()=>change(p.id,{saved:!notes[p.id]?.saved})}>{notes[p.id]?.saved?'Bỏ lưu':'Lưu mẫu'}</button>
+        <h2 id={'heading-'+p.id}><span className="text-emerald-700">{i+1}. <span lang="ja">{p.pattern}</span></span> · {p.meaning}</h2>
+        <button className="study-secondary" aria-describedby={'heading-'+p.id} aria-pressed={!!notes[p.id]?.saved} disabled={!ready} onClick={()=>change(p.id,{saved:!notes[p.id]?.saved})}>{notes[p.id]?.saved?'Bỏ lưu':'Lưu mẫu'}</button>
       </div>
       <p className="rounded-xl bg-emerald-50 px-4 py-3 font-bold text-emerald-900">{p.form}</p>
       <p className="leading-7">{p.usage}</p>
@@ -75,25 +75,25 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
         </details>)}
       {back.point===p.id&&<a className="study-secondary" href={back.href}>← Về câu trong kết quả thi</a>}
       {translationUrl(p.id)&&<a className="study-secondary" href={translationUrl(p.id)}>Mở câu trong bài dịch Kyoto</a>}
-      {p.examples.map(e=><div key={e.ja} className="border-l-4 border-emerald-100 pl-3">
-        <Sentence text={e.ruby} show={ruby}/>
+      {p.examples.map((e,j)=><div key={e.ja} className="border-l-4 border-emerald-100 pl-3">
+        <span id={'example-'+p.id+'-'+j}><Sentence text={e.ruby} show={ruby}/></span>
         <div className="flex items-start gap-4">
-          <button className="font-semibold text-emerald-800" onClick={()=>{setPlaying(p.id);audio.speak(e.ja)}}>▷ Nghe</button>
-          <details className="min-w-0"><summary className="cursor-pointer py-2.5">Bản dịch</summary>{e.vi}</details>
+          <button aria-describedby={'example-'+p.id+'-'+j} className="font-semibold text-emerald-800" onClick={()=>{setPlaying(p.id);audio.speak(e.ja)}}><span aria-hidden="true">▷</span> Nghe</button>
+          <details className="min-w-0"><summary aria-describedby={'example-'+p.id+'-'+j} className="cursor-pointer py-2.5">Bản dịch</summary>{e.vi}</details>
         </div>
       </div>)}
       {audio.error&&playing===p.id&&<p role="status" className="text-sm text-amber-900">{audio.error}</p>}
       <details>
         <summary className="cursor-pointer font-semibold text-emerald-800">Tự đặt câu hoặc luyện dịch</summary>
         <p className="py-2">Hãy tự viết một câu dùng {p.pattern}, hoặc dịch câu “{p.examples[1].vi}” sang tiếng Nhật.</p>
-        <textarea aria-label={'Bài viết '+p.id} lang="ja" disabled={!ready} className="w-full rounded-lg border p-3" maxLength={1000}
+        <textarea aria-label={'Bài viết · '+p.pattern+' · '+p.meaning} lang="ja" disabled={!ready} className="w-full rounded-lg border p-3" maxLength={1000}
           value={notes[p.id]?.draft||''} onChange={e=>change(p.id,{draft:e.target.value})}/>
         <p className="text-sm">Lưu nháp theo hồ sơ. Tự đối chiếu, không tính điểm.</p>
         {notes[p.id]?.draft?.trim()&&<details><summary className="cursor-pointer py-2">Xem câu tham khảo</summary>{p.examples[1].ja}</details>}
       </details>
       <div className="flex flex-wrap gap-2">
-        <a className="study-secondary" href={base+'/'+l.id+'?target='+p.id+'-meaning#practice'}>Ôn nghĩa</a>
-        <a className="study-secondary" href={base+'/'+l.id+'?target='+p.id+'-form#practice'}>Luyện cách nối</a>
+        <a aria-describedby={'heading-'+p.id} className="study-secondary" href={base+'/'+l.id+'?target='+p.id+'-meaning#practice'}>Ôn nghĩa</a>
+        <a aria-describedby={'heading-'+p.id} className="study-secondary" href={base+'/'+l.id+'?target='+p.id+'-form#practice'}>Luyện cách nối</a>
       </div>
       <div className="flex flex-wrap justify-between gap-2 text-sm text-slate-600"><span>Nguồn kiến thức · {p.source}</span>
         <a className="underline" href="#contents">Mục lục ↑</a></div>

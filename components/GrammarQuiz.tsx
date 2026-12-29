@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { base, normalized, pointUrl, prefix, quizUrl, type Question } from '@/lib/grammar';
 import { countAttempt } from '@/lib/grammarReview';
@@ -29,6 +29,8 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
   const sessionId=unit+':quiz'+(single?':'+questions[0].id+':review':mixed?':'+mixed:'');
   const [s,set]=useState(fresh);
   const lock=useRef(false);
+  const moveFocus=useRef(false);
+  const position=useRef<HTMLParagraphElement>(null);
   const [notice,setNotice]=useState('');
   const {ready,error}=useSessionSnapshot('jlptn3:v2:session:'+sessionId+':'+questions.map(q=>q.id).join('.'),s,set,
     (v):v is Run=>{
@@ -38,6 +40,12 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
         Object.entries(r.marks).every(([key,m])=>questions.some(q=>q.id===key)&&!!m&&typeof m.value==='string'&&typeof m.correct==='boolean');
     });
   const done=s.at>=total;
+  useEffect(()=>{
+    if(!moveFocus.current||!ready)return;
+    moveFocus.current=false;
+    position.current?.focus({preventScroll:true});
+    document.getElementById('practice')?.scrollIntoView({block:'start'});
+  },[s.at,ready]);
   const q=questions[s.at];
   const mark=q&&s.marks[q.id];
   const touch=useStudySession({id:sessionId,title,topic:'Ngữ pháp',mode:'quiz',
@@ -45,8 +53,8 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
     position:s.at,total,finished:done,engaged:true},ready);
   const results=Object.entries(s.marks);
   const score=results.filter(([,m])=>m.correct&&!m.help).length;
-  const summary=<p role="status">{score}/{total} tự làm đúng · {results.filter(([,m])=>m.help).length} có trợ giúp · {total-results.length} chưa trả lời</p>;
-  const again=()=>{lock.current=false;set({...fresh,retry:true});touch();};
+  const summary=<p ref={position} tabIndex={-1} role="status">{score}/{total} tự làm đúng · {results.filter(([,m])=>m.help).length} có trợ giúp · {total-results.length} chưa trả lời</p>;
+  const again=()=>{moveFocus.current=true;lock.current=false;set({...fresh,retry:true});touch();};
   function update(changes:Partial<Run>){set(old=>({...old,...changes}));touch();}
   function submit(){
     if(mark||lock.current||!s.value.trim())return;
@@ -76,8 +84,8 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
       <a href={pointUrl(q.unit,q.point)} className="underline">Ôn cách dùng</a></details>)}
     <div className="flex flex-wrap gap-3">
       <button className="study-secondary" onClick={again}>Luyện lại không tính điểm</button>
-      {!single&&<button className="study-primary" onClick={()=>{lock.current=false;set(fresh);touch()}}>Bắt đầu lượt mới</button>}
-      {single&&<button className="study-primary" onClick={()=>{lock.current=false;set(fresh);touch()}}>Ôn lượt mới</button>}
+      {!single&&<button className="study-primary" onClick={()=>{moveFocus.current=true;lock.current=false;set(fresh);touch()}}>Bắt đầu lượt mới</button>}
+      {single&&<button className="study-primary" onClick={()=>{moveFocus.current=true;lock.current=false;set(fresh);touch()}}>Ôn lượt mới</button>}
       {single&&<a className="study-primary" href={base+'/'+id+'#practice'}>Về bài đầy đủ</a>}
     </div>
   </>;
@@ -87,12 +95,12 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
   const arranged=q.order&&pieces.length===q.order.length;
   return <>
     {(error||notice)&&<p role="alert">{error||notice}</p>}
-    <p className="text-sm text-emerald-800">{single?'Ôn riêng · ':''}Câu {s.at+1}/{total} · {s.retry?'Củng cố':single||mixed?'Không đổi điểm cả bài':'Tính lần đầu, đạt từ 80% khi làm đủ bài'}</p>
+    <p ref={position} tabIndex={-1} aria-describedby="grammar-instruction" className="text-sm text-emerald-800">{single?'Ôn riêng · ':''}Câu {s.at+1}/{total} · {s.retry?'Củng cố':single||mixed?'Không đổi điểm cả bài':'Tính lần đầu, đạt từ 80% khi làm đủ bài'}</p>
     {q.kind==='form'&&!mark&&!s.hint&&<button className="study-secondary" onClick={()=>update({typed:!typed,value:''})}>{typed?'Trắc nghiệm':'Tự điền tiếng Nhật'}</button>}
-    <p className="font-semibold">{typed?'Điền đúng phần còn thiếu theo bản dịch.':q.kind==='meaning'?'Phần tô đậm diễn đạt ý gì?':q.kind==='form'?'Chọn cách nối phù hợp với chỗ trống theo bản dịch.':q.kind==='star'?'Chọn bốn mảnh theo đúng thứ tự, chú ý vị trí ★.':'Đọc đoạn văn và chọn phần còn thiếu.'}</p>
+    <p id="grammar-instruction" className="font-semibold">{typed?'Điền đúng phần còn thiếu theo bản dịch.':q.kind==='meaning'?'Phần tô đậm diễn đạt ý gì?':q.kind==='form'?'Chọn cách nối phù hợp với chỗ trống theo bản dịch.':q.kind==='star'?'Chọn bốn mảnh theo đúng thứ tự, chú ý vị trí ★.':'Đọc đoạn văn và chọn phần còn thiếu.'}</p>
     {q.context&&<p lang="ja" className="whitespace-pre-line text-lg">{q.context}</p>}
     {q.order&&<div className="space-y-2">
-      <p className="rounded-lg bg-emerald-50 p-3 text-lg" lang="ja">{q.order.map((_,i)=>
+      <p aria-live="polite" aria-atomic="true" className="rounded-lg bg-emerald-50 p-3 text-lg" lang="ja">{q.order.map((_,i)=>
         <span key={i} className="mr-3 inline-block">{i===q.star?'★ ':''}{pieces[i]||'＿＿'}</span>)}</p>
       {!mark&&<button className="study-secondary" disabled={!s.value} onClick={()=>update({value:pieces.slice(0,-1).join('／')})}>Gỡ mảnh cuối</button>}
     </div>}
@@ -105,7 +113,7 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
         }}/>
       {!mark&&s.hint<3&&<button className="study-secondary" onClick={()=>update({hint:s.hint+1})}>Gợi ý {s.hint+1}/3</button>}
       {s.hint>0&&<p>{q.meaning} {s.hint>1&&q.form} {s.hint>2&&answer}</p>}</>:
-      <div className="grid gap-2">{q.options.map(o=><button key={o.text} disabled={!!mark||!!q.order&&pieces.includes(o.text)}
+      <div className="grid gap-2">{q.options.map(o=><button key={o.text} lang={q.kind==='star'||q.kind==='passage'?'ja':'vi'} disabled={!!mark||!!q.order&&pieces.includes(o.text)}
         className={'rounded-xl border p-3 text-left '+((q.order?pieces.includes(o.text):s.value===o.text)?'border-emerald-800 bg-emerald-50 font-bold':'border-slate-300')}
         aria-pressed={q.order?pieces.includes(o.text):s.value===o.text} onClick={()=>update({value:q.order?[...pieces,o.text].join('／'):o.text})}>{o.text}</button>)}</div>}
     {mark&&<div className="space-y-2 border-t pt-4">
@@ -118,8 +126,8 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
     <div className="flex flex-wrap gap-2">
       {!mark&&<button className="study-primary disabled:opacity-50" disabled={!s.value.trim()||!!q.order&&!arranged} onClick={submit}>Kiểm tra</button>}
       <button className="study-secondary" onClick={()=>{
+        moveFocus.current=true;
         lock.current=false;update({at:s.at+1,value:'',hint:0,typed:false});
-        document.getElementById('practice')?.scrollIntoView();
       }}>{!mark?'Bỏ qua':s.at===total-1?'Xem kết quả':'Câu tiếp'}</button>
     </div>
   </>;
