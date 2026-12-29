@@ -24,6 +24,7 @@ export function LearningCards({
     const progress = getLearningProgress();
     const counts: Record<string, number> = {
       'verb-forms': new Set(progress.completedVerbLessons).size,
+      patterns: catalog.find(c => c.id === 'patterns')?.ids?.filter(id => data.lessons['grammar:patterns:' + id]?.exposed).length || 0,
       keigo: new Set(progress.completedKeigoLessons).size,
       mimikara: Object.keys(data.items).filter(id => id.startsWith('mimikara:word:')).length,
     };

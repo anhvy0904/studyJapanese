@@ -1,3 +1,4 @@
+import { grammarLessons } from './grammarContent';
 import book from '@/public/data/learning/onomatopoeia/index.json';
 import tango from '@/public/data/tango_n3.json';
 import mimikara from '@/public/data/learning/mimikara-n3.json';
@@ -45,6 +46,18 @@ export const learningCatalog = [
     unit: 'bài',
     action: 'đã học',
     detail: book.entries.length + ' từ',
+  },
+  {
+    id: 'patterns',
+    href: '/learn/grammar',
+    title: 'Ngữ pháp N3 theo bài',
+    group: 'Ngữ pháp',
+    description: 'Học cách dùng, đối chiếu mẫu dễ nhầm và luyện theo câu.',
+    total: grammarLessons.length,
+    ids: grammarLessons.map(u => u.id),
+    unit: 'bài',
+    action: 'đã học',
+    detail: grammarLessons.reduce((n,l)=>n+l.points.length,0) + ' cách dùng',
   },
   {
     id: 'verb-forms',

@@ -38,6 +38,10 @@ async function initialize() {
        expires_at INTEGER NOT NULL
     )`,
     'CREATE INDEX IF NOT EXISTS session_expiry ON learner_sessions(expires_at)',
+    `CREATE TABLE IF NOT EXISTS learner_progress (
+       learner_id TEXT PRIMARY KEY REFERENCES learners(id) ON DELETE CASCADE,
+       revision INTEGER NOT NULL, payload TEXT NOT NULL
+    )`,
     `CREATE TABLE IF NOT EXISTS account_limits (
        bucket TEXT PRIMARY KEY, hits INTEGER NOT NULL, resets_at INTEGER NOT NULL
     )`,
@@ -140,4 +144,15 @@ export async function signOut(token?: string) {
   if (!token) return;
   const db = await database();
   await db.execute({ sql: 'DELETE FROM learner_sessions WHERE digest = ?', args: [digest(token)] });
+}
+
+export async function progressSnapshot(id:string, update?:{revision:number;payload:string}) {
+  const db=await database();
+  const result=await db.execute(!update
+    ? {sql:'SELECT revision,payload FROM learner_progress WHERE learner_id=?',args:[id]}
+    : update.revision===0
+      ? {sql:'INSERT INTO learner_progress VALUES (?,1,?) ON CONFLICT DO NOTHING RETURNING revision,payload',args:[id,update.payload]}
+      : {sql:'UPDATE learner_progress SET revision=revision+1,payload=? WHERE learner_id=? AND revision=? RETURNING revision,payload',args:[update.payload,id,update.revision]});
+  const row=result.rows[0];
+  return row ? {revision:Number(row.revision),backup:JSON.parse(String(row.payload))} : null;
 }
