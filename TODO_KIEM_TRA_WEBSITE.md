@@ -1,10 +1,10 @@
 # Rà soát dữ liệu, tiến độ và giao diện JLPT
 
-Ngày 27/12/2026 · Mã nguồn `f4aae3a` cùng các thay đổi chưa commit tại máy.
+Cập nhật ngày 30/12/2026 · [Website](https://websitereviewjlpt.vercel.app/) · [Kết quả theo từng mục](docs/audit-2026-12-27/kiem-tra-vercel.md) · [Try N3](TODO_NGU_PHAP_N3.md)
 
-**Sau khi sửa tại máy · 21/27 mục đã kiểm tra đạt.** P0 đạt 3/4, P1 đạt 15/17 và P2 đạt 3/6. Còn mở 01, 07, 20, 23, 26 và 27. [Xem phần đã xử lý và điều kiện còn thiếu](#phần-đã-xử-lý-trong-các-mục-còn-mở).
+**Đạt 23/27 mục** · P0 đạt 4/4, P1 đạt 15/17, P2 đạt 4/6. Còn mở 07, 20, 23 và 26. [Các điều kiện cần bổ sung](#phần-đã-xử-lý-trong-các-mục-còn-mở).
 
-Bản dựng Next.js thành công, 145 trang và đường dẫn tĩnh. [190/190 kiểm thử đạt](.jlpt-data/last-suite.log), không có mục bỏ qua. Kiểm kê tại máy không có lỗi cấu trúc. Chưa đưa thay đổi lên web công khai.
+**Tài khoản đã hoạt động trên Production.** Đã kiểm tra đăng ký, đăng nhập, đăng xuất, đồng bộ Try N3 và bảo vệ bản lưu mới hơn giữa hai phiên trình duyệt. Đã đối chiếu 39 JSON, 92 ảnh, 116 bài từ vựng và 21 bộ bài tập ngữ pháp. Token Turso có thời hạn 90 ngày. [Gia hạn trước 29/03/2027](HUONG_DAN_TURSO.md#gia-hạn-kết-nối-production).
 
 **Trước khi sửa** — Nội dung JSON trên [website đang hoạt động](https://websitereviewjlpt.vercel.app/) khớp với bản máy theo phép so bên dưới. Website vẫn có lỗi chấm điểm, lưu đề, hiển thị và truy cập tài khoản. Chưa thể xác nhận toàn bộ đáp án và bản dịch đúng về học thuật.
 
@@ -12,7 +12,7 @@ Các ô trống là việc còn mở. Dấu [x] xác nhận đã sửa và kiể
 
 ## P0 · Tài khoản và kết quả học
 
-- [ ] **01. Khôi phục đăng nhập trên web công khai.** [API phiên](https://websitereviewjlpt.vercel.app/api/account) trả HTTP 200 nhưng `available=false`. Đã xác nhận cả [đăng nhập](https://websitereviewjlpt.vercel.app/login) và [đăng ký](https://websitereviewjlpt.vercel.app/register) bị khóa. Kiểm tra cấu hình Turso của đúng môi trường triển khai theo [hướng dẫn](HUONG_DAN_TURSO.md). Nghiệm thu khi API báo sẵn sàng, tài khoản thử đăng ký, đăng xuất, đăng nhập lại được và khách vẫn học được. [Ảnh màn hình](docs/audit-2026-12-27/dang-ky.jpg).
+- [x] **01. Khôi phục đăng nhập trên web công khai.** Đã nghiệm thu trên [bản Production](https://vercel.com/anhvy0904s-projects/websitereviewjlpt/DCBRc1ZLpYCWcoAwTNqykAZKFc6d). Trước khi sửa, [API phiên](https://websitereviewjlpt.vercel.app/api/account) trả HTTP 200 nhưng `available=false`. Đã xác nhận cả [đăng nhập](https://websitereviewjlpt.vercel.app/login) và [đăng ký](https://websitereviewjlpt.vercel.app/register) bị khóa. Kiểm tra cấu hình Turso của đúng môi trường triển khai theo [hướng dẫn](HUONG_DAN_TURSO.md). Nghiệm thu khi API báo sẵn sàng, tài khoản thử đăng ký, đăng xuất, đăng nhập lại được và khách vẫn học được. [Ảnh màn hình](docs/audit-2026-12-27/dang-ky.jpg).
 - [x] **02. Tách đáp án đề xuất khỏi điểm đã duyệt.** Cả 219 câu nháp có `needs_review`, 217 câu có đáp án đề xuất. Với đề 12/2021, trả lời một câu rồi nộp vẫn thấy “CHƯA ĐẠT”. Dùng chung điều kiện kiểm duyệt cho `lib/scoring.ts`, `QuestionCard`, trang luyện, kết quả, tiến độ và ôn tập. Khi chưa có câu được duyệt, hiển thị “Chưa đủ dữ liệu để chấm”, không kết luận đỗ/trượt hoặc tính vào năng lực. Thử thêm đề có cả hai loại câu và đề đã duyệt.
 - [x] **03. Ngừng ghi sai cho câu thiếu đáp án.** Đã tái hiện bằng cách khôi phục lượt có lựa chọn 2 ở `n3-2025-07-q072` rồi nộp. Dữ liệu ghi `correct=false`, `mistakes=1` và Ôn tập báo “Từng làm sai”. Kiểm tra cả `n3-2025-12-q059`. Loại hai câu khỏi mẫu số chấm điểm, thống kê sai và lịch ôn tự động. Giữ câu trả lời, ghim và lịch sử gốc khi xử lý các bản ghi cũ.
 - [x] **04. Bổ sung đoạn văn và hình cho Ôn tập.** Trong `app/review/page.tsx`, giữ liên kết từ câu tới đoạn theo từng đề và hiển thị `PassageViewer` như trang kết quả. Có 144 câu gắn đoạn, trong đó 84 câu thuộc đề đã xuất bản. Thử câu điền đoạn 19 của Best Moshi 02 và câu 72 tháng 7/2025. Người học phải đọc được ngữ cảnh, bảng và ảnh liên quan trước khi chọn.
@@ -52,8 +52,8 @@ Các ô trống là việc còn mở. Dấu [x] xác nhận đã sửa và kiể
 - [ ] **23. Duyệt ngôn ngữ theo từng bộ.** Đối chiếu câu gốc, đáp án, lời giải, cách đọc đa nghĩa, Hán Việt, ví dụ và dịch Việt. Lưu danh sách ID đã duyệt, nguồn và ngoại lệ. Ưu tiên 42 câu điều chỉnh lúc hiển thị. Sau đó rà 392 câu đã xuất bản, 2.530 mục học và 50 cặp câu dịch, tránh đếm trùng.
 - [x] **24. Mở rộng bài luyện.** Hiện có 14 câu cho 12 thể động từ và 6 câu cho 5 chủ đề kính ngữ sau khi ghép bài tập. Ưu tiên bổ sung ngữ cảnh cho chủ đề mới có một câu. N2, N1 chưa có khóa riêng, nên ghi rõ ngay ở bộ chọn cấp độ. Tách kế hoạch làm khóa mới và phần thi nghe khỏi lỗi dữ liệu N3.
 - [x] **25. Giảm dung lượng tải ban đầu.** HTML sau giải nén của bản dựng thử khoảng 1,77 MB cho Tango, 870 KB cho Mimikara và 427 KB cho Tượng hình. Đo thời gian mở bài trên mạng chậm. Thử chỉ tải danh mục và bài đang học, giữ tìm kiếm và khôi phục phiên hoạt động.
-- [ ] **26. Kiểm tra trên thiết bị và dịch vụ thật.** Bổ sung Safari iOS, Android, máy tính bảng, bàn phím, trình đọc màn hình, giảm chuyển động, giọng Nhật, âm thanh và AI khi có hoặc thiếu cấu hình. Lưu kết quả theo thiết bị. Chưa gọi AI trả phí hay kiểm tra tài khoản thật trên web công khai.
-- [ ] **27. Tự động kiểm tra trước phát hành.** Khi các lỗi đã đóng, đưa kiểm tra dữ liệu và các tình huống 01–06, 12–13, 18–20 vào bộ kiểm thử. So sánh theo từng tên miền. Xác nhận lại trên bản đã triển khai trước khi đánh dấu hoàn tất.
+- [ ] **26. Kiểm tra trên thiết bị và dịch vụ thật.** Bổ sung Safari iOS, Android, máy tính bảng, bàn phím, trình đọc màn hình, giảm chuyển động, giọng Nhật, âm thanh và AI khi có hoặc thiếu cấu hình. Lưu kết quả theo thiết bị. Đã thử tài khoản riêng trên web công khai, chưa gọi AI trả phí.
+- [x] **27. Tự động kiểm tra trước phát hành.** GitHub Actions đã chạy kiểm thử dữ liệu và các tình huống 01–06, 12–13, 18–20. Sau khi phát hành, đã kiểm tra trực tiếp trên tên miền hoạt động, bao gồm phiên tài khoản Turso. Lệnh `npm run verify:release` kiểm tra lại bằng hồ sơ khách, không tạo tài khoản thật.
 
 ## Kết quả ban đầu trước khi sửa
 
@@ -77,21 +77,19 @@ Từ thư mục gốc có đủ dữ liệu và thư viện, chạy `node script
 
 | Mục | Đã kiểm tra | Điều kiện còn thiếu |
 |---|---|---|
-| 01 | Đăng ký, đăng nhập, đăng xuất và học ở chế độ khách chạy được trên SQLite trong bản dựng thử. Kiểm thử tự động có cả cấu hình thiếu và bộ kết nối Turso giả lập. | [Vercel](https://vercel.com/anhvy0904s-projects/websitereviewjlpt) truy cập được. [Turso](https://app.turso.tech/) còn yêu cầu đăng nhập. Cần kết nối đúng cơ sở dữ liệu, phát hành và thử tài khoản công khai. |
 | 07 | Đã kiểm kê 219 câu, chặn xuất bản thiếu xác nhận nguồn và người duyệt. Chọn lại đáp án đưa câu về trạng thái chờ duyệt. | Thiếu bảng đáp án đối chiếu của 3 kỳ. Cần bản đủ lựa chọn cho 07/2025 q072 và trang 16 rõ chữ cho 12/2025 q059. Chưa thay đổi cờ duyệt, cả 3 đề vẫn là nháp. |
-| 20 | Đã sửa nhãn ô tìm, 18 nút chọn chế độ và nút nghe ở 5 chủ đề. Đã kiểm tra tên trong cây trợ năng Chromium, chuyển bằng mũi tên và Tab. | Cần nghe xác nhận bằng trình đọc màn hình thật. |
+| 20 | Đã sửa nhãn ô tìm, 18 nút chọn chế độ và nút nghe ở 5 chủ đề. Kiểm tra lại trên Vercel bằng cây trợ năng Chromium, mũi tên, Tab và 77 tên điều khiển qua trình đọc ảo. | Cần nghe xác nhận bằng trình đọc màn hình thật. |
 | 23 | Đã rà 42 câu điều chỉnh và 50 cặp dịch. Sửa diễn đạt ở kyoto-bus 2, it-release 4 và 6, summer-festival 5. [Bảng Best N3](https://docs.google.com/spreadsheets/d/1gWcZOA_9y7yObFh8J-nNy9W2voHIHMpc/edit) khớp 221/222 đáp án, câu n3-best-moshi-02-voc-035 ghi 5 ngoài bốn lựa chọn. Giữ 3 theo nghĩa ấn để cầm máu. | Chưa duyệt học thuật đầy đủ từng nghĩa, lựa chọn và ví dụ trong tất cả các bộ. |
 | 26 | Chromium trên Windows, thu nhỏ màn hình, bàn phím, giảm chuyển động và mô phỏng máy tính bảng cảm ứng xoay 768 × 1.024 sang 1.024 × 768. Kiểm thử mô phỏng giọng Nhật có và thiếu, AI có và thiếu khóa, lỗi dịch vụ và điểm không hợp lệ. | Cần máy iOS Safari, Android, máy tính bảng thật, trình đọc màn hình, nghe bằng loa và tài khoản dịch vụ thật. Chưa gọi AI tính phí. |
-| 27 | Đã thêm quy trình tự động khi gửi thay đổi và lệnh kiểm tra sau phát hành. Đối chiếu [web hiện hành](https://websitereviewjlpt.vercel.app/) đạt 38/39 JSON. Tệp khác là `flashcard-context.json` do bổ sung ví dụ. API tài khoản vẫn chưa sẵn sàng. | Chưa đẩy mã hoặc phát hành. Cần chạy lại trên bản mới và kiểm tra đăng nhập. |
 
 ### Hồ sơ rà soát cục bộ
 
-- `node scripts/review-register.mjs` tạo lại [danh sách ID](.jlpt-data/review-inventory.csv) gồm 3.225 dòng duy nhất theo bộ, trong đó có 611 câu đề, 2.530 mục từ, 50 cặp dịch và 34 câu luyện. 42 câu điều chỉnh là tập con của 392 câu đã xuất bản.
-- [Đối chiếu cách đọc](.jlpt-data/review-readings.csv) dùng bản JMdict 3.6.2 ngày 15/12/2026 tại máy. 1.398 khớp trực tiếp, 244 khớp với một trong nhiều cách đọc, 856 khớp khi chuẩn hóa kana, 32 trường hợp cần xét theo ngữ cảnh như chữ ghép, tiền tố hoặc biến thể.
-- [Ngoại lệ Hán Việt](.jlpt-data/review-hanviet.csv) ghi 23 trong 906 chữ có cách ghi khác KANJIDIC2 và Unihan sau chuẩn hóa Unicode. Có khác biệt chính tả và chữ giản thể Nhật. Không thay tự động khi chưa đủ căn cứ.
+- `node scripts/review-register.mjs` tạo lại danh sách ID `.jlpt-data/review-inventory.csv` gồm 3.225 dòng duy nhất theo bộ, trong đó có 611 câu đề, 2.530 mục từ, 50 cặp dịch và 34 câu luyện. 42 câu điều chỉnh là tập con của 392 câu đã xuất bản.
+- Đối chiếu cách đọc `.jlpt-data/review-readings.csv` dùng bản JMdict 3.6.2 ngày 15/12/2026 tại máy. 1.398 khớp trực tiếp, 244 khớp với một trong nhiều cách đọc, 856 khớp khi chuẩn hóa kana, 32 trường hợp cần xét theo ngữ cảnh như chữ ghép, tiền tố hoặc biến thể.
+- Ngoại lệ Hán Việt `.jlpt-data/review-hanviet.csv` ghi 23 trong 906 chữ có cách ghi khác KANJIDIC2 và Unihan sau chuẩn hóa Unicode. Có khác biệt chính tả và chữ giản thể Nhật. Không thay tự động khi chưa đủ căn cứ.
 - Trên bản sao sạch có Node 24 và Playwright Chromium, chạy `npm run verify` để kiểm tra, dựng trang, kiểm kê và thử giao diện. Quy trình [.github/workflows/check-learning.yml](.github/workflows/check-learning.yml) dùng thư mục riêng `verify-fixes` và đặt `JLPT_TEST_ACCOUNTS=1` để thử tài khoản giả trên SQLite. Chạy `npm run audit:remote` sau khi phát hành để so sánh và kiểm tra trạng thái tài khoản.
 
-## Nhật ký sau sửa
+## Nhật ký thử cục bộ trước ngày 29/12
 
 - Kiểm tra cuối · Bộ kiểm thử giao diện chạy trọn vẹn trên bản dựng độc lập. Xác nhận thêm đoạn đọc Best Moshi 02 câu 19, lưu thẻ 秒 và 通知 từ đề 12/2021 với cách đọc đúng, đầu vào giọng Nhật giả lập, xung đột đồng bộ, trợ năng Chromium, tìm kiếm và khôi phục flashcard. Đã kiểm tra đủ 2.530 từ ở 116 bài có cùng bài tập trước và sau khi tách dữ liệu. Đã dọn các bản dựng tạm, giữ bản sao 37 tệp học liệu và nhật ký kiểm thử.
 
@@ -102,7 +100,7 @@ Từ thư mục gốc có đủ dữ liệu và thư viện, chạy `node script
 
 - 10 · Đã khôi phục riêng từ bản sao ngoại tuyến và từ tên miền đang chạy vào hai thư mục trống. Mỗi lần đủ 37 tệp và lập lại được danh mục 9 đề.
 
-- 12, 17, 18, 21, 22 · Chromium cục bộ xác nhận 1/1 đúng trên 1/74 câu đã làm, hết dung lượng vẫn có thể tải đáp án hoặc nộp lại. 24 tổ hợp bài biến âm và chiều rộng đạt. Liên kết chân trang mở Hướng dẫn. Hai hồ sơ thử với SQLite đăng ký, đăng nhập lại, chuyển bài đã học và từ chối ghi khi phiên bản đã thay đổi. Chưa phát hành lên Vercel.
+- 12, 17, 18, 21, 22 · Chromium cục bộ xác nhận 1/1 đúng trên 1/74 câu đã làm, hết dung lượng vẫn có thể tải đáp án hoặc nộp lại. 24 tổ hợp bài biến âm và chiều rộng đạt. Liên kết chân trang mở Hướng dẫn. Hai hồ sơ thử với SQLite đăng ký, đăng nhập lại, chuyển bài đã học và từ chối ghi khi phiên bản đã thay đổi. Các phép thử cục bộ này diễn ra trước đợt phát hành ngày 29/12.
 
 - 09, 14–16 · Đã đối chiếu 4 ID trong yêu cầu và thử sửa lại nội dung. Kiểm tra xóa lượt duy nhất, xóa lượt mới nhất, lỗi lưu khảo sát và ghi chú, nhập sai phiên bản hoặc khác tài khoản, khôi phục trên hồ sơ sạch, hoàn tác khi hết dung lượng đều đạt.
 
