@@ -1,4 +1,5 @@
 "use client";
+import ProgressBackup from '@/components/ProgressBackup';
 import { reviewExam } from '@/lib/examCorrections';
 import { revealActivity } from '@/components/activityScroll';
 import StudyOverview from "@/components/StudyOverview";
@@ -227,7 +228,8 @@ export default function DashboardPage() {
   return (
     <div className="study-page space-y-6">
       <PondHeader title="Tiến độ học tập" pose="cheer" />
-      <StudyOverview variant="progress" />
+      <StudyOverview key={attempts.length} variant="progress" />
+      <ProgressBackup/>
       <details className="study-surface exam-details space-y-6" onToggle={e => { if (e.currentTarget.open) revealActivity(e.currentTarget); }}>
         <summary className="cursor-pointer font-extrabold text-emerald-950">Chi tiết luyện đề</summary>
         {loading && <p role="status">Đang tải kết quả luyện đề…</p>}

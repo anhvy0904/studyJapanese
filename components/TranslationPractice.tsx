@@ -1,4 +1,6 @@
 "use client";
+import { translationGrammar } from '@/lib/grammarLinks';
+import { pointUrl } from '@/lib/grammar';
 import { learnerStorage } from '@/lib/learnerStorage';
 import { revealActivity } from './activityScroll';
 import { useStudySession } from "./useStudy";
@@ -85,6 +87,8 @@ function SentenceCard({ index, lesson, direction, furigana, work, update, onStar
     </div>
     {error && <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p>}
     <div id={`sentence-result-${index}`} hidden={!work.revealed} className="mt-5 space-y-4 border-t border-slate-200 pt-5">
+      {lesson.id==='kyoto-bus' && translationGrammar[index] &&
+        <a className="font-semibold text-emerald-800 underline" href={pointUrl(translationGrammar[index][0],translationGrammar[index][1])}>Ôn mẫu {translationGrammar[index][2]}</a>}
       {work.grade && <div className="rounded-xl bg-emerald-50 p-4" role="status">
         <h4 className="flex items-center gap-2 font-bold text-emerald-950">
           <Frog className="w-12" pose={gradeTotal(work.grade) >= 8 ? 'cheer' : 'read'} />

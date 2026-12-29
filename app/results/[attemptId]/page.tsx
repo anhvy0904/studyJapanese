@@ -1,5 +1,6 @@
 "use client";
 
+import { examLesson } from '@/lib/grammarLinks';
 import { reviewExam } from '@/lib/examCorrections';
 import React, { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -103,6 +104,11 @@ export default function ResultsPage() {
         });
       } catch {}
     }
+  }, [scoring]);
+  useEffect(() => {
+    if (!scoring) return;
+    const id=window.location.hash.slice(1);
+    if (id.startsWith('answer-')) document.getElementById(id)?.scrollIntoView();
   }, [scoring]);
 
   if (loading) {
@@ -667,6 +673,7 @@ export default function ResultsPage() {
               return (
                 <div
                   key={q.id}
+                  id={'answer-'+q.id}
                   className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6"
                 >
                   {/* Question header */}
@@ -745,6 +752,8 @@ export default function ResultsPage() {
                     examId={exam.id}
                     examTitle={exam.title}
                   />
+                  {exam.status==='published' && qr.correctOptionId && examLesson(q.id,attemptId) &&
+                    <Link prefetch={false} className="inline-flex font-bold text-emerald-800 underline" href={examLesson(q.id,attemptId)}>Ôn mẫu ngữ pháp của câu này</Link>}
                 </div>
               );
             })

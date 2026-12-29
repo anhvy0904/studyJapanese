@@ -68,12 +68,12 @@ export function studyLevel(data: StudyData): StudyLevel {
 }
 const n3Courses = new Set(['tango', 'mimikara', 'exam']);
 export function matchesLevel(id: string, level: StudyLevel) {
-  return level === 'N3' || !n3Courses.has(id.split(':')[0]);
+  return level === 'N3' || (!n3Courses.has(id.split(':')[0]) && id !== 'patterns' && !id.startsWith('grammar:patterns:'));
 }
 export function courseSections(catalog: Catalog, level: StudyLevel) {
   return {
     vocabulary: catalog.filter(c => c.id !== 'exam' && n3Courses.has(c.id) && matchesLevel(c.id, level)),
-    discovery: catalog.filter(c => !n3Courses.has(c.id)),
+    discovery: catalog.filter(c => !n3Courses.has(c.id) && matchesLevel(c.id, level)),
   };
 }
 export function studySuggestion(data: StudyData, catalog?: Catalog) {

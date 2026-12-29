@@ -1,0 +1,396 @@
+﻿Mã TL,Trang tệp,Nguồn đọc,Nội dung theo cụm trang,Đích bài và ID nghĩa,Câu tự soạn theo ID,Xử lý
+TL00,1,PDF + OCR,にする・くする · Chủ động làm thay đổi trạng thái / になる・くなる · Trạng thái của chủ thể thay đổi,extra/make extra/become,make-meaning make-form become-meaning become-form,Đối chiếu cụm trang
+TL00,2,PDF + OCR,にする・くする · Chủ động làm thay đổi trạng thái / になる・くなる · Trạng thái của chủ thể thay đổi,extra/make extra/become,make-meaning make-form become-meaning become-form,Đối chiếu cụm trang
+TL00,3,PDF + OCR,にする・ことにする · Tự lựa chọn hoặc quyết định / になる・ことになる · Sự việc được quyết định hoặc sắp xếp,extra/choose extra/arranged,choose-meaning choose-form arranged-meaning arranged-form,Đối chiếu cụm trang
+TL00,4,PDF + OCR,にする・ことにする · Tự lựa chọn hoặc quyết định / になる・ことになる · Sự việc được quyết định hoặc sắp xếp,extra/choose extra/arranged,choose-meaning choose-form arranged-meaning arranged-form,Đối chiếu cụm trang
+TL00,5,PDF + OCR,ことにしている · Tự đặt ra một lệ thường / ことになっている · Có quy định hoặc lịch đã ấn định,extra/rule-self extra/rule-group,rule-self-meaning rule-self-form rule-group-meaning rule-group-form,Đối chiếu cụm trang
+TL00,6,PDF + OCR,ようにする · Cố gắng thực hiện đều đặn / ようになる · Dần hình thành thói quen hoặc năng lực,extra/effort extra/change,effort-meaning effort-form change-meaning change-form,Đối chiếu cụm trang
+TL00,7,PDF + OCR,ようにする · Cố gắng thực hiện đều đặn / ようになる · Dần hình thành thói quen hoặc năng lực,extra/effort extra/change,effort-meaning effort-form change-meaning change-form,Đối chiếu cụm trang
+TL00,8,PDF + OCR,ようにする · Cố gắng thực hiện đều đặn / ようになる · Dần hình thành thói quen hoặc năng lực / ようになっている · Cơ chế được thiết kế để hoạt động,extra/effort extra/change extra/device,effort-meaning effort-form change-meaning change-form device-meaning device-form,Đối chiếu cụm trang
+TL00,9,PDF + OCR,にする・くする · Chủ động làm thay đổi trạng thái / になる・くなる · Trạng thái của chủ thể thay đổi,extra/make extra/become,make-meaning make-form become-meaning become-form,Đối chiếu cụm trang
+TL00,10,PDF + OCR,にする・ことにする · Tự lựa chọn hoặc quyết định / になる・ことになる · Sự việc được quyết định hoặc sắp xếp / ことにしている · Tự đặt ra một lệ thường / ことになっている · Có quy định hoặc lịch đã ấn định,extra/choose extra/arranged extra/rule-self extra/rule-group,choose-meaning choose-form arranged-meaning arranged-form rule-self-meaning rule-self-form rule-group-meaning rule-group-form,Đối chiếu cụm trang
+TL00,11,PDF + OCR,ようにする · Cố gắng thực hiện đều đặn / ようになる · Dần hình thành thói quen hoặc năng lực / ようになっている · Cơ chế được thiết kế để hoạt động,extra/effort extra/change extra/device,effort-meaning effort-form change-meaning change-form device-meaning device-form,Đối chiếu cụm trang
+TL01,1,OCR,Ôn theo đề · Chọn mẫu và nghĩa,01/tell 02/tara,tell-star tara-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL01,2,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",01/tell 02/tara,tell-star tara-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL02,1,OCR,Ôn theo đề · Chọn mẫu và nghĩa,12/each 11/thanks,each-star thanks-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL02,2,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",12/each 11/thanks,each-star thanks-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL02,3,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",12/each 11/thanks,each-star thanks-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL03,1,PDF + OCR,Ôn theo đề · Chọn mẫu và nghĩa,14/chance 14/recent,chance-star recent-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL03,2,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",14/chance 14/recent,chance-star recent-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL03,3,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",14/chance 14/recent,chance-star recent-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL04,1,OCR,Ôn theo đề · Chọn mẫu và nghĩa,16/audience 16/middle,audience-star middle-passage,"Theo tệp bài 16, tiêu đề trong đề gồm 15 và 16. Không chấm bản quét."
+TL04,2,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",16/audience 16/middle,audience-star middle-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL04,3,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",16/audience 16/middle,audience-star middle-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL05,1,PDF + OCR,"わけがない · Không thể có chuyện ấy theo suy luận / っこない · Dứt khoát cho là không đời nào / からこそ · Chính vì lý do ấy / しかない · Chỉ còn cách làm như vậy / からといって · Không thể chỉ vì thế mà kết luận hay hành động / とは限らない · Không hẳn lúc nào cũng đúng / くせに · Đã như vậy mà còn, kèm trách móc / Ôn theo đề · Chọn mẫu và nghĩa",17/impossible 17/nochance 17/precisely 17/noother 17/justbecause 18/notalways 18/blame 18/notalways 17/noother,impossible-meaning impossible-form nochance-meaning nochance-form precisely-meaning precisely-form noother-meaning noother-form justbecause-meaning justbecause-form notalways-meaning notalways-form blame-meaning blame-form notalways-star noother-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL05,2,OCR,"ところを · Đúng lúc đang làm thì bị bắt gặp / っこない · Dứt khoát cho là không đời nào / からこそ · Chính vì lý do ấy / しかない · Chỉ còn cách làm như vậy / からといって · Không thể chỉ vì thế mà kết luận hay hành động / とは限らない · Không hẳn lúc nào cũng đúng / のことだから · Vốn biết tính người ấy nên đoán rằng / Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",10/caught 17/nochance 17/precisely 17/noother 17/justbecause 18/notalways 18/person 18/notalways 17/noother,caught-meaning caught-form nochance-meaning nochance-form precisely-meaning precisely-form noother-meaning noother-form justbecause-meaning justbecause-form notalways-meaning notalways-form person-meaning person-form notalways-star noother-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL05,3,OCR,"っこない · Dứt khoát cho là không đời nào / からこそ · Chính vì lý do ấy / のことだから · Vốn biết tính người ấy nên đoán rằng / Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",17/nochance 17/precisely 18/person 18/notalways 17/noother,nochance-meaning nochance-form precisely-meaning precisely-form person-meaning person-form notalways-star noother-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL06,1,OCR,Ôn theo đề · Chọn mẫu và nghĩa,05/as 06/source,as-star source-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL06,2,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",05/as 06/source,as-star source-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL06,3,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",05/as 06/source,as-star source-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL07,1,PDF + OCR,Ôn theo đề · Chọn mẫu và nghĩa,08/only 07/recall,only-star recall-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL07,2,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",08/only 07/recall,only-star recall-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL08,1,OCR,Ôn theo đề · Chọn mẫu và nghĩa,09/less 10/without,less-star without-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL08,2,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",09/less 10/without,less-star without-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL08,3,OCR,"Ôn theo đề · Sắp xếp, đọc hoặc nghe tùy đề",09/less 10/without,less-star without-passage,Ôn theo dạng đề. Không chấm bản quét hoặc phần nghe.
+TL09,1,PDF + OCR,ですと・ますと · Nêu điều kiện một cách lịch sự,13/polite,polite-meaning polite-form,Đối chiếu cụm trang
+TL09,2,PDF + OCR,ですと・ますと · Nêu điều kiện một cách lịch sự / ようなら · Nếu thấy tình hình có vẻ như thế,13/polite 13/ifseem,polite-meaning polite-form ifseem-meaning ifseem-form,Đối chiếu cụm trang
+TL09,3,PDF + OCR,ようなら · Nếu thấy tình hình có vẻ như thế,13/ifseem,ifseem-meaning ifseem-form,Đối chiếu cụm trang
+TL09,4,PDF + OCR,ようなら · Nếu thấy tình hình có vẻ như thế,13/ifseem,ifseem-meaning ifseem-form,Đối chiếu cụm trang
+TL09,5,PDF + OCR,てくる · Bắt đầu cảm nhận được biến đổi,13/emerge,emerge-meaning emerge-form,Đối chiếu cụm trang
+TL09,6,PDF + OCR,てくる · Bắt đầu cảm nhận được biến đổi,13/emerge,emerge-meaning emerge-form,Đối chiếu cụm trang
+TL09,7,PDF + OCR,てくる · Bắt đầu cảm nhận được biến đổi,13/emerge,emerge-meaning emerge-form,Đối chiếu cụm trang
+TL09,8,PDF + OCR,てくる · Bắt đầu cảm nhận được biến đổi,13/emerge,emerge-meaning emerge-form,Đối chiếu cụm trang
+TL09,9,PDF + OCR,てくる · Bắt đầu cảm nhận được biến đổi,13/emerge,emerge-meaning emerge-form,Đối chiếu cụm trang
+TL09,10,PDF + OCR,ものですから · Phân trần về lý do riêng,13/excuse,excuse-meaning excuse-form,Đối chiếu cụm trang
+TL09,11,PDF + OCR,ものですから · Phân trần về lý do riêng,13/excuse,excuse-meaning excuse-form,Đối chiếu cụm trang
+TL09,12,PDF + OCR,ものですから · Phân trần về lý do riêng,13/excuse,excuse-meaning excuse-form,Đối chiếu cụm trang
+TL09,13,PDF + OCR,なんか・なんて · Gợi ý một lựa chọn trong nhiều thứ,13/suggest,suggest-meaning suggest-form,Đối chiếu cụm trang
+TL09,14,PDF + OCR,なんか・なんて · Gợi ý một lựa chọn trong nhiều thứ,13/suggest,suggest-meaning suggest-form,Đối chiếu cụm trang
+TL09,15,PDF + OCR,"かと思います · Nêu nhận định dè dặt, lịch sự",13/hedge,hedge-meaning hedge-form,Đối chiếu cụm trang
+TL10,1,PPTX,にしたがって · Theo đà thay đổi của một việc / に従って · Tuân theo chỉ dẫn hay luật lệ,n2/along n2/obey,along-meaning along-form obey-meaning obey-form,"に従って là đối chiếu tự bổ sung, slide giảng thay đổi theo đà"
+TL10,2,PPTX,"において · Tại nơi, vào thời hoặc trong lĩnh vực",n2/setting,setting-meaning setting-form,Đối chiếu cụm trang
+TL10,3,PPTX,に比べて · So với một mốc cụ thể,n2/compare,compare-meaning compare-form,Đối chiếu cụm trang
+TL10,4,PPTX,て以来 · Kể từ mốc ấy đến nay,n2/since,since-meaning since-form,Đối chiếu cụm trang
+TL10,5,PPTX,をはじめ · Nêu đại diện nổi bật cho cả nhóm,n2/notably,notably-meaning notably-form,Đối chiếu cụm trang
+TL10,6,PPTX,とともに · Cùng lúc với một sự kiện / とともに · Cùng với người khác / とともに · Hai biến đổi diễn ra song song,n2/simultaneous n2/together n2/parallel,simultaneous-meaning simultaneous-form together-meaning together-form parallel-meaning parallel-form,Đối chiếu cụm trang
+TL10,7,PPTX,とともに · Cùng lúc với một sự kiện,n2/simultaneous,simultaneous-meaning simultaneous-form,Đối chiếu cụm trang
+TL10,8,PPTX,とともに · Cùng với người khác,n2/together,together-meaning together-form,Đối chiếu cụm trang
+TL10,9,PPTX,とともに · Hai biến đổi diễn ra song song,n2/parallel,parallel-meaning parallel-form,Đối chiếu cụm trang
+TL10,10,PPTX,のもとで · Dưới sự hướng dẫn hoặc trong môi trường nào đó / のもとに · Theo sự cho phép hoặc trong phạm vi nguyên tắc,n2/under n2/conditions,under-meaning under-form conditions-meaning conditions-form,Đối chiếu cụm trang
+TL10,11,PPTX,のもとで · Dưới sự hướng dẫn hoặc trong môi trường nào đó / のもとに · Theo sự cho phép hoặc trong phạm vi nguyên tắc,n2/under n2/conditions,under-meaning under-form conditions-meaning conditions-form,Đối chiếu cụm trang
+TL10,12,PPTX,にしては · So với điều thường mong đợi thì khác,n2/unexpected,unexpected-meaning unexpected-form,Đối chiếu cụm trang
+TL10,13,PPTX,"やら〜やら · Nào là việc này, nào là việc kia",n2/list,list-meaning list-form,Đối chiếu cụm trang
+TL10,14,PPTX,というより · Nói đúng hơn là,n2/better,better-meaning better-form,Đối chiếu cụm trang
+TL10,15,PPTX,としたら・とすれば・とすると · Giả sử một tiền đề là đúng,n2/suppose,suppose-meaning suppose-form,Đối chiếu cụm trang
+TL10,16,PPTX,に加えて · Thêm một yếu tố bên cạnh yếu tố trước,n2/addition,addition-meaning addition-form,Đối chiếu cụm trang
+TL10,17,PPTX,につき · Thông báo lý do một cách trang trọng,n2/notice,notice-meaning notice-form,Đối chiếu cụm trang
+TL10,18,PPTX,につき · Thông báo lý do một cách trang trọng,n2/notice,notice-meaning notice-form,Đối chiếu cụm trang
+TL10,19,PPTX,おそれがある · Có nguy cơ xảy ra điều bất lợi,n2/risk,risk-meaning risk-form,Đối chiếu cụm trang
+TL10,20,PPTX,から〜にかけて · Trong khoảng thời gian hoặc khu vực ước chừng,n2/range,range-meaning range-form,Đối chiếu cụm trang
+TL11,1,PDF + OCR,始める · Bắt đầu làm gì / 終わる · Làm xong một việc,01/start 01/finish,start-meaning start-form finish-meaning finish-form,Đối chiếu cụm trang
+TL11,2,PDF + OCR,始める · Bắt đầu làm gì / 終わる · Làm xong một việc,01/start 01/finish,start-meaning start-form finish-meaning finish-form,Đối chiếu cụm trang
+TL11,3,PDF + OCR,始める · Bắt đầu làm gì / 終わる · Làm xong một việc,01/start 01/finish,start-meaning start-form finish-meaning finish-form,"Thứ tự lời giải khác câu hỏi, so theo nội dung"
+TL11,4,PDF + OCR,始める · Bắt đầu làm gì / 終わる · Làm xong một việc,01/start 01/finish,start-meaning start-form finish-meaning finish-form,Đối chiếu cụm trang
+TL11,5,PDF + OCR,ように言う · Dặn ai làm hoặc đừng làm,01/tell,tell-meaning tell-form,Đối chiếu cụm trang
+TL11,6,PDF + OCR,ように言う · Dặn ai làm hoặc đừng làm,01/tell,tell-meaning tell-form,Đối chiếu cụm trang
+TL11,7,PDF + OCR,ように言う · Dặn ai làm hoặc đừng làm,01/tell,tell-meaning tell-form,Đối chiếu cụm trang
+TL11,8,PDF + OCR,ように言う · Dặn ai làm hoặc đừng làm,01/tell,tell-meaning tell-form,Đối chiếu cụm trang
+TL11,9,PDF + OCR,"という · Giới thiệu tên gọi / という · Nêu nội dung của tin, ý kiến hoặc lời hứa",01/name 01/content,name-meaning name-form content-meaning content-form,Đối chiếu cụm trang
+TL11,10,PDF + OCR,"という · Giới thiệu tên gọi / という · Nêu nội dung của tin, ý kiến hoặc lời hứa",01/name 01/content,name-meaning name-form content-meaning content-form,Đối chiếu cụm trang
+TL11,11,PDF + OCR,"という · Giới thiệu tên gọi / という · Nêu nội dung của tin, ý kiến hoặc lời hứa",01/name 01/content,name-meaning name-form content-meaning content-form,Đối chiếu cụm trang
+TL11,12,PDF + OCR,"という · Giới thiệu tên gọi / という · Nêu nội dung của tin, ý kiến hoặc lời hứa",01/name 01/content,name-meaning name-form content-meaning content-form,Đối chiếu cụm trang
+TL11,13,PDF + OCR,だろうと思う · Nghĩ rằng có lẽ,01/guess,guess-meaning guess-form,Đối chiếu cụm trang
+TL11,14,PDF + OCR,だろうと思う · Nghĩ rằng có lẽ,01/guess,guess-meaning guess-form,Đối chiếu cụm trang
+TL11,15,PDF + OCR,そうだ · Nhìn dấu hiệu rồi đoán tính chất hay việc sắp xảy ra / なさそうだ · Trông có vẻ không có tính chất ấy / そうにない · Xem chừng khó xảy ra,01/appearance 01/negative 01/unlikely,appearance-meaning appearance-form negative-meaning negative-form unlikely-meaning unlikely-form,Đối chiếu cụm trang
+TL11,16,PDF + OCR,そうだ · Nhìn dấu hiệu rồi đoán tính chất hay việc sắp xảy ra / なさそうだ · Trông có vẻ không có tính chất ấy / そうにない · Xem chừng khó xảy ra,01/appearance 01/negative 01/unlikely,appearance-meaning appearance-form negative-meaning negative-form unlikely-meaning unlikely-form,Đối chiếu cụm trang
+TL11,17,PDF + OCR,そうだ · Nhìn dấu hiệu rồi đoán tính chất hay việc sắp xảy ra / なさそうだ · Trông có vẻ không có tính chất ấy / そうにない · Xem chừng khó xảy ra,01/appearance 01/negative 01/unlikely,appearance-meaning appearance-form negative-meaning negative-form unlikely-meaning unlikely-form,Đối chiếu cụm trang
+TL11,18,PDF + OCR,そうだ · Nhìn dấu hiệu rồi đoán tính chất hay việc sắp xảy ra / なさそうだ · Trông có vẻ không có tính chất ấy / そうにない · Xem chừng khó xảy ra,01/appearance 01/negative 01/unlikely,appearance-meaning appearance-form negative-meaning negative-form unlikely-meaning unlikely-form,Đối chiếu cụm trang
+TL11,19,PDF + OCR,なさそうだ · Trông có vẻ không có tính chất ấy / そうにない · Xem chừng khó xảy ra,01/negative 01/unlikely,negative-meaning negative-form unlikely-meaning unlikely-form,Đối chiếu cụm trang
+TL11,20,PDF + OCR,Kết bài,,,Kết bài
+TL12,1,PDF + OCR,ずに · Làm việc sau mà không làm việc trước / ずに・ないで · Bỏ một lựa chọn để làm việc khác,10/without 10/omit,without-meaning without-form omit-meaning omit-form,Đối chiếu cụm trang
+TL12,2,PDF + OCR,ずに · Làm việc sau mà không làm việc trước / ずに・ないで · Bỏ một lựa chọn để làm việc khác,10/without 10/omit,without-meaning without-form omit-meaning omit-form,Đối chiếu cụm trang
+TL12,3,PDF + OCR,ずに · Làm việc sau mà không làm việc trước / ずに・ないで · Bỏ một lựa chọn để làm việc khác,10/without 10/omit,without-meaning without-form omit-meaning omit-form,Đối chiếu cụm trang
+TL12,4,PDF + OCR,ずに · Làm việc sau mà không làm việc trước / ずに・ないで · Bỏ một lựa chọn để làm việc khác,10/without 10/omit,without-meaning without-form omit-meaning omit-form,Đối chiếu cụm trang
+TL12,5,PDF + OCR,ずに · Làm việc sau mà không làm việc trước / ずに・ないで · Bỏ một lựa chọn để làm việc khác,10/without 10/omit,without-meaning without-form omit-meaning omit-form,Đối chiếu cụm trang
+TL12,6,PDF + OCR,まま · Giữ nguyên trạng thái lúc làm việc khác,10/unchanged,unchanged-meaning unchanged-form,Đối chiếu cụm trang
+TL12,7,PDF + OCR,まま · Giữ nguyên trạng thái lúc làm việc khác,10/unchanged,unchanged-meaning unchanged-form,Đối chiếu cụm trang
+TL12,8,PDF + OCR,まま · Giữ nguyên trạng thái lúc làm việc khác,10/unchanged,unchanged-meaning unchanged-form,Đối chiếu cụm trang
+TL12,9,PDF + OCR,まま · Giữ nguyên trạng thái lúc làm việc khác,10/unchanged,unchanged-meaning unchanged-form,Đối chiếu cụm trang
+TL12,10,PDF + OCR,まま · Giữ nguyên trạng thái lúc làm việc khác,10/unchanged,unchanged-meaning unchanged-form,Đối chiếu cụm trang
+TL12,11,PDF + OCR,連用形 · Nối các hành động trong văn viết,10/join,join-meaning join-form,Đối chiếu cụm trang
+TL12,12,PDF + OCR,"ところに・ところへ · Đúng lúc thì có việc xen vào / ところを · Đúng lúc đang làm thì bị bắt gặp / ところだ · Sắp làm, đang làm hoặc vừa xong",10/moment 10/caught 10/stage,moment-meaning moment-form caught-meaning caught-form stage-meaning stage-form,Đối chiếu cụm trang
+TL12,13,PDF + OCR,"ところに・ところへ · Đúng lúc thì có việc xen vào / ところを · Đúng lúc đang làm thì bị bắt gặp / ところだ · Sắp làm, đang làm hoặc vừa xong",10/moment 10/caught 10/stage,moment-meaning moment-form caught-meaning caught-form stage-meaning stage-form,Đối chiếu cụm trang
+TL12,14,PDF + OCR,"ところに・ところへ · Đúng lúc thì có việc xen vào / ところを · Đúng lúc đang làm thì bị bắt gặp / ところだ · Sắp làm, đang làm hoặc vừa xong / ところで · Lấy lúc vừa xong làm mốc chuyển việc",10/moment 10/caught 10/stage 10/pause,moment-meaning moment-form caught-meaning caught-form stage-meaning stage-form pause-meaning pause-form,Đối chiếu cụm trang
+TL12,15,PDF + OCR,切る・切れない · Làm đến cùng hoặc không thể làm hết,10/complete,complete-meaning complete-form,Đối chiếu cụm trang
+TL12,16,PDF + OCR,切る・切れない · Làm đến cùng hoặc không thể làm hết,10/complete,complete-meaning complete-form,Đối chiếu cụm trang
+TL12,17,PDF + OCR,切る・切れない · Làm đến cùng hoặc không thể làm hết,10/complete,complete-meaning complete-form,Đối chiếu cụm trang
+TL12,18,PDF + OCR,切る・切れない · Làm đến cùng hoặc không thể làm hết,10/complete,complete-meaning complete-form,Đối chiếu cụm trang
+TL13,1,PDF + OCR,おかげで · Nhờ có nên được kết quả tốt,11/thanks,thanks-meaning thanks-form,Đối chiếu cụm trang
+TL13,2,PDF + OCR,おかげで · Nhờ có nên được kết quả tốt,11/thanks,thanks-meaning thanks-form,Đối chiếu cụm trang
+TL13,3,PDF + OCR,おかげで · Nhờ có nên được kết quả tốt,11/thanks,thanks-meaning thanks-form,Đối chiếu cụm trang
+TL13,4,PDF + OCR,を通して・を通じて · Xuyên suốt khoảng thời gian,11/whole,whole-meaning whole-form,Đối chiếu cụm trang
+TL13,5,PDF + OCR,を通して・を通じて · Xuyên suốt khoảng thời gian,11/whole,whole-meaning whole-form,Đối chiếu cụm trang
+TL13,6,PDF + OCR,ない？・ませんか · Hỏi xem người nghe có cùng nhận xét,11/confirm,confirm-meaning confirm-form,Đối chiếu cụm trang
+TL13,7,PDF + OCR,ない？・ませんか · Hỏi xem người nghe có cùng nhận xét,11/confirm,confirm-meaning confirm-form,Đối chiếu cụm trang
+TL13,8,PDF + OCR,ない？・ませんか · Hỏi xem người nghe có cùng nhận xét,11/confirm,confirm-meaning confirm-form,Đối chiếu cụm trang
+TL13,9,PDF + OCR,といえば・というと · Nhắc tới thì liên tưởng đến,11/associate,associate-meaning associate-form,Đối chiếu cụm trang
+TL13,10,PDF + OCR,といえば・というと · Nhắc tới thì liên tưởng đến,11/associate,associate-meaning associate-form,Đối chiếu cụm trang
+TL13,11,PDF + OCR,べきだ · Nên làm theo lẽ phải,11/should,should-meaning should-form,Đối chiếu cụm trang
+TL13,12,PDF + OCR,べきだ · Nên làm theo lẽ phải,11/should,should-meaning should-form,Đối chiếu cụm trang
+TL13,13,PDF + OCR,べきだ · Nên làm theo lẽ phải,11/should,should-meaning should-form,Đối chiếu cụm trang
+TL13,14,PDF + OCR,Kết bài,,,Kết bài
+TL14,1,PDF + OCR,にとって · Xét từ góc nhìn của ai,12/view,view-meaning view-form,Đối chiếu cụm trang
+TL14,2,PDF + OCR,にとって · Xét từ góc nhìn của ai,12/view,view-meaning view-form,Đối chiếu cụm trang
+TL14,3,PDF + OCR,にとって · Xét từ góc nhìn của ai,12/view,view-meaning view-form,Đối chiếu cụm trang
+TL14,4,PDF + OCR,ば〜ほど · Càng thế này càng thế kia,12/more,more-meaning more-form,Đối chiếu cụm trang
+TL14,5,PDF + OCR,ば〜ほど · Càng thế này càng thế kia,12/more,more-meaning more-form,Đối chiếu cụm trang
+TL14,6,PDF + OCR,ば〜ほど · Càng thế này càng thế kia,12/more,more-meaning more-form,Đối chiếu cụm trang
+TL14,7,PDF + OCR,ば〜ほど · Càng thế này càng thế kia,12/more,more-meaning more-form,Đối chiếu cụm trang
+TL14,8,PDF + OCR,によって · Do tác động của một nguyên nhân,12/bycause,bycause-meaning bycause-form,Đối chiếu cụm trang
+TL14,9,PDF + OCR,によって · Do tác động của một nguyên nhân,12/bycause,bycause-meaning bycause-form,Đối chiếu cụm trang
+TL14,10,PDF + OCR,ばかりでなく · Không chỉ một mặt mà còn thêm mặt khác,12/alsomore,alsomore-meaning alsomore-form,Đối chiếu cụm trang
+TL14,11,PDF + OCR,ばかりでなく · Không chỉ một mặt mà còn thêm mặt khác,12/alsomore,alsomore-meaning alsomore-form,Đối chiếu cụm trang
+TL14,12,PDF + OCR,たびに · Mỗi lần xảy ra đều kéo theo việc khác,12/each,each-meaning each-form,Đối chiếu cụm trang
+TL14,13,PDF + OCR,たびに · Mỗi lần xảy ra đều kéo theo việc khác,12/each,each-meaning each-form,Đối chiếu cụm trang
+TL14,14,PDF + OCR,Kết bài,,,Kết bài
+TL15,1,PDF + OCR,間 · Suốt thời gian diễn ra việc kia,14/during,during-meaning during-form,Theo tên tệp vì nhãn bài in khác
+TL15,2,PDF + OCR,間 · Suốt thời gian diễn ra việc kia,14/during,during-meaning during-form,Đối chiếu cụm trang
+TL15,3,PDF + OCR,間 · Suốt thời gian diễn ra việc kia,14/during,during-meaning during-form,Đối chiếu cụm trang
+TL15,4,PDF + OCR,間に · Vào một lúc trong khoảng ấy,14/within,within-meaning within-form,Đối chiếu cụm trang
+TL15,5,PDF + OCR,間に · Vào một lúc trong khoảng ấy,14/within,within-meaning within-form,Đối chiếu cụm trang
+TL15,6,PDF + OCR,間に · Vào một lúc trong khoảng ấy,14/within,within-meaning within-form,Đối chiếu cụm trang
+TL15,7,PDF + OCR,うちに · Tranh thủ trong lúc điều kiện còn thuận lợi,14/chance,chance-meaning chance-form,Đối chiếu cụm trang
+TL15,8,PDF + OCR,うちに · Tranh thủ trong lúc điều kiện còn thuận lợi,14/chance,chance-meaning chance-form,Đối chiếu cụm trang
+TL15,9,PDF + OCR,うちに · Tranh thủ trong lúc điều kiện còn thuận lợi,14/chance,chance-meaning chance-form,Đối chiếu cụm trang
+TL15,10,PDF + OCR,うちに · Trong lúc làm thì dần thay đổi lúc nào không hay,14/gradual,gradual-meaning gradual-form,Đối chiếu cụm trang
+TL15,11,PDF + OCR,うちに · Trong lúc làm thì dần thay đổi lúc nào không hay,14/gradual,gradual-meaning gradual-form,Đối chiếu cụm trang
+TL15,12,PDF + OCR,うちに · Trong lúc làm thì dần thay đổi lúc nào không hay,14/gradual,gradual-meaning gradual-form,Đối chiếu cụm trang
+TL15,13,PDF + OCR,たばかり · Vừa mới theo cảm nhận của người nói,14/recent,recent-meaning recent-form,Đối chiếu cụm trang
+TL15,14,PDF + OCR,たばかり · Vừa mới theo cảm nhận của người nói,14/recent,recent-meaning recent-form,Đối chiếu cụm trang
+TL15,15,PDF + OCR,ばよかった · Giá mà mình đã làm khác / ばいいのに・たらいいな · Mong một điều hiện tại hoặc tương lai thay đổi,08/regret 14/wish,regret-meaning regret-form wish-meaning wish-form,Đối chiếu cụm trang
+TL15,16,PDF + OCR,ばよかった · Giá mà mình đã làm khác / ばいいのに・たらいいな · Mong một điều hiện tại hoặc tương lai thay đổi,08/regret 14/wish,regret-meaning regret-form wish-meaning wish-form,Đối chiếu cụm trang
+TL15,17,PDF + OCR,ばよかった · Giá mà mình đã làm khác / ばいいのに・たらいいな · Mong một điều hiện tại hoặc tương lai thay đổi,08/regret 14/wish,regret-meaning regret-form wish-meaning wish-form,Đối chiếu cụm trang
+TL15,18,PDF + OCR,ばよかった · Giá mà mình đã làm khác / ばいいのに・たらいいな · Mong một điều hiện tại hoặc tương lai thay đổi,08/regret 14/wish,regret-meaning regret-form wish-meaning wish-form,Đối chiếu cụm trang
+TL15,19,PDF + OCR,ばよかった · Giá mà mình đã làm khác / ばいいのに・たらいいな · Mong một điều hiện tại hoặc tương lai thay đổi,08/regret 14/wish,regret-meaning regret-form wish-meaning wish-form,Đối chiếu cụm trang
+TL15,20,PDF + OCR,てもらいたい · Muốn người khác làm giúp,14/wanthelp,wanthelp-meaning wanthelp-form,Đối chiếu cụm trang
+TL15,21,PDF + OCR,てもらいたい · Muốn người khác làm giúp,14/wanthelp,wanthelp-meaning wanthelp-form,Đối chiếu cụm trang
+TL15,22,PDF + OCR,させてもらいたい · Muốn được phép tự làm,14/wantpermit,wantpermit-meaning wantpermit-form,Đối chiếu cụm trang
+TL15,23,PDF + OCR,させてもらいたい · Muốn được phép tự làm,14/wantpermit,wantpermit-meaning wantpermit-form,Đối chiếu cụm trang
+TL15,24,PDF + OCR,てもらってもいいですか · Hỏi xem có thể nhờ người nghe làm giúp,14/request,request-meaning request-form,Đối chiếu cụm trang
+TL15,25,PDF + OCR,てもらってもいいですか · Hỏi xem có thể nhờ người nghe làm giúp,14/request,request-meaning request-form,Đối chiếu cụm trang
+TL15,26,PDF + OCR,てもらってもいいですか · Hỏi xem có thể nhờ người nghe làm giúp,14/request,request-meaning request-form,Đối chiếu cụm trang
+TL15,27,PDF + OCR,てもらってもいいですか · Hỏi xem có thể nhờ người nghe làm giúp,14/request,request-meaning request-form,Đối chiếu cụm trang
+TL16,1,PDF + OCR,れる・られる · Tôn người thực hiện bằng dạng れる,15/respect,respect-meaning respect-form,Đối chiếu cụm trang
+TL16,2,PDF + OCR,れる・られる · Tôn người thực hiện bằng dạng れる,15/respect,respect-meaning respect-form,Đối chiếu cụm trang
+TL16,3,PDF + OCR,れる・られる · Tôn người thực hiện bằng dạng れる,15/respect,respect-meaning respect-form,Đối chiếu cụm trang
+TL16,4,PDF + OCR,お〜になる · Nói trang trọng về hành động của người trên,15/honor,honor-meaning honor-form,Đối chiếu cụm trang
+TL16,5,PDF + OCR,お〜になる · Nói trang trọng về hành động của người trên,15/honor,honor-meaning honor-form,Đối chiếu cụm trang
+TL16,6,PDF + OCR,お〜になる · Nói trang trọng về hành động của người trên,15/honor,honor-meaning honor-form,Đối chiếu cụm trang
+TL16,7,PDF + OCR,尊敬語 · Dùng từ riêng để nâng người hành động,15/special,special-meaning special-form,Đối chiếu cụm trang
+TL16,8,PDF + OCR,尊敬語 · Dùng từ riêng để nâng người hành động,15/special,special-meaning special-form,Đối chiếu cụm trang
+TL16,9,PDF + OCR,尊敬語 · Dùng từ riêng để nâng người hành động,15/special,special-meaning special-form,Nhãn bài 12 trong tài liệu về kính ngữ
+TL16,10,PDF + OCR,お〜する・ご〜する · Hạ hành động phía mình hướng tới khách / 伺う・拝見する · Tỏ kính trọng người mình đến gặp hoặc nhận từ họ,15/humble 15/modest,humble-meaning humble-form modest-meaning modest-form,Đối chiếu cụm trang
+TL16,11,PDF + OCR,お〜する・ご〜する · Hạ hành động phía mình hướng tới khách / 伺う・拝見する · Tỏ kính trọng người mình đến gặp hoặc nhận từ họ,15/humble 15/modest,humble-meaning humble-form modest-meaning modest-form,Đối chiếu cụm trang
+TL16,12,PDF + OCR,お〜する・ご〜する · Hạ hành động phía mình hướng tới khách / 伺う・拝見する · Tỏ kính trọng người mình đến gặp hoặc nhận từ họ,15/humble 15/modest,humble-meaning humble-form modest-meaning modest-form,Đối chiếu cụm trang
+TL16,13,PDF + OCR,お〜する・ご〜する · Hạ hành động phía mình hướng tới khách / 伺う・拝見する · Tỏ kính trọng người mình đến gặp hoặc nhận từ họ,15/humble 15/modest,humble-meaning humble-form modest-meaning modest-form,Đối chiếu cụm trang
+TL16,14,PDF + OCR,伺う・拝見する · Tỏ kính trọng người mình đến gặp hoặc nhận từ họ / 参る・申す・おります · Thưa chuyện nhã nhặn về phía mình,15/modest 15/courteous,modest-meaning modest-form courteous-meaning courteous-form,Đối chiếu cụm trang
+TL17,1,PDF + OCR,てからでなければ · Phải xong bước trước mới có thể làm tiếp,16/first,first-meaning first-form,Đối chiếu cụm trang
+TL17,2,PDF + OCR,てからでなければ · Phải xong bước trước mới có thể làm tiếp,16/first,first-meaning first-form,Đối chiếu cụm trang
+TL17,3,PDF + OCR,てからでなければ · Phải xong bước trước mới có thể làm tiếp,16/first,first-meaning first-form,Đối chiếu cụm trang
+TL17,4,PDF + OCR,うちに · Tranh thủ trong lúc điều kiện còn thuận lợi,14/chance,chance-meaning chance-form,Đối chiếu cụm trang
+TL17,5,PDF + OCR,向け · Được làm dành cho một nhóm,16/audience,audience-meaning audience-form,Đối chiếu cụm trang
+TL17,6,PDF + OCR,向け · Được làm dành cho một nhóm,16/audience,audience-meaning audience-form,Đối chiếu cụm trang
+TL17,7,PDF + OCR,向け · Được làm dành cho một nhóm,16/audience,audience-meaning audience-form,Đối chiếu cụm trang
+TL17,8,PDF + OCR,によって · Tùy vào đối tượng hoặc hoàn cảnh,16/depend,depend-meaning depend-form,Đối chiếu cụm trang
+TL17,9,PDF + OCR,によって · Tùy vào đối tượng hoặc hoàn cảnh,16/depend,depend-meaning depend-form,Đối chiếu cụm trang
+TL17,10,PDF + OCR,によって · Tùy vào đối tượng hoặc hoàn cảnh,16/depend,depend-meaning depend-form,Đối chiếu cụm trang
+TL17,11,PDF + OCR,によって · Tùy vào đối tượng hoặc hoàn cảnh,16/depend,depend-meaning depend-form,Đối chiếu cụm trang
+TL17,12,PDF + OCR,最中に · Ngay giữa lúc việc đang diễn ra,16/middle,middle-meaning middle-form,Đối chiếu cụm trang
+TL17,13,PDF + OCR,最中に · Ngay giữa lúc việc đang diễn ra,16/middle,middle-meaning middle-form,Đối chiếu cụm trang
+TL17,14,PDF + OCR,最中に · Ngay giữa lúc việc đang diễn ra,16/middle,middle-meaning middle-form,Đối chiếu cụm trang
+TL17,15,PDF + OCR,最中に · Ngay giữa lúc việc đang diễn ra,16/middle,middle-meaning middle-form,Đối chiếu cụm trang
+TL17,16,PDF + OCR,かける・かけ · Mới bắt đầu rồi dở dang hoặc suýt làm,16/half,half-meaning half-form,Đối chiếu cụm trang
+TL17,17,PDF + OCR,かける・かけ · Mới bắt đầu rồi dở dang hoặc suýt làm,16/half,half-meaning half-form,Đối chiếu cụm trang
+TL17,18,PDF + OCR,かける・かけ · Mới bắt đầu rồi dở dang hoặc suýt làm,16/half,half-meaning half-form,Đối chiếu cụm trang
+TL18,1,PDF + OCR,とは限らない · Không hẳn lúc nào cũng đúng,18/notalways,notalways-meaning notalways-form,Đối chiếu cụm trang
+TL18,2,PDF + OCR,とは限らない · Không hẳn lúc nào cũng đúng,18/notalways,notalways-meaning notalways-form,Đối chiếu cụm trang
+TL18,3,PDF + OCR,とは限らない · Không hẳn lúc nào cũng đúng,18/notalways,notalways-meaning notalways-form,Đối chiếu cụm trang
+TL18,4,PDF + OCR,"くせに · Đã như vậy mà còn, kèm trách móc",18/blame,blame-meaning blame-form,Đối chiếu cụm trang
+TL18,5,PDF + OCR,"くせに · Đã như vậy mà còn, kèm trách móc",18/blame,blame-meaning blame-form,Đối chiếu cụm trang
+TL18,6,PDF + OCR,"くせに · Đã như vậy mà còn, kèm trách móc",18/blame,blame-meaning blame-form,Đối chiếu cụm trang
+TL18,7,PDF + OCR,っぽい · Trông hơi giống hoặc mang sắc thái ấy / っぽい · Có tính hay làm vậy,18/look 18/habit,look-meaning look-form habit-meaning habit-form,Đối chiếu cụm trang
+TL18,8,PDF + OCR,っぽい · Trông hơi giống hoặc mang sắc thái ấy / っぽい · Có tính hay làm vậy,18/look 18/habit,look-meaning look-form habit-meaning habit-form,Đối chiếu cụm trang
+TL18,9,PDF + OCR,っぽい · Trông hơi giống hoặc mang sắc thái ấy / っぽい · Có tính hay làm vậy / っぽい · Có nhiều thành phần ấy hơn mong đợi,18/look 18/habit 18/rich,look-meaning look-form habit-meaning habit-form rich-meaning rich-form,Đối chiếu cụm trang
+TL18,10,PDF + OCR,っぽい · Trông hơi giống hoặc mang sắc thái ấy / っぽい · Có tính hay làm vậy / っぽい · Có nhiều thành phần ấy hơn mong đợi,18/look 18/habit 18/rich,look-meaning look-form habit-meaning habit-form rich-meaning rich-form,Đối chiếu cụm trang
+TL18,11,PDF + OCR,せいで · Tại nguyên nhân gây kết quả xấu,18/fault,fault-meaning fault-form,Đối chiếu cụm trang
+TL18,12,PDF + OCR,のことだから · Vốn biết tính người ấy nên đoán rằng,18/person,person-meaning person-form,Đối chiếu cụm trang
+TL18,13,PDF + OCR,のことだから · Vốn biết tính người ấy nên đoán rằng,18/person,person-meaning person-form,Đối chiếu cụm trang
+TL18,14,PDF + OCR,のことだから · Vốn biết tính người ấy nên đoán rằng,18/person,person-meaning person-form,Đối chiếu cụm trang
+TL18,15,PDF + OCR,のことだから · Vốn biết tính người ấy nên đoán rằng,18/person,person-meaning person-form,Đối chiếu cụm trang
+TL18,16,PDF + OCR,"気味 · Hơi có dấu hiệu, có phần",18/slight,slight-meaning slight-form,Đối chiếu cụm trang
+TL18,17,PDF + OCR,"気味 · Hơi có dấu hiệu, có phần",18/slight,slight-meaning slight-form,Đối chiếu cụm trang
+TL18,18,PDF + OCR,"気味 · Hơi có dấu hiệu, có phần",18/slight,slight-meaning slight-form,Đối chiếu cụm trang
+TL18,19,PDF + OCR,Kết bài,,,Kết bài
+TL19,1,PDF + OCR,と · Cứ thế này thì có kết quả kia / と · Làm một việc rồi phát hiện điều gì,02/auto 02/discover,auto-meaning auto-form discover-meaning discover-form,Đối chiếu cụm trang
+TL19,2,PDF + OCR,と · Cứ thế này thì có kết quả kia / と · Làm một việc rồi phát hiện điều gì,02/auto 02/discover,auto-meaning auto-form discover-meaning discover-form,Đối chiếu cụm trang
+TL19,3,PDF + OCR,"ほど・くらい · Đến mức, đến nỗi",02/degree,degree-meaning degree-form,Đối chiếu cụm trang
+TL19,4,PDF + OCR,"ほど・くらい · Đến mức, đến nỗi",02/degree,degree-meaning degree-form,Đối chiếu cụm trang
+TL19,5,PDF + OCR,"ほど・くらい · Đến mức, đến nỗi",02/degree,degree-meaning degree-form,Đối chiếu cụm trang
+TL19,6,PDF + OCR,ていく · Đi xa điểm nhìn hoặc tiếp diễn về sau / てくる · Đi làm một việc rồi trở về / てくる · Tiến lại gần hoặc kéo dài tới hiện tại,02/away 02/roundtrip 02/toward,away-meaning away-form roundtrip-meaning roundtrip-form toward-meaning toward-form,Đối chiếu cụm trang
+TL19,7,PDF + OCR,ていく · Đi xa điểm nhìn hoặc tiếp diễn về sau / てくる · Đi làm một việc rồi trở về / てくる · Tiến lại gần hoặc kéo dài tới hiện tại,02/away 02/roundtrip 02/toward,away-meaning away-form roundtrip-meaning roundtrip-form toward-meaning toward-form,Đối chiếu cụm trang
+TL19,8,PDF + OCR,ていく · Đi xa điểm nhìn hoặc tiếp diễn về sau / てくる · Đi làm một việc rồi trở về / てくる · Tiến lại gần hoặc kéo dài tới hiện tại,02/away 02/roundtrip 02/toward,away-meaning away-form roundtrip-meaning roundtrip-form toward-meaning toward-form,Đối chiếu cụm trang
+TL19,9,PDF + OCR,続ける · Liên tục duy trì hành động,02/continue,continue-meaning continue-form,Đối chiếu cụm trang
+TL19,10,PDF + OCR,続ける · Liên tục duy trì hành động,02/continue,continue-meaning continue-form,Đối chiếu cụm trang
+TL19,11,PDF + OCR,と · Cứ thế này thì có kết quả kia / たら · Nếu hoặc sau khi điều kiện xảy ra / ば · Nếu thỏa điều kiện cần xét / なら · Nếu là chuyện vừa nói đến,02/auto 02/tara 02/ba 02/nara,auto-meaning auto-form tara-meaning tara-form ba-meaning ba-form nara-meaning nara-form,Đối chiếu cụm trang
+TL19,12,PDF + OCR,と · Cứ thế này thì có kết quả kia / たら · Nếu hoặc sau khi điều kiện xảy ra / ば · Nếu thỏa điều kiện cần xét / なら · Nếu là chuyện vừa nói đến,02/auto 02/tara 02/ba 02/nara,auto-meaning auto-form tara-meaning tara-form ba-meaning ba-form nara-meaning nara-form,Đối chiếu cụm trang
+TL19,13,PDF + OCR,と · Cứ thế này thì có kết quả kia / たら · Nếu hoặc sau khi điều kiện xảy ra / ば · Nếu thỏa điều kiện cần xét / なら · Nếu là chuyện vừa nói đến,02/auto 02/tara 02/ba 02/nara,auto-meaning auto-form tara-meaning tara-form ba-meaning ba-form nara-meaning nara-form,Đối chiếu cụm trang
+TL19,14,PDF + OCR,と · Cứ thế này thì có kết quả kia / たら · Nếu hoặc sau khi điều kiện xảy ra / ば · Nếu thỏa điều kiện cần xét / なら · Nếu là chuyện vừa nói đến,02/auto 02/tara 02/ba 02/nara,auto-meaning auto-form tara-meaning tara-form ba-meaning ba-form nara-meaning nara-form,Đối chiếu cụm trang
+TL19,15,PDF + OCR,と · Cứ thế này thì có kết quả kia / たら · Nếu hoặc sau khi điều kiện xảy ra / ば · Nếu thỏa điều kiện cần xét / なら · Nếu là chuyện vừa nói đến,02/auto 02/tara 02/ba 02/nara,auto-meaning auto-form tara-meaning tara-form ba-meaning ba-form nara-meaning nara-form,Đối chiếu cụm trang
+TL19,16,PDF + OCR,Kết bài,,,Kết bài
+TL20,1,PPTX,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ,03/quote,quote-meaning quote-form,Đối chiếu cụm trang
+TL20,2,PPTX,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ,03/quote,quote-meaning quote-form,Đối chiếu cụm trang
+TL20,3,PPTX,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ,03/quote,quote-meaning quote-form,Đối chiếu cụm trang
+TL20,4,PPTX,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ,03/quote,quote-meaning quote-form,Đối chiếu cụm trang
+TL20,5,PPTX,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ / って · Trích nguyên lời nói hoặc ý nghĩ trong hội thoại / って · Đưa một chủ đề vào lời nói,03/quote 03/cite 08/topic,quote-meaning quote-form cite-meaning cite-form topic-meaning topic-form,Đối chiếu cụm trang
+TL20,6,PPTX,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ / って · Trích nguyên lời nói hoặc ý nghĩ trong hội thoại / んだって・だって · Kể lại điều vừa nghe một cách thân mật,03/quote 03/cite 03/casual-news,quote-meaning quote-form cite-meaning cite-form casual-news-meaning casual-news-form,Tách dẫn lời và truyền tin ở cuối câu
+TL20,7,PPTX,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ,03/quote,quote-meaning quote-form,Đối chiếu cụm trang
+TL20,8,PPTX,させてもらう・させてくれる · Được ai cho phép làm,03/permit,permit-meaning permit-form,Đối chiếu cụm trang
+TL20,9,PPTX,させてもらう・させてくれる · Được ai cho phép làm / させる · Bắt hoặc cho phép làm,03/permit 03/cause,permit-meaning permit-form cause-meaning cause-form,Đối chiếu cụm trang
+TL20,10,PPTX,させてもらう・させてくれる · Được ai cho phép làm / させる · Bắt hoặc cho phép làm,03/permit 03/cause,permit-meaning permit-form cause-meaning cause-form,Đối chiếu cụm trang
+TL20,11,PPTX,させてもらう・させてくれる · Được ai cho phép làm,03/permit,permit-meaning permit-form,Đối chiếu cụm trang
+TL20,12,PPTX,させてもらう・させてくれる · Được ai cho phép làm,03/permit,permit-meaning permit-form,Đối chiếu cụm trang
+TL20,13,PPTX,させてもらう・させてくれる · Được ai cho phép làm,03/permit,permit-meaning permit-form,Đối chiếu cụm trang
+TL20,14,PPTX,させてもらう・させてくれる · Được ai cho phép làm,03/permit,permit-meaning permit-form,Đối chiếu cụm trang
+TL20,15,PPTX,させてもらう・させてくれる · Được ai cho phép làm,03/permit,permit-meaning permit-form,Đối chiếu cụm trang
+TL20,16,PPTX,させてもらう・させてくれる · Được ai cho phép làm,03/permit,permit-meaning permit-form,Đối chiếu cụm trang
+TL20,17,PPTX,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL20,18,PPTX,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL20,19,PPTX,させる · Bắt hoặc cho phép làm / させられる · Bị ép thực hiện hành động,03/cause 03/forced,cause-meaning cause-form forced-meaning forced-form,Đối chiếu cụm trang
+TL20,20,PPTX,れる・られる · Người chịu tác động làm chủ đề / させられる · Bị ép thực hiện hành động,03/passive 03/forced,passive-meaning passive-form forced-meaning forced-form,Đối chiếu cụm trang
+TL20,21,PPTX,れる・られる · Người chịu tác động làm chủ đề / させられる · Bị ép thực hiện hành động,03/passive 03/forced,passive-meaning passive-form forced-meaning forced-form,Đối chiếu cụm trang
+TL20,22,PPTX,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL20,23,PPTX,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL20,24,PPTX,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL20,25,PPTX,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL20,26,PPTX,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL20,27,PPTX,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL20,28,PPTX,がる · Biểu lộ cảm xúc ra bên ngoài,03/feeling,feeling-meaning feeling-form,Đối chiếu cụm trang
+TL20,29,PPTX,がる · Biểu lộ cảm xúc ra bên ngoài / たがる・欲しがる · Quan sát người khác muốn làm hoặc muốn có,03/feeling 03/desire,feeling-meaning feeling-form desire-meaning desire-form,Đối chiếu cụm trang
+TL20,30,PPTX,がる · Biểu lộ cảm xúc ra bên ngoài / たがる・欲しがる · Quan sát người khác muốn làm hoặc muốn có,03/feeling 03/desire,feeling-meaning feeling-form desire-meaning desire-form,Đối chiếu cụm trang
+TL20,31,PPTX,がる · Biểu lộ cảm xúc ra bên ngoài / たがる・欲しがる · Quan sát người khác muốn làm hoặc muốn có,03/feeling 03/desire,feeling-meaning feeling-form desire-meaning desire-form,Đối chiếu cụm trang
+TL20,32,PPTX,がる · Biểu lộ cảm xúc ra bên ngoài / たがる・欲しがる · Quan sát người khác muốn làm hoặc muốn có,03/feeling 03/desire,feeling-meaning feeling-form desire-meaning desire-form,Đối chiếu cụm trang
+TL20,33,PPTX,がる · Biểu lộ cảm xúc ra bên ngoài / たがる・欲しがる · Quan sát người khác muốn làm hoặc muốn có,03/feeling 03/desire,feeling-meaning feeling-form desire-meaning desire-form,Đối chiếu cụm trang
+TL20,34,PPTX,がる · Biểu lộ cảm xúc ra bên ngoài / たがる・欲しがる · Quan sát người khác muốn làm hoặc muốn có,03/feeling 03/desire,feeling-meaning feeling-form desire-meaning desire-form,Đối chiếu cụm trang
+TL20,35,PPTX,たとたん · Ngay khoảnh khắc ấy thì bất ngờ,03/instant,instant-meaning instant-form,Đối chiếu cụm trang
+TL20,36,PPTX,たとたん · Ngay khoảnh khắc ấy thì bất ngờ,03/instant,instant-meaning instant-form,Đối chiếu cụm trang
+TL20,37,PPTX,たとたん · Ngay khoảnh khắc ấy thì bất ngờ,03/instant,instant-meaning instant-form,Đối chiếu cụm trang
+TL20,38,PPTX,たとたん · Ngay khoảnh khắc ấy thì bất ngờ,03/instant,instant-meaning instant-form,Đối chiếu cụm trang
+TL20,39,PPTX,たとたん · Ngay khoảnh khắc ấy thì bất ngờ,03/instant,instant-meaning instant-form,Đối chiếu cụm trang
+TL20,40,PPTX,"出す · Bỗng bật lên, đột nhiên bắt đầu",04/burst,burst-meaning burst-form,Chuyển sang bài 04
+TL21,1,PDF + OCR,させる · Bắt hoặc cho phép làm,03/cause,cause-meaning cause-form,Đối chiếu cụm trang
+TL21,2,PDF + OCR,させる · Bắt hoặc cho phép làm,03/cause,cause-meaning cause-form,Đối chiếu cụm trang
+TL21,3,PDF + OCR,させる · Bắt hoặc cho phép làm,03/cause,cause-meaning cause-form,Đối chiếu cụm trang
+TL21,4,PDF + OCR,れる・られる · Người chịu tác động làm chủ đề,03/passive,passive-meaning passive-form,Đối chiếu cụm trang
+TL21,5,PDF + OCR,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL21,6,PDF + OCR,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL21,7,PDF + OCR,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL21,8,PDF + OCR,させられる · Bị ép thực hiện hành động,03/forced,forced-meaning forced-form,Đối chiếu cụm trang
+TL22,1,PDF + OCR,"出す · Bỗng bật lên, đột nhiên bắt đầu",04/burst,burst-meaning burst-form,Đối chiếu cụm trang
+TL22,2,PDF + OCR,"出す · Bỗng bật lên, đột nhiên bắt đầu",04/burst,burst-meaning burst-form,Đối chiếu cụm trang
+TL22,3,PDF + OCR,"出す · Bỗng bật lên, đột nhiên bắt đầu",04/burst,burst-meaning burst-form,Đối chiếu cụm trang
+TL22,4,PDF + OCR,ようとする · Ngay lúc sắp sửa làm,04/attempt,attempt-meaning attempt-form,Đối chiếu cụm trang
+TL22,5,PDF + OCR,ようとする · Ngay lúc sắp sửa làm,04/attempt,attempt-meaning attempt-form,Đối chiếu cụm trang
+TL22,6,PDF + OCR,ようとする · Ngay lúc sắp sửa làm / ようとする · Cố gắng thực hiện một việc khó,04/attempt 04/tryhard,attempt-meaning attempt-form tryhard-meaning tryhard-form,Đối chiếu cụm trang
+TL22,7,PDF + OCR,ようとする · Ngay lúc sắp sửa làm / ようとする · Cố gắng thực hiện một việc khó / ようとしない · Không có ý định hoặc không chịu làm,04/attempt 04/tryhard 04/refuse,attempt-meaning attempt-form tryhard-meaning tryhard-form refuse-meaning refuse-form,Đối chiếu cụm trang
+TL22,8,PDF + OCR,ようとする · Ngay lúc sắp sửa làm / ようとする · Cố gắng thực hiện một việc khó / ようとしない · Không có ý định hoặc không chịu làm,04/attempt 04/tryhard 04/refuse,attempt-meaning attempt-form tryhard-meaning tryhard-form refuse-meaning refuse-form,Đối chiếu cụm trang
+TL22,9,PDF + OCR,ようとする · Ngay lúc sắp sửa làm / ようとしない · Không có ý định hoặc không chịu làm,04/attempt 04/refuse,attempt-meaning attempt-form refuse-meaning refuse-form,Đối chiếu cụm trang
+TL22,10,PDF + OCR,ことがある · Đôi lúc có hoặc không làm,04/sometimes,sometimes-meaning sometimes-form,Đối chiếu cụm trang
+TL22,11,PDF + OCR,ことがある · Đôi lúc có hoặc không làm,04/sometimes,sometimes-meaning sometimes-form,Đối chiếu cụm trang
+TL22,12,PDF + OCR,ことがある · Đôi lúc có hoặc không làm,04/sometimes,sometimes-meaning sometimes-form,Đối chiếu cụm trang
+TL22,13,PDF + OCR,ことがある · Đôi lúc có hoặc không làm,04/sometimes,sometimes-meaning sometimes-form,Đối chiếu cụm trang
+TL22,14,PDF + OCR,させておく · Cứ để ai tiếp tục làm,04/leave,leave-meaning leave-form,Đối chiếu cụm trang
+TL22,15,PDF + OCR,させておく · Cứ để ai tiếp tục làm,04/leave,leave-meaning leave-form,Đối chiếu cụm trang
+TL22,16,PDF + OCR,させておく · Cứ để ai tiếp tục làm,04/leave,leave-meaning leave-form,Đối chiếu cụm trang
+TL22,17,PDF + OCR,られてしまう · Tiếc vì bị người khác làm gì,04/regret-passive,regret-passive-meaning regret-passive-form,Đối chiếu cụm trang
+TL22,18,PDF + OCR,られてしまう · Tiếc vì bị người khác làm gì,04/regret-passive,regret-passive-meaning regret-passive-form,Đối chiếu cụm trang
+TL22,19,PDF + OCR,られてしまう · Tiếc vì bị người khác làm gì,04/regret-passive,regret-passive-meaning regret-passive-form,Đối chiếu cụm trang
+TL23,1,PDF + OCR,によって · Bằng phương pháp nào đó,05/means,means-meaning means-form,Đối chiếu cụm trang
+TL23,2,PDF + OCR,によって · Bằng phương pháp nào đó,05/means,means-meaning means-form,Đối chiếu cụm trang
+TL23,3,PDF + OCR,によって · Bằng phương pháp nào đó,05/means,means-meaning means-form,Đối chiếu cụm trang
+TL23,4,PDF + OCR,に対して · Hướng hành động hay thái độ tới ai,05/target,target-meaning target-form,Đối chiếu cụm trang
+TL23,5,PDF + OCR,に対して · Hướng hành động hay thái độ tới ai,05/target,target-meaning target-form,Đối chiếu cụm trang
+TL23,6,PDF + OCR,に対して · Hướng hành động hay thái độ tới ai,05/target,target-meaning target-form,Đối chiếu cụm trang
+TL23,7,PDF + OCR,に対して · Hướng hành động hay thái độ tới ai / のに対して · Đặt hai đối tượng tương phản,05/target 05/contrast,target-meaning target-form contrast-meaning contrast-form,Đối chiếu cụm trang
+TL23,8,PDF + OCR,のに対して · Đặt hai đối tượng tương phản,05/contrast,contrast-meaning contrast-form,Đối chiếu cụm trang
+TL23,9,PDF + OCR,のに対して · Đặt hai đối tượng tương phản,05/contrast,contrast-meaning contrast-form,Đối chiếu cụm trang
+TL23,10,PDF + OCR,ために · Để đạt được mục tiêu / ため（に） · Do nguyên nhân được nêu,05/purpose 05/reason,purpose-meaning purpose-form reason-meaning reason-form,Đối chiếu cụm trang
+TL23,11,PDF + OCR,ために · Để đạt được mục tiêu / ため（に） · Do nguyên nhân được nêu,05/purpose 05/reason,purpose-meaning purpose-form reason-meaning reason-form,Đối chiếu cụm trang
+TL23,12,PDF + OCR,ために · Để đạt được mục tiêu / ため（に） · Do nguyên nhân được nêu,05/purpose 05/reason,purpose-meaning purpose-form reason-meaning reason-form,Đối chiếu cụm trang
+TL23,13,PDF + OCR,ために · Để đạt được mục tiêu / ため（に） · Do nguyên nhân được nêu,05/purpose 05/reason,purpose-meaning purpose-form reason-meaning reason-form,Đối chiếu cụm trang
+TL23,14,PDF + OCR,につき · Tính theo mỗi đơn vị,05/per,per-meaning per-form,Đối chiếu cụm trang
+TL23,15,PDF + OCR,につき · Tính theo mỗi đơn vị,05/per,per-meaning per-form,Đối chiếu cụm trang
+TL23,16,PDF + OCR,とおりに・どおりに · Làm đúng theo chỉ dẫn hay dự kiến,05/as,as-meaning as-form,Đối chiếu cụm trang
+TL23,17,PDF + OCR,とおりに・どおりに · Làm đúng theo chỉ dẫn hay dự kiến,05/as,as-meaning as-form,Đối chiếu cụm trang
+TL23,18,PDF + OCR,とおりに・どおりに · Làm đúng theo chỉ dẫn hay dự kiến,05/as,as-meaning as-form,Đối chiếu cụm trang
+TL23,19,PDF + OCR,とおりに・どおりに · Làm đúng theo chỉ dẫn hay dự kiến,05/as,as-meaning as-form,Đối chiếu cụm trang
+TL24,1,PDF + OCR,を通して・を通じて · Thông qua người hoặc kênh trung gian,06/via,via-meaning via-form,Đối chiếu cụm trang
+TL24,2,PDF + OCR,を通して・を通じて · Thông qua người hoặc kênh trung gian,06/via,via-meaning via-form,Đối chiếu cụm trang
+TL24,3,PDF + OCR,を通して・を通じて · Thông qua người hoặc kênh trung gian,06/via,via-meaning via-form,Đối chiếu cụm trang
+TL24,4,PDF + OCR,を通して・を通じて · Thông qua người hoặc kênh trung gian,06/via,via-meaning via-form,Đối chiếu cụm trang
+TL24,5,PDF + OCR,みたいな・ような · Nêu một trường hợp tiêu biểu,06/example,example-meaning example-form,Đối chiếu cụm trang
+TL24,6,PDF + OCR,みたいな・ような · Nêu một trường hợp tiêu biểu,06/example,example-meaning example-form,Đối chiếu cụm trang
+TL24,7,PDF + OCR,みたいな・ような · Nêu một trường hợp tiêu biểu,06/example,example-meaning example-form,Đối chiếu cụm trang
+TL24,8,PDF + OCR,みたいな・ような · Nêu một trường hợp tiêu biểu,06/example,example-meaning example-form,Đối chiếu cụm trang
+TL24,9,PDF + OCR,みたいな・ような · Nêu một trường hợp tiêu biểu,06/example,example-meaning example-form,Đối chiếu cụm trang
+TL24,10,PDF + OCR,みたいな・ような · Nêu một trường hợp tiêu biểu,06/example,example-meaning example-form,Đối chiếu cụm trang
+TL24,11,PDF + OCR,によると · Theo một nguồn cung cấp tin / そうだ · Nghe nói dựa trên lời người khác,06/source 06/heard,source-meaning source-form heard-meaning heard-form,Đối chiếu cụm trang
+TL24,12,PDF + OCR,によると · Theo một nguồn cung cấp tin / そうだ · Nghe nói dựa trên lời người khác,06/source 06/heard,source-meaning source-form heard-meaning heard-form,Đối chiếu cụm trang
+TL24,13,PDF + OCR,によると · Theo một nguồn cung cấp tin / そうだ · Nghe nói dựa trên lời người khác,06/source 06/heard,source-meaning source-form heard-meaning heard-form,Đối chiếu cụm trang
+TL24,14,PDF + OCR,によると · Theo một nguồn cung cấp tin / そうだ · Nghe nói dựa trên lời người khác,06/source 06/heard,source-meaning source-form heard-meaning heard-form,Đối chiếu cụm trang
+TL24,15,PDF + OCR,ということだ・とのことだ · Thuật lại tin hoặc lời nhắn,06/report,report-meaning report-form,Đối chiếu cụm trang
+TL24,16,PDF + OCR,ということだ・とのことだ · Thuật lại tin hoặc lời nhắn,06/report,report-meaning report-form,Đối chiếu cụm trang
+TL24,17,PDF + OCR,について · Về chủ đề được bàn tới,06/about,about-meaning about-form,Đối chiếu cụm trang
+TL24,18,PDF + OCR,について · Về chủ đề được bàn tới,06/about,about-meaning about-form,Đối chiếu cụm trang
+TL24,19,PDF + OCR,Kết bài,,,Kết bài
+TL25,1,PDF + OCR,たって・だって · Dù có như thế thì vẫn,07/even,even-meaning even-form,Đối chiếu cụm trang
+TL25,2,PDF + OCR,っけ · Hỏi lại điều đã quên,07/recall,recall-meaning recall-form,Đối chiếu cụm trang
+TL25,3,PDF + OCR,っけ · Hỏi lại điều đã quên,07/recall,recall-meaning recall-form,Đối chiếu cụm trang
+TL25,4,PDF + OCR,っけ · Hỏi lại điều đã quên,07/recall,recall-meaning recall-form,Đối chiếu cụm trang
+TL25,5,PDF + OCR,っけ · Hỏi lại điều đã quên / に決まっている · Chắc chắn là như vậy,07/recall 08/certain,recall-meaning recall-form certain-meaning certain-form,Chuyển từ bài 07 sang 08 giữa trang
+TL25,6,PDF + OCR,に決まっている · Chắc chắn là như vậy,08/certain,certain-meaning certain-form,Đối chiếu cụm trang
+TL25,7,PDF + OCR,に決まっている · Chắc chắn là như vậy,08/certain,certain-meaning certain-form,Đối chiếu cụm trang
+TL25,8,PDF + OCR,に決まっている · Chắc chắn là như vậy,08/certain,certain-meaning certain-form,Đối chiếu cụm trang
+TL25,9,PDF + OCR,じゃない・じゃん · Nhắc điều hiển nhiên để người nghe đồng tình,08/agree,agree-meaning agree-form,Đối chiếu cụm trang
+TL25,10,PDF + OCR,じゃない・じゃん · Nhắc điều hiển nhiên để người nghe đồng tình,08/agree,agree-meaning agree-form,Đối chiếu cụm trang
+TL25,11,PDF + OCR,じゃない・じゃん · Nhắc điều hiển nhiên để người nghe đồng tình,08/agree,agree-meaning agree-form,Đối chiếu cụm trang
+TL25,12,PDF + OCR,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ / って · Trích nguyên lời nói hoặc ý nghĩ trong hội thoại / って · Đưa một chủ đề vào lời nói,03/quote 03/cite 08/topic,quote-meaning quote-form cite-meaning cite-form topic-meaning topic-form,Đối chiếu cụm trang
+TL25,13,PDF + OCR,って · Gọi tên hoặc dẫn nội dung trong khẩu ngữ / って · Trích nguyên lời nói hoặc ý nghĩ trong hội thoại / って · Đưa một chủ đề vào lời nói,03/quote 03/cite 08/topic,quote-meaning quote-form cite-meaning cite-form topic-meaning topic-form,Đối chiếu cụm trang
+TL25,14,PDF + OCR,みたいだ · Có vẻ như theo dấu hiệu,08/seems,seems-meaning seems-form,Đối chiếu cụm trang
+TL25,15,PDF + OCR,みたいだ · Có vẻ như theo dấu hiệu,08/seems,seems-meaning seems-form,Đối chiếu cụm trang
+TL25,16,PDF + OCR,みたいだ · Có vẻ như theo dấu hiệu,08/seems,seems-meaning seems-form,Đối chiếu cụm trang
+TL25,17,PDF + OCR,ばよかった · Giá mà mình đã làm khác,08/regret,regret-meaning regret-form,Đối chiếu cụm trang
+TL25,18,PDF + OCR,ばよかった · Giá mà mình đã làm khác,08/regret,regret-meaning regret-form,Đối chiếu cụm trang
+TL25,19,PDF + OCR,ばよかった · Giá mà mình đã làm khác,08/regret,regret-meaning regret-form,Đối chiếu cụm trang
+TL25,20,PDF + OCR,てばかりいる · Cứ lặp mãi một hành động / ばかり · Hầu hết hoặc chỉ toàn một loại,08/only 08/only-noun,only-meaning only-form only-noun-meaning only-noun-form,Đối chiếu cụm trang
+TL25,21,PDF + OCR,てばかりいる · Cứ lặp mãi một hành động / ばかり · Hầu hết hoặc chỉ toàn một loại,08/only 08/only-noun,only-meaning only-form only-noun-meaning only-noun-form,Đối chiếu cụm trang
+TL25,22,PDF + OCR,てばかりいる · Cứ lặp mãi một hành động / ばかり · Hầu hết hoặc chỉ toàn một loại,08/only 08/only-noun,only-meaning only-form only-noun-meaning only-noun-form,Đối chiếu cụm trang
+TL26,1,PDF + OCR,みたいに・みたいな · Ví một thứ giống thứ khác,09/simile,simile-meaning simile-form,Đối chiếu cụm trang
+TL26,2,PDF + OCR,みたいに・みたいな · Ví một thứ giống thứ khác,09/simile,simile-meaning simile-form,Đối chiếu cụm trang
+TL26,3,PDF + OCR,みたいに・みたいな · Ví một thứ giống thứ khác,09/simile,simile-meaning simile-form,Đối chiếu cụm trang
+TL26,4,PDF + OCR,みたいに・みたいな · Ví một thứ giống thứ khác,09/simile,simile-meaning simile-form,Đối chiếu cụm trang
+TL26,5,PDF + OCR,みたいに・みたいな · Ví một thứ giống thứ khác,09/simile,simile-meaning simile-form,Đối chiếu cụm trang
+TL26,6,PDF + OCR,"はもちろん · Điều đầu đương nhiên, còn thêm điều sau",09/ofcourse,ofcourse-meaning ofcourse-form,Đối chiếu cụm trang
+TL26,7,PDF + OCR,"はもちろん · Điều đầu đương nhiên, còn thêm điều sau",09/ofcourse,ofcourse-meaning ofcourse-form,Đối chiếu cụm trang
+TL26,8,PDF + OCR,ほど〜ない · A không bằng B về một tiêu chí,09/less,less-meaning less-form,Đối chiếu cụm trang
+TL26,9,PDF + OCR,ほど〜ない · A không bằng B về một tiêu chí,09/less,less-meaning less-form,Đối chiếu cụm trang
+TL26,10,PDF + OCR,ほど〜ない · A không bằng B về một tiêu chí,09/less,less-meaning less-form,Đối chiếu cụm trang
+TL26,11,PDF + OCR,ほど〜ない · A không bằng B về một tiêu chí,09/less,less-meaning less-form,Đối chiếu cụm trang
+TL26,12,PDF + OCR,"かわりに · Thay cho người hoặc cách làm khác / かわりに · Đổi lại, bù cho mặt kia",09/instead 09/trade,instead-meaning instead-form trade-meaning trade-form,Đối chiếu cụm trang
+TL26,13,PDF + OCR,"かわりに · Thay cho người hoặc cách làm khác / かわりに · Đổi lại, bù cho mặt kia",09/instead 09/trade,instead-meaning instead-form trade-meaning trade-form,Đối chiếu cụm trang
+TL26,14,PDF + OCR,"かわりに · Thay cho người hoặc cách làm khác / かわりに · Đổi lại, bù cho mặt kia",09/instead 09/trade,instead-meaning instead-form trade-meaning trade-form,Đối chiếu cụm trang
+TL26,15,PDF + OCR,"かわりに · Thay cho người hoặc cách làm khác / かわりに · Đổi lại, bù cho mặt kia",09/instead 09/trade,instead-meaning instead-form trade-meaning trade-form,Đối chiếu cụm trang
+TL26,16,PDF + OCR,Kết bài,,,Kết bài
+TL27,1,PDF + OCR,てなんかいない · Phủ nhận mạnh việc bị gán cho mình,19/deny,deny-meaning deny-form,Đối chiếu cụm trang
+TL27,2,PDF + OCR,てなんかいない · Phủ nhận mạnh việc bị gán cho mình,19/deny,deny-meaning deny-form,Đối chiếu cụm trang
+TL27,3,PDF + OCR,てなんかいない · Phủ nhận mạnh việc bị gán cho mình,19/deny,deny-meaning deny-form,Đối chiếu cụm trang
+TL27,4,PDF + OCR,さえ · Ngay đến trường hợp tối thiểu cũng,19/evenone,evenone-meaning evenone-form,Đối chiếu cụm trang
+TL27,5,PDF + OCR,さえ · Ngay đến trường hợp tối thiểu cũng,19/evenone,evenone-meaning evenone-form,Đối chiếu cụm trang
+TL27,6,PDF + OCR,さえ · Ngay đến trường hợp tối thiểu cũng,19/evenone,evenone-meaning evenone-form,Đối chiếu cụm trang
+TL27,7,PDF + OCR,"ほど・くらい · Đến mức, đến nỗi",02/degree,degree-meaning degree-form,Đối chiếu cụm trang
+TL27,8,PDF + OCR,"ほど・くらい · Đến mức, đến nỗi",02/degree,degree-meaning degree-form,Đối chiếu cụm trang
+TL27,9,PDF + OCR,くらい・ぐらい · Ít nhất cũng nên hoặc có thể làm,19/minimum,minimum-meaning minimum-form,Đối chiếu cụm trang
+TL27,10,PDF + OCR,くらい・ぐらい · Ít nhất cũng nên hoặc có thể làm,19/minimum,minimum-meaning minimum-form,Đối chiếu cụm trang
+TL27,11,PDF + OCR,っぱなし · Cứ để nguyên do quên xử lý,19/neglect,neglect-meaning neglect-form,Đối chiếu cụm trang
+TL27,12,PDF + OCR,っぱなし · Cứ để nguyên do quên xử lý,19/neglect,neglect-meaning neglect-form,Đối chiếu cụm trang
+TL27,13,PDF + OCR,っぱなし · Cứ để nguyên do quên xử lý,19/neglect,neglect-meaning neglect-form,Đối chiếu cụm trang
+TL27,14,PDF + OCR,っぱなし · Liên tục ở trạng thái ấy không nghỉ,19/constant,constant-meaning constant-form,Đối chiếu cụm trang
+TL27,15,PDF + OCR,っぱなし · Liên tục ở trạng thái ấy không nghỉ,19/constant,constant-meaning constant-form,Đối chiếu cụm trang
+TL27,16,PDF + OCR,だらけ · Đầy những thứ không mong muốn,19/full,full-meaning full-form,Đối chiếu cụm trang
+TL27,17,PDF + OCR,だらけ · Đầy những thứ không mong muốn,19/full,full-meaning full-form,Đối chiếu cụm trang
+TL27,18,PDF + OCR,"によると · Theo một nguồn cung cấp tin / そうだ · Nghe nói dựa trên lời người khác / らしい · Nghe đâu, có tin là",06/source 06/heard 19/hearsay,source-meaning source-form heard-meaning heard-form hearsay-meaning hearsay-form,Đối chiếu cụm trang
+TL27,19,PDF + OCR,らしい · Đúng với nét vốn có của đối tượng,19/typical,typical-meaning typical-form,Đối chiếu cụm trang
+TL27,20,PDF + OCR,らしい · Đúng với nét vốn có của đối tượng,19/typical,typical-meaning typical-form,Đối chiếu cụm trang
+TL27,21,PDF + OCR,らしい · Đúng với nét vốn có của đối tượng,19/typical,typical-meaning typical-form,Đối chiếu cụm trang
+TL27,22,PDF + OCR,らしい · Đúng với nét vốn có của đối tượng,19/typical,typical-meaning typical-form,Đối chiếu cụm trang
+TL27,23,PDF + OCR,らしい · Đúng với nét vốn có của đối tượng,19/typical,typical-meaning typical-form,Đối chiếu cụm trang
+TL27,24,PDF + OCR,らしい · Đúng với nét vốn có của đối tượng,19/typical,typical-meaning typical-form,Đối chiếu cụm trang

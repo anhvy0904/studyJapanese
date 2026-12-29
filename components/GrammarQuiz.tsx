@@ -1,0 +1,126 @@
+'use client';
+import { Suspense, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { base, normalized, pointUrl, prefix, quizUrl, type Question } from '@/lib/grammar';
+import { countAttempt } from '@/lib/grammarReview';
+import { needsReview, readStudy, recordLesson, recordStudyItem } from '@/lib/study';
+import { useSessionSnapshot, useStudySession } from './useStudy';
+
+type Props={id:string;title:string;questions:Question[];mixed?:string};
+type Mark={value:string;correct:boolean;help:boolean;typed:boolean};
+type Run={at:number;marks:Record<string,Mark>;typed:boolean;value:string;hint:number;retry:boolean};
+const fresh:Run={at:0,marks:{},typed:false,value:'',hint:0,retry:false};
+export function GrammarQuiz(props:Props){
+  return <section className="study-surface space-y-4" id="practice">
+    <h2>Luyện tập</h2>
+    <Suspense fallback={<p>Đang mở câu hỏi…</p>}><SelectRun {...props}/></Suspense>
+  </section>;
+}
+function SelectRun(props:Props){
+  const target=useSearchParams().get('target')||'';
+  const match=props.questions.find(q=>q.id===target);
+  if(target&&!match)return <p>Câu này đã được cập nhật. <a className="underline" href={base+'/'+props.id}>Mở lại mục lục</a></p>;
+  if(!props.questions.length)return <p>Chưa có câu đã duyệt để chấm.</p>;
+  return <Practice {...props} key={target||props.mixed||props.id} questions={match?[match]:props.questions} single={!!match}/>;
+}
+function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
+  const total=questions.length;
+  const unit=prefix+id;
+  const sessionId=unit+':quiz'+(single?':'+questions[0].id+':review':mixed?':'+mixed:'');
+  const [s,set]=useState(fresh);
+  const lock=useRef(false);
+  const [notice,setNotice]=useState('');
+  const {ready,error}=useSessionSnapshot('jlptn3:v2:session:'+sessionId+':'+questions.map(q=>q.id).join('.'),s,set,
+    (v):v is Run=>{
+      const r=v as Run;
+      return !!r&&Number.isInteger(r.at)&&r.at>=0&&r.at<=total&&typeof r.value==='string'&&
+        typeof r.typed==='boolean'&&Number.isInteger(r.hint)&&!!r.marks&&typeof r.marks==='object'&&
+        Object.entries(r.marks).every(([key,m])=>questions.some(q=>q.id===key)&&!!m&&typeof m.value==='string'&&typeof m.correct==='boolean');
+    });
+  const done=s.at>=total;
+  const q=questions[s.at];
+  const mark=q&&s.marks[q.id];
+  const touch=useStudySession({id:sessionId,title,topic:'Ngữ pháp',mode:'quiz',
+    href:single?quizUrl(id,questions[0].id):mixed?base+'/review?'+mixed+'#practice':base+'/'+id+'#practice',
+    position:s.at,total,finished:done,engaged:true},ready);
+  const results=Object.entries(s.marks);
+  const score=results.filter(([,m])=>m.correct&&!m.help).length;
+  const summary=<p role="status">{score}/{total} tự làm đúng · {results.filter(([,m])=>m.help).length} có trợ giúp · {total-results.length} chưa trả lời</p>;
+  const again=()=>{lock.current=false;set({...fresh,retry:true});touch();};
+  function update(changes:Partial<Run>){set(old=>({...old,...changes}));touch();}
+  function submit(){
+    if(mark||lock.current||!s.value.trim())return;
+    lock.current=true;
+    const correct=q.order?q.order.join('／')===s.value:s.typed?normalized(s.value)===normalized(q.example.answer):s.value===q.answer;
+    const help=s.hint>0;
+    const marks={...s.marks,[q.id]:{value:s.value,correct,help,typed:s.typed}};
+    update({marks});
+    if(!s.retry)try{countAttempt(q,correct,help)}catch{setNotice('Không ghi được báo cáo theo mẫu.')}
+    const item=prefix+q.id;
+    const prior=readStudy().items[item];
+    if(!help&&!s.retry&&(!prior||!correct||needsReview(prior))){
+      recordStudyItem({id:item,lessonId:prefix+q.unit,topic:'Ngữ pháp',label:q.pattern+' · '+q.meaning,href:quizUrl(q.unit,q.id),correct});
+    }
+    if(!single&&!mixed&&!s.retry&&Object.keys(marks).length===total){
+      recordLesson(unit,Object.entries(marks).map(([entryId,m])=>({entryId,correct:m.correct&&!m.help})),total,false,title);
+    }
+  }
+  if(!ready)return <p>Đang khôi phục…</p>;
+  if(done)return <>
+    {(error||notice)&&<p role="alert">{error||notice}</p>}{summary}
+    <p>{single||mixed?'Lượt ôn riêng không thay điểm cả bài.':results.length<total?'Còn câu bỏ qua. Chưa ghi điểm cả bài.':s.retry?'Lượt củng cố không thay điểm lần đầu.':score/total>=.8?'Đã đạt bài.':'Hãy xem lại những mẫu cần ôn.'}</p>
+    {questions.map((q,i)=><details key={q.id}><summary className="cursor-pointer py-2">
+      {i+1}. {q.pattern} · {s.marks[q.id]?.help?'Có trợ giúp':s.marks[q.id]?.correct?'Đúng':s.marks[q.id]?'Sai':'Bỏ qua'}
+    </summary><p>{q.context} {q.example.ja}</p><p>{q.example.vi}</p><p>{q.usage}</p>
+      <p>{q.order?'★ ':''}Đáp án · {s.marks[q.id]?.typed?q.example.answer:q.answer}</p>
+      <a href={pointUrl(q.unit,q.point)} className="underline">Ôn cách dùng</a></details>)}
+    <div className="flex flex-wrap gap-3">
+      <button className="study-secondary" onClick={again}>Luyện lại không tính điểm</button>
+      {!single&&<button className="study-primary" onClick={()=>{lock.current=false;set(fresh);touch()}}>Bắt đầu lượt mới</button>}
+      {single&&<button className="study-primary" onClick={()=>{lock.current=false;set(fresh);touch()}}>Ôn lượt mới</button>}
+      {single&&<a className="study-primary" href={base+'/'+id+'#practice'}>Về bài đầy đủ</a>}
+    </div>
+  </>;
+  const {ja,vi,answer,offset}=q.example;
+  const typed=s.typed;
+  const pieces=s.value?s.value.split('／'):[];
+  const arranged=q.order&&pieces.length===q.order.length;
+  return <>
+    {(error||notice)&&<p role="alert">{error||notice}</p>}
+    <p className="text-sm text-emerald-800">{single?'Ôn riêng · ':''}Câu {s.at+1}/{total} · {s.retry?'Củng cố':single||mixed?'Không đổi điểm cả bài':'Tính lần đầu, đạt từ 80% khi làm đủ bài'}</p>
+    {q.kind==='form'&&!mark&&!s.hint&&<button className="study-secondary" onClick={()=>update({typed:!typed,value:''})}>{typed?'Trắc nghiệm':'Tự điền tiếng Nhật'}</button>}
+    <p className="font-semibold">{typed?'Điền đúng phần còn thiếu theo bản dịch.':q.kind==='meaning'?'Phần tô đậm diễn đạt ý gì?':q.kind==='form'?'Chọn cách nối phù hợp với chỗ trống theo bản dịch.':q.kind==='star'?'Chọn bốn mảnh theo đúng thứ tự, chú ý vị trí ★.':'Đọc đoạn văn và chọn phần còn thiếu.'}</p>
+    {q.context&&<p lang="ja" className="whitespace-pre-line text-lg">{q.context}</p>}
+    {q.order&&<div className="space-y-2">
+      <p className="rounded-lg bg-emerald-50 p-3 text-lg" lang="ja">{q.order.map((_,i)=>
+        <span key={i} className="mr-3 inline-block">{i===q.star?'★ ':''}{pieces[i]||'＿＿'}</span>)}</p>
+      {!mark&&<button className="study-secondary" disabled={!s.value} onClick={()=>update({value:pieces.slice(0,-1).join('／')})}>Gỡ mảnh cuối</button>}
+    </div>}
+    {q.kind!=='star'&&<p lang="ja" className="rounded-xl bg-emerald-50 p-4 text-xl leading-9">{ja.slice(0,offset)}<strong className="text-emerald-800 underline">{typed||q.kind==='passage'||q.kind==='form'&&!mark?'（　）':answer}</strong>{ja.slice(offset+answer.length)}</p>}
+    {!typed&&q.kind==='form'&&<p>{vi}</p>}
+    {typed?<><p>{vi} · {answer.length} ký tự theo câu mẫu</p>
+      <input lang="ja" className="w-full rounded-xl border p-3" aria-label="Điền tiếng Nhật" disabled={!!mark}
+        value={s.value} onChange={e=>update({value:e.target.value})} onKeyDown={e=>{
+          if(e.key==='Enter'&&!e.nativeEvent.isComposing&&e.keyCode!==229)submit();
+        }}/>
+      {!mark&&s.hint<3&&<button className="study-secondary" onClick={()=>update({hint:s.hint+1})}>Gợi ý {s.hint+1}/3</button>}
+      {s.hint>0&&<p>{q.meaning} {s.hint>1&&q.form} {s.hint>2&&answer}</p>}</>:
+      <div className="grid gap-2">{q.options.map(o=><button key={o.text} disabled={!!mark||!!q.order&&pieces.includes(o.text)}
+        className={'rounded-xl border p-3 text-left '+((q.order?pieces.includes(o.text):s.value===o.text)?'border-emerald-800 bg-emerald-50 font-bold':'border-slate-300')}
+        aria-pressed={q.order?pieces.includes(o.text):s.value===o.text} onClick={()=>update({value:q.order?[...pieces,o.text].join('／'):o.text})}>{o.text}</button>)}</div>}
+    {mark&&<div className="space-y-2 border-t pt-4">
+      <p role="status" className="font-bold">{mark.correct?'Chính xác':typed?'Chưa khớp câu mẫu':'Chưa đúng'}{mark.help?' · Có trợ giúp':''} · {q.order?'★ ':''}{typed?answer:q.answer}</p>
+      <p>{ja} · {vi}</p><p>{q.usage}</p>
+      {!typed&&<details><summary className="cursor-pointer py-2">Giải thích từng lựa chọn</summary>
+        {q.options.map(o=><p className="mb-3" key={o.text}><b>{o.text}</b> · {o.reason}</p>)}</details>}
+      <a className="underline" href={pointUrl(q.unit,q.point)}>Xem lại mẫu {q.pattern}</a>
+    </div>}
+    <div className="flex flex-wrap gap-2">
+      {!mark&&<button className="study-primary disabled:opacity-50" disabled={!s.value.trim()||!!q.order&&!arranged} onClick={submit}>Kiểm tra</button>}
+      <button className="study-secondary" onClick={()=>{
+        lock.current=false;update({at:s.at+1,value:'',hint:0,typed:false});
+        document.getElementById('practice')?.scrollIntoView();
+      }}>{!mark?'Bỏ qua':s.at===total-1?'Xem kết quả':'Câu tiếp'}</button>
+    </div>
+  </>;
+}

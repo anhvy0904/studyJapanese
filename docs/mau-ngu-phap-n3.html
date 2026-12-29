@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>〜うちに · Học cùng VuyAnh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193e34;background:#f5f7f0;font:16px/1.6 system-ui,sans-serif}
+main{width:min(840px,94%);margin:20px auto 50px}
+header,nav,.actions,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin:0 0 18px}
+header img{width:44px}
+header span{margin-left:auto;font-size:13px}
+.hero{padding:22px clamp(16px,4vw,38px);background:#114c40;color:white;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero small{color:#def4a2;font-weight:700;letter-spacing:.1em}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(36px,6vw,50px)/1.45 'Yu Gothic',sans-serif}
+h2{font-size:21px;line-height:1.4;outline:none}
+h3{font-size:17px;margin:20px 0 10px}
+nav{margin:12px 0;gap:6px}
+button{background:white;color:#154a40;border:1px solid #cadcd1;padding:10px 15px;min-height:44px;border-radius:13px;font:600 15px/1.4 system-ui,sans-serif;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid #bf7000;outline-offset:2px}
+button:hover:enabled{border-color:#187463}
+button:disabled{cursor:default}
+nav button{flex:1;background:transparent;border-color:transparent;padding:8px 4px}
+button[aria-current=step],.choice[aria-pressed=true]{background:#d9eee1;border-color:#5d997d}
+.primary{background:#15644e;color:white;border-color:transparent}
+.primary:disabled{background:#e1e8e3;color:#53645c}
+section{border:1px solid #dfe6db;background:#fff;padding:clamp(16px,4vw,32px);border-radius:22px;box-shadow:0 8px 26px #34502b08}
+section>p,h2+.line{margin-top:10px}
+article{margin:16px 0;padding:16px;background:#f2f7ed;border-radius:16px}
+.jp{font:500 clamp(19px,3.4vw,24px)/2 'Yu Gothic','Meiryo',sans-serif;overflow-wrap:anywhere}
+rt{font-size:.52em}
+.hide rt{visibility:hidden}
+mark{background:#e2f2ab;color:#154337;padding:1px 3px;border-radius:5px}
+.line{margin-top:8px;gap:8px}
+.line button{font-size:14px;background:#fff}
+.translation{margin:10px 0 0}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #dae7dc;overflow-wrap:anywhere}
+details{margin:16px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+.actions{justify-content:flex-end;margin-top:20px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.choice{font-size:20px}
+#feedback:not(:empty),.note{margin-top:16px;border-radius:12px;padding:14px;background:#fff3d8;color:#69450e}
+#feedback.ok:not(:empty){background:#e6f6e9;color:#184b35}
+#voice:empty{display:none}
+#score{font-size:34px;font-weight:750;color:#15644e}
+footer{margin:18px 8px;color:#4d6258;font-size:13px}
+footer a{color:#15644e}
+[hidden]{display:none!important}
+@media(max-width:480px){main{margin-top:10px}header span{margin-left:0}nav button{font-size:13px}th,td{font-size:14px}article{padding:12px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../public/images/sen.svg" alt=""><strong>Học cùng VuyAnh</strong><span>Bài minh họa · Ngữ pháp N3</span></header>
+<div class="hero"><div><small>MẪU CÂU · THỜI GIAN</small><h1 lang="ja">〜うちに</h1><p>Tranh thủ khi điều kiện còn thuận lợi</p></div>
+<button id="pin" aria-pressed="false">☆ Lưu mẫu</button></div>
+<nav aria-label="Các bước học">
+<button aria-current="step" id="learnTab">1. Học mẫu</button><button id="quizTab">2. Luyện tập</button><button id="resultTab" disabled>3. Kết quả</button>
+</nav>
+<section id="learn">
+<h2 tabindex="-1">Bạn sắp vào đường hầm</h2>
+<p>Sóng điện thoại có thể yếu đi. Bạn muốn gửi vị trí cho bạn mình ngay khi vẫn còn sóng mạnh. Bạn sẽ nói thế nào?</p>
+<div class="line"><button id="ruby" aria-pressed="true">Ẩn furigana</button></div>
+<article>
+<p class="jp" lang="ja"><ruby>電波<rt>でんぱ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>い<mark>うちに</mark>、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>今<rt>いま</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>を<ruby>送<rt>おく</rt></ruby>っておこう。</p>
+<div class="line"><button data-say="でんぱがつよいうちに、ともだちにいまのいちをおくっておこう。" aria-label="Nghe ví dụ 1">▷ Nghe</button><button aria-expanded="false" aria-controls="vi1">Xem bản dịch</button></div>
+<p class="translation" id="vi1" hidden>Tranh thủ lúc sóng còn mạnh, mình gửi trước vị trí hiện tại cho bạn nhé.</p>
+</article>
+<h3>Cách nối</h3>
+<table><thead><tr><th>Loại từ</th><th>Nối với うちに</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>Tính từ い</td><td>Giữ い</td><td lang="ja">強いうちに</td></tr>
+<tr><td>Tính từ な</td><td>Thêm な</td><td lang="ja">静か<mark>な</mark>うちに</td></tr>
+<tr><td>Danh từ</td><td>Thêm の</td><td lang="ja">学生<mark>の</mark>うちに</td></tr>
+<tr><td>Động từ</td><td>Dạng ている</td><td lang="ja">晴れているうちに</td></tr>
+</tbody></table>
+<article>
+<p class="jp" lang="ja"><ruby>図書館<rt>としょかん</rt></ruby>が<ruby>静<rt>しず</rt></ruby>か<mark>なうちに</mark>、レポートを<ruby>仕上<rt>しあ</rt></ruby>げたい。</p>
+<div class="line"><button data-say="としょかんがしずかなうちに、れぽーとをしあげたい。" aria-label="Nghe ví dụ 2">▷ Nghe</button><button aria-expanded="false" aria-controls="vi2">Xem bản dịch</button></div>
+<p class="translation" id="vi2" hidden>Tôi muốn tranh thủ lúc thư viện còn yên tĩnh để hoàn thành bài báo cáo.</p>
+</article>
+<p role="status" id="voice"></p>
+<details><summary>Phân biệt うちに và 間に</summary><p>Ở nghĩa đang học, うちに nhấn mạnh cơ hội có thể qua mất. 間に thường cho biết sự việc xảy ra trong khoảng thời gian nào. Có tình huống dùng được cả hai, tùy điều người nói muốn nhấn mạnh.</p></details>
+<div class="actions"><button class="primary" id="start">Luyện 2 câu →</button></div>
+</section>
+<section id="quiz" hidden>
+<h2 tabindex="-1" id="position"></h2>
+<p>Chọn từ thích hợp để điền vào chỗ trống.</p>
+<article><p id="prompt" class="jp" lang="ja"></p><p id="meaning"></p></article>
+<div id="options" role="group" aria-label="Chọn một đáp án"></div>
+<div role="status" id="feedback"></div>
+<div class="actions"><button id="back">Xem cách nối</button><button class="primary" id="check" disabled>Kiểm tra</button></div>
+</section>
+<section id="result" hidden>
+<h2 tabindex="-1">Kết quả lần đầu</h2>
+<p id="score"></p><p id="report"></p><div id="weak"></div>
+<div class="actions"><button id="restart">Làm lượt mới</button><button id="retry" class="primary">Luyện phần yếu</button></div>
+</section>
+<footer>Bản thử độc lập, nội dung tự soạn. Dấu lưu và kết quả chỉ tồn tại trong lần mở trang này. Không ghi vào tài khoản học viên. <a href="soan-ngu-phap-tu-slide.md">Xem khung biên soạn</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cards=[
+ {type:'Tính từ な',a:1,opts:['に','な','の','で'],why:['に biến 静か thành trạng từ, không nối với うち ở đây.','静か là tính từ な, cần な trước うち.','の dùng sau danh từ. 静か ở đây là tính từ な.','で dùng để nối các vị ngữ. Trước うち cần な.'],
+  prompt:'部屋が静か（　）うちに、録音しておこう。',vi:'Tranh thủ lúc phòng còn yên tĩnh, mình thu âm trước nhé.',
+  extra:'朝の公園が静か（　）うちに、散歩しよう。',extraVi:'Tranh thủ lúc công viên buổi sáng còn yên tĩnh, mình đi dạo nhé.'},
+ {type:'Danh từ',a:2,opts:['な','に','の','を'],why:['な nối tính từ な. Từ đứng trước chỗ trống là danh từ.','に không nối danh từ với うち trong mẫu này.','Danh từ cần の trước うち.','を thường đánh dấu đối tượng hành động. Ở đây cần の.'],
+  prompt:'学生（　）うちに、いろいろな町を旅したい。',vi:'Tôi muốn đi thăm nhiều thị trấn khi còn là sinh viên.',
+  extra:'夏休み（　）うちに、この本を読み終えたい。',extraVi:'Tôi muốn đọc xong cuốn sách này trong kỳ nghỉ hè.'}
+];
+let queue,index,selected,checked,review,done,first,wrong;
+function show(id){
+ for(const name of ['learn','quiz','result']){
+  $(name).hidden=name!==id;
+  if(name===id)$(name+'Tab').setAttribute('aria-current','step');
+  else $(name+'Tab').removeAttribute('aria-current');
+ }
+ $(id).querySelector('h2').focus();
+}
+function reset(){
+ queue=[0,1];index=0;review=false;done=false;first=[];wrong=new Set();
+ $('resultTab').disabled=true;$('quizTab').disabled=false;
+ $('start').textContent='Luyện 2 câu →';render();
+}
+function render(){
+ selected=null;checked=false;
+ const c=cards[queue[index]];
+ $('position').textContent=(review?'Ôn lại · ':'')+'Câu '+(index+1)+'/'+queue.length;
+ $('prompt').textContent=review?c.extra:c.prompt;
+ $('meaning').textContent=review?c.extraVi:c.vi;
+ $('feedback').textContent='';$('check').textContent='Kiểm tra';$('check').disabled=true;
+ $('options').replaceChildren();
+ const order=review?[2,0,3,1]:[0,1,2,3];
+ for(const i of order){
+  const b=document.createElement('button');b.className='choice';b.lang='ja';b.textContent=c.opts[i];
+  b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+   if(checked)return;
+   selected=i;
+   for(const opt of $('options').children)opt.setAttribute('aria-pressed',String(opt===b));
+   $('check').disabled=false;
+  };
+  $('options').append(b);
+ }
+}
+function summary(){
+ done=true;
+ $('score').textContent=first.filter(Boolean).length+'/2 câu đúng';
+ $('report').textContent=wrong.size?'Còn '+wrong.size+' cách nối cần ôn. Luyện lại sẽ giữ nguyên điểm lần đầu.':review?'Bạn đã sửa được các lỗi trong phần ôn.':'Bạn đã dùng đúng cả hai cách nối.';
+ $('weak').replaceChildren();
+ for(const n of wrong){
+  const item=document.createElement('p');item.className='note';item.textContent=cards[n].type+' · '+cards[n].why[cards[n].a];$('weak').append(item);
+ }
+ $('retry').hidden=!wrong.size;$('resultTab').disabled=false;$('quizTab').disabled=true;
+ $('start').textContent='Xem kết quả';show('result');
+}
+$('check').onclick=()=>{
+ if(checked){
+  if(++index===queue.length){summary();return}
+  render();show('quiz');return;
+ }
+ if(selected===null)return;
+ checked=true;
+ const n=queue[index],c=cards[n],ok=selected===c.a;
+ if(!review)first[n]=ok;
+ if(!ok)wrong.add(n);else wrong.delete(n);
+ for(const b of $('options').children)b.disabled=true;
+ $('feedback').className=ok?'ok':'';
+ $('feedback').textContent=(ok?'Chính xác. ':'Đáp án là '+c.opts[c.a]+'. ')+c.why[selected];
+ $('check').textContent=index===queue.length-1?'Xem kết quả':'Câu tiếp →';
+};
+$('retry').onclick=()=>{
+ queue=[...wrong];review=true;index=0;done=false;
+ $('resultTab').disabled=true;$('quizTab').disabled=false;
+ render();show('quiz');
+};
+$('restart').onclick=()=>{reset();show('quiz')};
+$('back').onclick=$('learnTab').onclick=()=>{if(!done)$('start').textContent='Trở lại câu đang làm';show('learn')};
+$('quizTab').onclick=$('start').onclick=()=>show(done?'result':'quiz');
+$('resultTab').onclick=()=>show('result');
+$('pin').onclick=()=>{
+ const saved=$('pin').getAttribute('aria-pressed')!=='true';
+ $('pin').setAttribute('aria-pressed',String(saved));$('pin').textContent=saved?'★ Đã lưu mẫu':'☆ Lưu mẫu';
+};
+$('ruby').onclick=()=>{
+ const hidden=$('learn').classList.toggle('hide');
+ $('ruby').setAttribute('aria-pressed',String(!hidden));$('ruby').textContent=hidden?'Hiện furigana':'Ẩn furigana';
+};
+for(const btn of document.querySelectorAll('[aria-controls]')){
+ btn.onclick=()=>{
+  const p=$(btn.getAttribute('aria-controls'));p.hidden=!p.hidden;
+  btn.setAttribute('aria-expanded',String(!p.hidden));btn.textContent=p.hidden?'Xem bản dịch':'Ẩn bản dịch';
+ };
+}
+for(const btn of document.querySelectorAll('[data-say]')){
+ btn.onclick=()=>{
+  const synth=window.speechSynthesis;
+  const voice=synth?.getVoices().find(v=>v.lang.startsWith('ja'));
+  if(!voice||!window.SpeechSynthesisUtterance){
+   $('voice').textContent='Chưa tìm thấy giọng Nhật. Hãy bật furigana để xem cách đọc.';btn.after($('voice'));return;
+  }
+  synth.cancel();$('voice').textContent='';
+  const msg=new SpeechSynthesisUtterance(btn.dataset.say);msg.voice=voice;msg.lang='ja-JP';
+  msg.onerror=()=>{$('voice').textContent='Chưa phát được âm thanh.';btn.after($('voice'))};
+  synth.speak(msg);
+ };
+}
+reset();
+</script>
+</body>
+</html>

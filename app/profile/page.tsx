@@ -11,6 +11,8 @@ import { useStudyData } from '@/components/useStudy';
 import { studyLevel, studyPlan } from '@/lib/study';
 import { StudyLevelPicker } from '@/components/StudyLevelPicker';
 
+import ProgressBackup from '@/components/ProgressBackup';
+
 export default function ProfilePage() {
   const { user, update } = useAccount();
   const router = useRouter();
@@ -99,9 +101,10 @@ export default function ProfilePage() {
         <p>Tuần này · <strong>{activeDays.length}/{goals.days} ngày học</strong></p>
         <Link href="/dashboard" className="study-back">Xem tiến độ <ArrowRight /></Link>
         <p className="border-t pt-4 text-sm text-slate-600">
-          Tên và mục tiêu cá nhân theo bạn khi đăng nhập trên thiết bị khác. Cấp độ, bài làm, thẻ và lịch học chỉ lưu trong trình duyệt này.
+          Tên và mục tiêu cá nhân theo bạn khi đăng nhập trên thiết bị khác. Trình duyệt tự lưu tiến độ. Để chuyển sang máy khác, dùng bản sao bên dưới.
         </p>
       </section>
     </div>
+    <ProgressBackup/>
   </div>;
 }
