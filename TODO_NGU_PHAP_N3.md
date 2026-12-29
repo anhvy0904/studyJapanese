@@ -4,6 +4,15 @@ Ngày khảo sát 29/12/2026 · [Quy trình soạn bài từ slide](docs/soan-ng
 
 **Chọn Bunpro làm mẫu chính cho cách tổ chức bài.** Học viên có thể đi theo thứ tự slide của lớp, mở từng mẫu để hiểu cách dùng, luyện trong tình huống mới và quay lại đúng phần còn yếu. Giữ tiếng Việt, bố cục thẻ, màu xanh và cách lưu tiến độ đang có của Học cùng VuyAnh.
 
+## Trắc nghiệm từng mẫu · Kiểm tra trên máy
+
+- [x] Thay hai nút luyện riêng bằng **Trắc nghiệm 20 câu**. Đóng cửa sổ để quay lại đúng mẫu đang đọc.
+- [x] Nhập 157 bộ câu hỏi, mỗi bộ có 9 dạng bài. Kiểm tra từng mã bài, mẫu, câu, lựa chọn và lời giải.
+- [x] Thử tải lại sau lỗi mạng, chấm đúng và sai, khôi phục lựa chọn khi tải lại trang, xem lại câu và làm lại phần sai.
+- [x] Giữ riêng dấu tích tiến độ, điểm trắc nghiệm của mẫu và điểm Luyện bài. Hiển thị kết quả theo mẫu trong báo cáo.
+- [x] Đối chiếu 3.140 câu và 12.560 giải thích với tệp nguồn. Kiểm tra đủ 3.140 câu trên Chromium ở chiều rộng 320 px, gồm phần đề, lựa chọn, chấm điểm và lời giải.
+- [x] Kiểm tra thao tác chạm bằng WebKit và kiểm tra cửa sổ mới với axe và trình đọc màn hình giả lập.
+
 ## Lộ trình Try N3 · Kiểm tra trên máy
 
 - [x] Dùng dấu tích ở cuối từng mẫu để mở mẫu sau. Tích đủ các mẫu mới mở bài sau và phần Luyện bài. Vẫn cho phép xem lại mẫu đã học.
@@ -55,7 +64,7 @@ Trong bản mã tại máy, **Các thể động từ** có 12 bài, 24 câu luy
 | Bài 01 | Mở mẫu 1 và tích **Đã học mẫu này** | Mẫu 2 hiện ngay bên dưới. Sau khi tích đủ 9 mẫu, có thể mở Bài 02 hoặc luyện cả Bài 01. |
 | Một mẫu | Đọc tình huống, dự đoán nghĩa, mở cách nối, ví dụ và so sánh | Có thể tắt furigana, ẩn dịch Việt, nghe từng câu, đánh dấu mẫu và chuyển đến phần luyện. |
 | Tổng ôn theo bài | Chọn **Thêm vào tổng ôn** ở một hoặc nhiều bài đã bắt đầu học | Luyện chung các mẫu đã tích, theo bộ lọc đang dùng. Bỏ bài khỏi lượt ôn vẫn giữ nguyên tiến độ. |
-| Luyện ngay | Chọn đáp án, nhấn **Kiểm tra**, xem lý do hoặc thử lại | Ghi đúng một kết quả đầu tiên. Nếu sai, cho xem quy tắc liên quan rồi làm câu khác cùng mẫu. |
+| Trắc nghiệm 20 câu | Chọn A, B, C hoặc D rồi nhấn **Kiểm tra** | Xem câu tiếng Nhật, ghi chú và giải thích từng đáp án. Sau khi làm đủ, xem lại kết quả, làm lại câu sai hoặc làm lại cả bộ. |
 | Tổng kết | Xem số đúng lần đầu, câu dùng gợi ý, câu bỏ qua và mẫu cần ôn | Nút **Luyện lại phần yếu** hoặc **Bài tiếp theo**. Không suy ra đỗ JLPT từ điểm bài học. |
 | Tiến độ → Ôn hôm nay | Mở mục đến hạn | Vào đúng mẫu và câu cần ôn. Quay lại bài đang học không mất câu trả lời dở. |
 

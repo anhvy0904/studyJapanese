@@ -6,6 +6,7 @@ import { needsReview, passedQuiz } from '@/lib/study';
 import { grammarCounts, pickReview, type Counts } from '@/lib/grammarReview';
 import { useStudyData } from './useStudy';
 import { GrammarDialog } from './GrammarQuiz';
+import { drillSession, drillTarget, drillSize } from '@/lib/grammarDrill';
 import { useGrammarPath } from './GrammarPath';
 import { Check, LockKeyhole, ListPlus, ListChecks } from 'lucide-react';
 import { useNotebook } from './GrammarNotes';
@@ -31,7 +32,7 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
       ? Number(term.replace('bai',''))===Number(l.id)
       : searchKey(titleOf(l.id)+' '+l.title).includes(term);
     return {...l,points:l.points.filter(p=>{
-      const items=pointItemIds(p.id).map(id=>data.items[id]).filter(Boolean);
+      const items=[...pointItemIds(p.id),prefix+drillTarget(p.id)].map(id=>data.items[id]).filter(Boolean);
       return (all||[p.pattern,p.meaning,p.reading].some(t=>searchKey(t).includes(term)))&&
         (filter==='Tất cả'||(filter==='Đã lưu'&&notes[p.id]?.saved)||(filter==='Từng sai'&&items.some(i=>i.mistakes))||
           (filter==='Đến hạn'&&items.some(i=>needsReview(i))));
@@ -85,11 +86,18 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
     <details className="study-surface">
       <summary className="cursor-pointer font-bold">Báo cáo theo mẫu</summary>
       {notice&&<p>{notice}</p>}
-      {!Object.keys(counts).length&&<p className="mt-2">Làm một câu để bắt đầu ghi nhận. Số liệu hiển thị theo lượt, không xếp hạng.</p>}
+      {!Object.keys(counts).length&&!Object.values(data.sessions).some(s=>s.drill)&&<p className="mt-2">Làm một câu để bắt đầu ghi nhận. Số liệu hiển thị theo lượt, không xếp hạng.</p>}
       {shown.flatMap(l=>l.points.filter(p=>path.lookup.get(l.id)?.available(p.id)).map(p=>{
         const entries=pointItemIds(p.id).map(k=>k.slice(prefix.length)).filter(k=>counts[k]&&path.questionAvailable(l.id,k));
-        if(!entries.length)return null;
+        const session=data.sessions[drillSession(l.id,p.id)];
+        if(!entries.length&&!session?.drill)return null;
         return <div className="mt-3 border-t pt-3" key={p.id}><b>{p.pattern} · {p.meaning}</b>
+          {session?.drill&&<p className="my-2 text-sm">
+            <a className="font-semibold text-emerald-800 underline" href={quizUrl(l.id,drillTarget(p.id))}>
+              {session.total===drillSize?'Trắc nghiệm 20 câu':'Ôn câu sai'}
+            </a>
+            {' · '}{session.drill.checked}/{session.total} đã trả lời · {session.drill.correct} đúng
+          </p>}
           {entries.map(id=><p className="my-2 text-sm" key={id}>
             <a className="font-semibold text-emerald-800 underline" href={quizUrl(l.id,id)}>
               {id.endsWith('-meaning')?'Nhận nghĩa':id.endsWith('-form')?'Cách nối':id.endsWith('-star')?'Sắp xếp':'Đọc đoạn'}</a>

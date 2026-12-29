@@ -36,8 +36,9 @@ export function grammarPath(steps: GrammarSteps, data: StudyData) {
   function questionAvailable(id:string, question:string, review=false) {
     const unit = lookup.get(id);
     if(!unit?.open) return false;
-    const match = /^(.+)-(meaning|form|passage|star)$/.exec(question);
+    const match = /^(.+)-(meaning|form|passage|star|drill)$/.exec(question);
     if(!match || !unit.points.includes(match[1])) return false;
+    if(match[2]==='drill')return !review && unit.available(match[1]);
     if(match[2]==='star'||match[2]==='passage') return unit.complete;
     return review ? unit.learned(match[1]) : unit.available(match[1]);
   }

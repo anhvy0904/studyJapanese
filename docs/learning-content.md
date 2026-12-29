@@ -10,7 +10,17 @@ Dữ liệu học phục vụ trang công khai vẫn có thể đọc từ websi
 
 ## Khôi phục và cập nhật
 
-Giữ bản sao riêng của thư mục dữ liệu. Chạy `node scripts/restore-content.mjs --backup` để tạo bản sao 37 tệp nguồn đã kiểm tra trong `.jlpt-data/content-backup`. Giữ thêm bản sao thư mục này trên ổ riêng. Khi tải lại, ưu tiên bản sao theo mã kiểm tra, sau đó mới dùng websitereviewjlpt.vercel.app. Đặt `JLPT_CONTENT_BACKUP` để dùng thư mục khác. Chạy `node scripts/restore-content.mjs --offline` để chỉ đọc bản sao. Cờ `--verify-remote` luôn kiểm tra trực tiếp máy chủ. Có thể dùng biến `JLPT_CONTENT_ORIGIN` cho máy chủ thay thế có cấu trúc `/data/...`. Khi cập nhật học liệu, chuẩn bị nguồn ngoài Git, cập nhật giá trị kiểm tra tương ứng và chạy `node scripts/restore-content.mjs --verify-remote` trước khi triển khai. Không thay đổi số định danh cũ khi chỉnh nghĩa từ.
+Giữ bản sao riêng của thư mục dữ liệu. Chạy `node scripts/restore-content.mjs --backup` để tạo bản sao các tệp nguồn đã kiểm tra trong `.jlpt-data/content-backup`. Giữ thêm bản sao thư mục này trên ổ riêng. Khi tải lại, ưu tiên bản sao theo mã kiểm tra, sau đó mới dùng websitereviewjlpt.vercel.app. Đặt `JLPT_CONTENT_BACKUP` để dùng thư mục khác. Chạy `node scripts/restore-content.mjs --offline` để chỉ đọc bản sao. Cờ `--verify-remote` luôn kiểm tra trực tiếp máy chủ. Có thể dùng biến `JLPT_CONTENT_ORIGIN` cho máy chủ thay thế có cấu trúc `/data/...`. Khi cập nhật học liệu, chuẩn bị nguồn ngoài Git, cập nhật giá trị kiểm tra tương ứng và chạy `node scripts/restore-content.mjs --verify-remote` trước khi triển khai. Không thay đổi số định danh cũ khi chỉnh nghĩa từ.
+
+## Trắc nghiệm theo mẫu Try N3
+
+Mỗi mẫu có một bộ 20 câu trong `public/data/grammar-practice/<mã-mẫu>.json`. Trang chỉ tải tệp tương ứng khi người học mở cửa sổ trắc nghiệm. Dữ liệu học viên và bản xuất gốc nằm ngoài thư mục công khai.
+
+Để cập nhật từ tệp UTF-8 gồm một đối tượng JSON trên mỗi dòng, chạy `node scripts/import-grammar-drills.mjs "<đường dẫn tệp câu hỏi>"`. Tên mẫu và số thứ tự phải khớp với `lib/grammarContent.ts`. Mã nguồn BT18 tương ứng với bài `extra`, N2 tương ứng với `n2`. Trình nhập kiểm tra toàn bộ câu hỏi trước khi xuất, tạo bản sao theo mã kiểm tra và cập nhật `scripts/content.sha256`. Chỉ đưa các trường cần hiển thị và chấm bài vào học liệu.
+
+Khi dựng bản đầu tiên có bộ câu mới, cần có các JSON này trong thư mục học liệu, trong bản sao theo mã kiểm tra, hoặc tại nguồn `JLPT_CONTENT_ORIGIN`. Nếu nguồn đang chạy vẫn là bản cũ, lệnh khôi phục trên máy mới chưa thể lấy các tệp này từ đó. Không đưa dữ liệu vào Git để xử lý trường hợp này.
+
+Sau khi dựng, chạy `node scripts/check-grammar-drills.cjs --all` để kiểm tra hiển thị và chấm từng câu trên Chromium. Dùng `--webkit` để thử thao tác chạm, tiếp tục phiên và làm lại câu sai. Các kiểm thử này dùng hồ sơ khách và máy chủ cục bộ.
 
 ## Mở khóa
 

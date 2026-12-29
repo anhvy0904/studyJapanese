@@ -9,6 +9,8 @@ import { Check, LockKeyhole } from 'lucide-react';
 import { useStudyData } from './useStudy';
 import { useCardAudio } from './useCardAudio';
 import { useNotebook } from './GrammarNotes';
+import { DrillButton, DrillDialog } from './GrammarDrill';
+import { drillTarget, drillSession } from '@/lib/grammarDrill';
 import { GrammarDialog } from './GrammarQuiz';
 
 function Sentence({text,show}:{text:string;show:boolean}){
@@ -87,8 +89,9 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
     {returnToExam}
     {anchor&&translationUrl(anchor)&&<a className="study-secondary" href={translationUrl(anchor)}>← Quay lại bài dịch</a>}
   </div>;
+  const drill=l.points.find(p=>drillTarget(p.id)===target);
   const blockedTarget=target!==null&&(target===''?!unit.complete:
-    questions.some(q=>q.id===target)&&!path.questionAvailable(l.id,target));
+    (target.endsWith('-drill') || questions.some(q=>q.id===target))&&!path.questionAvailable(l.id,target));
   const blockedAnchor=anchor&&!unit.available(anchor);
   const count=unit.count;
   const current=l.points[count];
@@ -164,10 +167,8 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
         <p className="text-sm">Lưu nháp theo hồ sơ. Tự đối chiếu, không tính điểm.</p>
         {notes[p.id]?.draft?.trim()&&<details><summary className="cursor-pointer py-2">Xem câu tham khảo</summary>{p.examples[1].ja}</details>}
       </details>
-      <div className="flex flex-wrap gap-2">
-        <button aria-describedby={'heading-'+p.id} aria-haspopup="dialog" className="study-secondary" onClick={()=>practice(p.id+'-meaning')}>Ôn nghĩa</button>
-        <button aria-describedby={'heading-'+p.id} aria-haspopup="dialog" className="study-secondary" onClick={()=>practice(p.id+'-form')}>Luyện cách nối</button>
-      </div>
+      <DrillButton point={p.id} session={data.sessions[drillSession(l.id,p.id)]}
+        open={()=>practice(drillTarget(p.id))}/>
       <div className="try-tick">
         <label className={i<count?'is-complete':''}>
           <input type="checkbox" checked={i<count} disabled={i<count} aria-describedby={'heading-'+p.id}
@@ -192,7 +193,9 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
           <Link className="study-secondary" href={base}>Về tổng ôn Try N3</Link>}
       </div>
     </section>}
-    {target!==null&&!blockedTarget&&<GrammarDialog id={l.id} title={title} questions={questions} target={target}
-      onFull={unit.complete?()=>practice():undefined} onDismiss={dismiss}/>}
+    {target!==null&&!blockedTarget&&(drill?
+      <DrillDialog key={drill.id} lesson={l.id} point={drill} onDismiss={dismiss}/>:
+      <GrammarDialog id={l.id} title={title} questions={questions} target={target}
+      onFull={unit.complete?()=>practice():undefined} onDismiss={dismiss}/>)}
   </div>;
 }

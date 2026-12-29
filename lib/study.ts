@@ -19,6 +19,7 @@ export type StudySession = {
   total: number;
   updatedAt: string;
   finished?: boolean;
+  drill?: { checked:number; correct:number };
   engaged?: boolean;
 };
 export type StudyItem = {
@@ -107,6 +108,9 @@ export function validStudy(v: unknown): v is StudyData {
         record(s) &&
         strings(s, ['id', 'topic', 'title', 'mode', 'href', 'updatedAt']) &&
         s.href.startsWith('/') &&
+        (s.drill===undefined || (record(s.drill) && Number.isInteger(s.drill.checked) &&
+          Number.isInteger(s.drill.correct) && s.drill.correct>=0 &&
+          s.drill.correct<=s.drill.checked && s.drill.checked<=s.total)) &&
         Number.isFinite(s.position) &&
         s.position >= 0 &&
         Number.isFinite(s.total) &&
