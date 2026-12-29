@@ -72,6 +72,9 @@ async function run() {
     await contains('Bài 02 đang khóa');
     assert.equal(await dialog.count(),0);
     assert.equal(await page.locator('#contents').count(),0);
+    await go('/learn/grammar/01?target=finish-drill#practice');
+    await contains('Chưa mở bài luyện này');
+    assert.equal(await dialog.count(),0);
     await go('/learn/grammar/01?target=finish-form#practice');
     await contains('Chưa mở bài luyện này');
     assert.equal(await dialog.count(),0);
@@ -117,7 +120,7 @@ async function run() {
     await contains('Chưa mở bài luyện này');
     await page.getByRole('link',{name:'Học tiếp mẫu 2'}).click();
     await page.waitForURL('**/01#m-finish');
-    const partial=await exercise(page.locator('#m-finish').getByRole('button',{name:'Ôn nghĩa'}),'Ôn nghĩa · Bài 01');
+    const partial=await exercise(page.locator('#m-finish').getByRole('button',{name:'Trắc nghiệm 20 câu'}),'Trắc nghiệm 20 câu · 終わる');
     assert.equal(await dialog.getByRole('button',{name:'Về bài đầy đủ'}).count(),0);
     await partial(true);
     await finishReading(page,grammarLessons[0]);
@@ -167,12 +170,12 @@ async function run() {
     await button('Lưu mẫu').click();
     await button('Bỏ lưu').click();
     const point=page.locator('#m-start');
-    for(const label of ['Ôn nghĩa','Luyện cách nối']){
-      const close=await exercise(point.getByRole('button',{name:label,exact:true}),label+' · Bài 01');
-      await contains(label==='Ôn nghĩa'?'Phần tô đậm':'Chọn cách nối');
-      await close(label==='Ôn nghĩa');
-      assert.ok(page.url().endsWith('#m-start'));
-    }
+    const startDrill=point.getByRole('button',{name:'Trắc nghiệm 20 câu',exact:true});
+    assert.equal(await point.getByRole('button',{name:/Ôn nghĩa|Luyện cách nối/}).count(),0);
+    const closeDrill=await exercise(startDrill,'Trắc nghiệm 20 câu · 始める');
+    await dialog.getByText('Câu 1/20 · Điền khuyết').waitFor();
+    await closeDrill(false);
+    assert.ok(page.url().endsWith('#m-start'));
     await contains('Đã học 9/9 mẫu');
     await button('Luyện bài').click();
     await dialog.waitFor();

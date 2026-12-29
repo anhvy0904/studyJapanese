@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { base, normalized, pointUrl, prefix, quizUrl, type Question } from '@/lib/grammar';
 import { countAttempt } from '@/lib/grammarReview';
 import { needsReview, readStudy, recordLesson, recordStudyItem } from '@/lib/study';
+import { GrammarPopup } from './GrammarPopup';
 import { LockedGrammar, useGrammarPath } from './GrammarPath';
 import { useSessionSnapshot, useStudySession, useStudyData } from './useStudy';
 
@@ -31,19 +32,9 @@ type DialogProps = Omit<Props,'questions'> & {
 };
 
 export function GrammarDialog({id,title,questions,target,onDismiss,onFull}:DialogProps){
-  const ref=useRef<HTMLDialogElement>(null);
   const [loaded,setLoaded]=useState<Question[]>();
   const [failed,setFailed]=useState(false);
   const [attempt,setAttempt]=useState(0);
-  useEffect(()=>{
-    const dialog=ref.current!;
-    const opener=document.activeElement;
-    dialog.showModal();
-    return ()=>{
-      dialog.close();
-      if(opener instanceof HTMLElement&&opener.isConnected) opener.focus({preventScroll:true});
-    };
-  },[]);
   useEffect(()=>{
     if(questions) return;
     const controller=new AbortController();
@@ -59,23 +50,13 @@ export function GrammarDialog({id,title,questions,target,onDismiss,onFull}:Dialo
   },[id,questions,attempt]);
   const bank=questions??loaded;
   const match=target?bank?.find(q=>q.id===target):undefined;
-  const heading=match?.kind==='form'?'Luyện cách nối':match?.kind==='meaning'?'Ôn nghĩa':match?'Ôn riêng':'Luyện bài';
-  return <dialog ref={ref} className="grammar-dialog" aria-labelledby="grammar-dialog-title"
-    onCancel={event=>{event.preventDefault();onDismiss()}}
-    onClick={event=>{if(event.target===event.currentTarget)onDismiss()}}>
-    <div className="flex min-h-0 flex-col">
-      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-emerald-100 bg-emerald-50 px-4 py-2 sm:px-6">
-        <h2 id="grammar-dialog-title">{heading} · {title.split(' · ')[0]}</h2>
-        <button type="button" className="study-secondary shrink-0" onClick={onDismiss}>Đóng <span aria-hidden="true">×</span></button>
-      </header>
-      <section id="practice" className="space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
-        {failed?<div role="alert">Chưa tải được câu hỏi. <button className="study-secondary" onClick={()=>{setFailed(false);setAttempt(n=>n+1)}}>Thử lại</button></div>
-          :!bank?<p role="status">Đang mở câu hỏi…</p>
-          :target&&!match?<p>Câu này đã được cập nhật. <button className="underline" onClick={onDismiss}>Mở lại mục lục</button></p>
-          :<Practice key={target||id} id={id} title={title} questions={match?[match]:bank} single={!!match} onFull={onFull} onDismiss={onDismiss}/>}
-      </section>
-    </div>
-  </dialog>;
+  const heading=(match?'Ôn riêng':'Luyện bài')+' · '+title.split(' · ')[0];
+  return <GrammarPopup heading={heading} onDismiss={onDismiss}>
+    {failed?<div role="alert">Chưa tải được câu hỏi. <button className="study-secondary" onClick={()=>{setFailed(false);setAttempt(n=>n+1)}}>Thử lại</button></div>
+      :!bank?<p role="status">Đang mở câu hỏi…</p>
+      :target&&!match?<p>Câu này đã được cập nhật. <button className="underline" onClick={onDismiss}>Mở lại mục lục</button></p>
+      :<Practice key={target||id} id={id} title={title} questions={match?[match]:bank} single={!!match} onFull={onFull} onDismiss={onDismiss}/>}
+  </GrammarPopup>;
 }
 
 function Practice({id,title,questions,single,mixed,onFull,onDismiss}:Props&{single:boolean;onFull?:()=>void;onDismiss?:()=>void}){
