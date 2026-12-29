@@ -1,9 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { base, prefix, titleOf, type GrammarLesson, type Question } from '@/lib/grammar';
+import { base, titleOf, type GrammarLesson, type Question } from '@/lib/grammar';
 import { comparisons, examGrammar, translationUrl } from '@/lib/grammarLinks';
-import { recordLesson, lessonStatus } from '@/lib/study';
+import { markGrammarPoint } from '@/lib/grammarPath';
+import { LockedGrammar, useGrammarPath } from './GrammarPath';
+import { Check, LockKeyhole } from 'lucide-react';
 import { useStudyData } from './useStudy';
 import { useCardAudio } from './useCardAudio';
 import { useNotebook } from './GrammarNotes';
@@ -18,7 +20,10 @@ function Sentence({text,show}:{text:string;show:boolean}){
 }
 
 export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;questions:Question[];next?:string}){
-  const {data}=useStudyData();
+  const {data,ready:progressReady}=useStudyData();
+  const path=useGrammarPath(data);
+  const unit=path.lookup.get(l.id);
+  const [anchor,setAnchor]=useState('');
   const [ruby,setRuby]=useState(true);
   const audio=useCardAudio();
   const [playing,setPlaying]=useState('');
@@ -40,9 +45,10 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
     if(readingUrl.current)history.replaceState(history.state,'',readingUrl.current);
     setTarget(null);
   }
-  const key=prefix+l.id;
+
   const title=titleOf(l.id)+' · '+l.title;
   useEffect(()=>{
+    if(!progressReady)return;
     const params=new URLSearchParams(location.search);
     const question=params.get('question')||'';
     const attempt=params.get('attempt')||'';
@@ -51,13 +57,19 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
       setBack({point:match[1],href:'/results/'+attempt+'#answer-'+question});
     function jump(){
       const id=location.hash.slice(1);
+      setAnchor(id.startsWith('m-')?id.slice(2):'');
       const url=new URL(location.href);
-      if(id==='practice'||url.searchParams.has('target')){
+      if(id==='practice'||(!id&&url.searchParams.has('target'))){
         setTarget(url.searchParams.get('target')||'');
         url.searchParams.delete('target');
         url.hash='';
         readingUrl.current=url.href;
         return;
+      }
+      // An old question link must not reopen its dialog after choosing a reading anchor.
+      if(url.searchParams.has('target')){
+        url.searchParams.delete('target');
+        history.replaceState(history.state,'',url);
       }
       setTarget(null);
       if(id) document.getElementById(id)?.scrollIntoView({behavior:'instant'});
@@ -65,30 +77,66 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
     jump();
     window.addEventListener('hashchange',jump);
     return ()=>window.removeEventListener('hashchange',jump);
-  },[l.id]);
+  },[l.id,progressReady]);
+  if(!progressReady)return <p className="study-page" role="status">Đang đọc tiến độ…</p>;
+  const backLink=<Link className="study-back" href={base}>← Ngữ pháp Try N3</Link>;
+  const returnToExam=back.href&&<a className="study-secondary" href={back.href}>← Về câu trong kết quả thi</a>;
+  if(!unit?.open)return <div className="study-page !max-w-3xl space-y-4">
+    {backLink}
+    <LockedGrammar path={path}>{titleOf(l.id)} đang khóa. Hãy đánh dấu đã học lần lượt các mẫu của bài trước.</LockedGrammar>
+    {returnToExam}
+    {anchor&&translationUrl(anchor)&&<a className="study-secondary" href={translationUrl(anchor)}>← Quay lại bài dịch</a>}
+  </div>;
+  const blockedTarget=target!==null&&(target===''?!unit.complete:
+    questions.some(q=>q.id===target)&&!path.questionAvailable(l.id,target));
+  const blockedAnchor=anchor&&!unit.available(anchor);
+  const count=unit.count;
+  const current=l.points[count];
+  const message=unit.complete?'Đã học xong bài':count?'Đang học':'Chưa học';
+  const practiceButton=<button className="study-primary" aria-haspopup="dialog" onClick={()=>practice()}>Luyện bài</button>;
   return <div className="study-page grammar-reader !max-w-4xl space-y-5 [&_section]:scroll-mt-24 [&_article]:scroll-mt-24">
-    <Link className="study-back" href={base}>← Ngữ pháp Try N3</Link>
+    {backLink}
     <header className="space-y-2">
-      <p className="font-semibold text-emerald-700">{titleOf(l.id)} · {lessonStatus(data,key)}</p>
+      <p className="font-semibold text-emerald-700">{titleOf(l.id)} · {message}</p>
       <h1>{l.title}</h1><p>{l.intro}</p>
-      <p className="text-sm text-slate-600">{l.points.length} cách dùng · {questions.length} câu luyện · Ví dụ và bài tập tự biên soạn</p>
+      <div className="flex flex-wrap items-center gap-3" role="status">
+        <progress aria-label="Tiến độ mẫu ngữ pháp" max={l.points.length} value={count} className="w-36"/>
+        <span className="text-sm font-bold text-emerald-800">Đã học {count}/{l.points.length} mẫu</span>
+      </div>
+      <p className="text-sm text-slate-600">{unit.complete?'Bạn có thể luyện lại bất cứ lúc nào.':'Tích “Đã học mẫu này” ở cuối mỗi mẫu để mở mẫu kế tiếp. Học đủ các mẫu để mở phần Luyện bài và bài sau.'}</p>
     </header>
+    {(blockedAnchor||blockedTarget)&&<div className="study-surface space-y-2">
+      <p role="status">{blockedTarget?'Chưa mở bài luyện này.':'Mẫu này chưa mở.'} Hãy học lần lượt các mẫu theo thứ tự.</p>
+      {current&&<a className="study-secondary" href={'#m-'+current.id}>Học tiếp mẫu {count+1}</a>}
+      {returnToExam}
+      {blockedAnchor&&translationUrl(anchor)&&<a className="study-secondary" href={translationUrl(anchor)}>← Quay lại bài dịch</a>}
+    </div>}
     <nav id="contents" aria-label="Mục lục bài" className="study-surface scroll-mt-24">
       <div className="mb-3 flex flex-wrap gap-2">
-        <button className="study-primary" aria-haspopup="dialog" onClick={()=>practice()}>Luyện bài</button>
+        {current?<a className="study-primary" href={'#m-'+current.id}>{count?'Học tiếp':'Bắt đầu'} · Mẫu {count+1}</a>:practiceButton}
         <button className="study-secondary" aria-pressed={ruby} onClick={()=>setRuby(!ruby)}>{ruby?'Ẩn':'Hiện'} furigana</button>
       </div>
-      {l.points.map((p,i)=><a key={p.id} className="block border-t py-3 hover:text-emerald-700" href={'#m-'+p.id}>
-        {i+1}. <strong lang="ja">{p.pattern}</strong> · {p.meaning}</a>)}
+      {l.points.map((p,i)=>unit.available(p.id)?
+        <a key={p.id} className="try-step" aria-current={i===count?'step':undefined} href={'#m-'+p.id}>
+          <span className="try-number">{i<count?<Check size={16} aria-label="Đã học"/>:i+1}</span>
+          <span><strong lang="ja">{p.pattern}</strong> · {p.meaning}</span>
+        </a>:
+        <div key={p.id} className="try-step is-locked">
+          <span className="try-number"><LockKeyhole size={14} aria-label="Chưa mở"/></span>
+          <span>{i+1}. <strong lang="ja">{p.pattern}</strong> · Mở sau mẫu {i}</span>
+        </div>)}
       <p className="mt-3 text-sm text-slate-600">V là động từ, N là danh từ, Aい và Aな là hai nhóm tính từ. “Bỏ ます” nghĩa là lấy phần trước ます của động từ đã chia lịch sự.</p>
       <div className="mt-3 flex flex-wrap gap-4 text-emerald-800 underline">
         <Link href="/learn/verb-forms">Ôn thể động từ</Link><Link href="/learn/keigo">Ôn kính ngữ</Link>
       </div>
     </nav>
     {error&&<p role="alert">{error}</p>}
-    {l.points.map((p,i)=><article key={p.id} id={'m-'+p.id} className="study-surface space-y-4">
+    {l.points.slice(0,count+1).map((p,i)=><article key={p.id} id={'m-'+p.id} className="study-surface space-y-4">
+      <p className="text-sm font-bold text-emerald-800">
+        {titleOf(l.id)} · Mẫu {i+1}/{l.points.length} · {i<count?'✓ Đã học':'Đang học'}
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={'heading-'+p.id}><span className="text-emerald-700">{i+1}. <span lang="ja">{p.pattern}</span></span> · {p.meaning}</h2>
+        <h2 id={'heading-'+p.id}><span className="text-emerald-700" lang="ja">{p.pattern}</span> · {p.meaning}</h2>
         <button className="study-secondary" aria-describedby={'heading-'+p.id} aria-pressed={!!notes[p.id]?.saved} disabled={!ready} onClick={()=>change(p.id,{saved:!notes[p.id]?.saved})}>{notes[p.id]?.saved?'Bỏ lưu':'Lưu mẫu'}</button>
       </div>
       <p className="rounded-xl bg-emerald-50 px-4 py-3 font-bold text-emerald-900">{p.form}</p>
@@ -98,7 +146,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
           <summary className="cursor-pointer font-semibold">So sánh trong ngữ cảnh</summary>
           <p lang="ja" className="mt-2 text-lg">{left}</p><p lang="ja" className="text-lg">{right}</p><p className="mt-2">{note}</p>
         </details>)}
-      {back.point===p.id&&<a className="study-secondary" href={back.href}>← Về câu trong kết quả thi</a>}
+      {back.point===p.id&&returnToExam}
       {translationUrl(p.id)&&<a className="study-secondary" href={translationUrl(p.id)}>Mở câu trong bài dịch Kyoto</a>}
       {p.examples.map((e,j)=><div key={e.ja} className="border-l-4 border-emerald-100 pl-3">
         <span id={'example-'+p.id+'-'+j}><Sentence text={e.ruby} show={ruby}/></span>
@@ -120,13 +168,31 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
         <button aria-describedby={'heading-'+p.id} aria-haspopup="dialog" className="study-secondary" onClick={()=>practice(p.id+'-meaning')}>Ôn nghĩa</button>
         <button aria-describedby={'heading-'+p.id} aria-haspopup="dialog" className="study-secondary" onClick={()=>practice(p.id+'-form')}>Luyện cách nối</button>
       </div>
+      <div className="try-tick">
+        <label className={i<count?'is-complete':''}>
+          <input type="checkbox" checked={i<count} disabled={i<count} aria-describedby={'heading-'+p.id}
+            onChange={()=>{
+              if(blockedTarget)dismiss();
+              markGrammarPoint(path.steps,l.id,p.id,title);
+            }}/>
+          Đã học mẫu này
+          {i===count&&<span aria-hidden="true">{l.points[i+1]?'Mở mẫu '+(i+2):'Hoàn thành bài'}</span>}
+        </label>
+        {i<count&&l.points[i+1]&&<a href={'#m-'+l.points[i+1].id}>Mẫu {i+2} →</a>}
+      </div>
       <div className="flex flex-wrap justify-between gap-2 text-sm text-slate-600"><span>Nguồn kiến thức · {p.source}</span>
         <a className="underline" href="#contents">Mục lục ↑</a></div>
     </article>)}
-    <button className="study-secondary" onClick={()=>recordLesson(key,undefined,undefined,false,title)}>{data.lessons[key]?.exposed?'Đã xem bài ✓':'Xác nhận đã xem bài'}</button>
-    <button className="study-primary" aria-haspopup="dialog" onClick={()=>practice()}>Luyện bài</button>
-    {target!==null&&<GrammarDialog id={l.id} title={title} questions={questions} target={target}
-      onFull={()=>practice()} onDismiss={dismiss}/>}
-    {next&&<Link prefetch={false} className="study-secondary" href={base+'/'+next}>Tiếp theo · {titleOf(next)} →</Link>}
+    {unit.complete&&<section className="study-surface space-y-3">
+      <h2>✓ Đã học xong {titleOf(l.id)}</h2>
+      <p>{questions.length} câu luyện · Kết quả luyện tập được tính riêng.</p>
+      <div className="flex flex-wrap gap-3">
+        {practiceButton}
+        {next?<Link prefetch={false} className="study-secondary" href={base+'/'+next}>Tiếp theo · {titleOf(next)} →</Link>:
+          <Link className="study-secondary" href={base}>Về tổng ôn Try N3</Link>}
+      </div>
+    </section>}
+    {target!==null&&!blockedTarget&&<GrammarDialog id={l.id} title={title} questions={questions} target={target}
+      onFull={unit.complete?()=>practice():undefined} onDismiss={dismiss}/>}
   </div>;
 }

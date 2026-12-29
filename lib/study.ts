@@ -39,6 +39,7 @@ export type StudyLesson = {
   passed?: boolean;
   title?: string;
   exposed: boolean;
+  completedPoints?: string[];
   accuracy?: number;
   coverage?: number;
   answers?: Record<string, boolean>;
@@ -124,6 +125,9 @@ export function validStudy(v: unknown): v is StudyData {
         record(l) &&
         strings(l, ['id', 'updatedAt']) &&
         typeof l.exposed === 'boolean' &&
+        (l.completedPoints === undefined || (Array.isArray(l.completedPoints) &&
+          l.completedPoints.every((point:unknown) => typeof point === 'string' && point.length > 0) &&
+          new Set(l.completedPoints).size === l.completedPoints.length)) &&
         (l.title === undefined || typeof l.title === 'string') &&
         (l.answers === undefined ||
           (record(l.answers) && Object.values(l.answers).every((v) => typeof v === 'boolean'))) &&
@@ -369,6 +373,7 @@ export function lessonStatus(data: StudyData, id: string, legacyCompleted = fals
   if (failed || (l?.accuracy !== undefined && l.accuracy < MASTERY_THRESHOLD)) return 'Cần ôn';
   if (l?.accuracy !== undefined && l.accuracy >= MASTERY_THRESHOLD && l.coverage === 1) return 'Đã nắm';
   if (l?.exposed || legacyCompleted) return 'Đã học';
+  if (l?.completedPoints?.length) return 'Đang học';
   if (
     Object.values(data.sessions).some(
       (s) => s.id.startsWith(id + ':') && s.total && s.mode !== 'list' && (s.engaged || s.position),

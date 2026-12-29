@@ -40,13 +40,19 @@ async function run(){
       console.log(path||'directory',selector,phrases.length,'reader phrases, axe violations',results.length);
     };
     await audit('','main',['Ngữ pháp Try N3','Tra mẫu','Đã lưu']);
-    await audit('/01','#m-start',['Bắt đầu làm gì','Lưu mẫu','Nghe','Bản dịch']);
+    await audit('/01','#m-start',['Bắt đầu làm gì','Lưu mẫu','Nghe','Bản dịch','Đã học mẫu này']);
+    const {loadLocalModule}=await import('./project-module.mjs');
+    const {grammarLessons}=loadLocalModule('grammarContent');
+    const {finishReading}=require('./grammar-path-steps.cjs');
     const example=page.locator('#m-start button').filter({hasText:'Nghe'}).first();
     const ref=await example.getAttribute('aria-describedby');
     assert.ok(ref&&await page.locator('#'+ref).innerText());
+    await finishReading(page,grammarLessons[0]);
+    await page.goto(base+'/learn/grammar/02');
+    await finishReading(page,grammarLessons[1]);
     await audit('/01?target=tell-star#practice','#practice',['Chọn bốn mảnh','Kiểm tra','Bỏ qua']);
     await audit('/02?target=tara-passage#practice','#practice',['Đọc đoạn văn','Kiểm tra']);
-    await audit('/review?ids=start-meaning,about-form','#practice',['Phần tô đậm','Kiểm tra']);
+    await audit('/review?ids=start-meaning,finish-form','#practice',['Phần tô đậm','Kiểm tra']);
     if(issues.length){console.log(JSON.stringify(issues));process.exitCode=1;}
   }finally{await browser.close()}
 }

@@ -187,6 +187,9 @@ async function run() {
       await go('/learn/verb-forms/ta');
       await button('Đánh dấu đã học').click();
       await contains('Đã học bài này');
+      await go('/learn/grammar/01');
+      await page.locator('#m-start .try-tick input').check();
+      await page.locator('#m-finish').waitFor();
       await go('/profile');
       const compare='So sánh với máy chủ',upload='Lưu bản này lên máy chủ';
       await button(compare).click();
@@ -200,6 +203,10 @@ async function run() {
       await Promise.all([second.waitForEvent('load'),other('Thay tiến độ trên máy này').click()]);
       await second.goto(base+'/learn/verb-forms/ta');
       await second.getByText('Đã học bài này').waitFor();
+      await second.goto(base+'/learn/grammar/01');
+      await second.getByText('Đã học 1/9 mẫu').waitFor();
+      assert.ok(await second.locator('#m-start .try-tick input').isChecked());
+      assert.equal(await second.locator('article[id^=m-]').count(),2);
       await second.goto(base+'/profile');
       await other(compare).click();
       await other(upload).waitFor();

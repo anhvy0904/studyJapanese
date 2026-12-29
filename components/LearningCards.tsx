@@ -8,6 +8,7 @@ import { getLearningProgress } from '@/lib/learningStorage';
 import { CourseFrog, Frog } from './Frog';
 import type { Catalog } from '@/lib/learningCatalog';
 import { canResume, courseSections, matchesLevel, resumable, studyLevel, type StudyData } from '@/lib/study';
+import { useGrammarPath } from './GrammarPath';
 import { useStudyData } from './useStudy';
 import { StudyLevelPicker } from './StudyLevelPicker';
 import { PondHeader } from './PondGreeting';
@@ -19,12 +20,12 @@ export function LearningCards({
   catalog: Catalog;
   data: StudyData;
 }) {
+  const path=useGrammarPath(data);
   const [history, setHistory] = useState<Record<string, number>>({});
   useEffect(() => {
     const progress = getLearningProgress();
     const counts: Record<string, number> = {
       'verb-forms': new Set(progress.completedVerbLessons).size,
-      patterns: catalog.find(c => c.id === 'patterns')?.ids?.filter(id => data.lessons['grammar:patterns:' + id]?.exposed).length || 0,
       keigo: new Set(progress.completedKeigoLessons).size,
       mimikara: Object.keys(data.items).filter(id => id.startsWith('mimikara:word:')).length,
     };
@@ -56,7 +57,7 @@ export function LearningCards({
     ).size;
     setHistory(counts);
   }, [catalog, data]);
-  const sessions = resumable(data, 0, []).filter(s => canResume(data, catalog, s.id));
+  const sessions = resumable(data, 0, []).filter(s => path.canContinue(s.id) && canResume(data, catalog, s.id));
   const level = studyLevel(data);
   const { vocabulary, discovery } = courseSections(catalog, level);
   const grammar = discovery.filter(c => c.id === 'patterns');
@@ -65,7 +66,7 @@ export function LearningCards({
     return (
       <div className="grid gap-3 sm:grid-cols-2">
         {courses.map((c) => {
-          const count = Math.min(history[c.id] || 0, c.total);
+          const count = c.id==='patterns' ? path.done : Math.min(history[c.id] || 0, c.total);
           const session = sessions.find((s) =>
             s.id.startsWith((c.group === 'Ngữ pháp' ? 'grammar:' : '') + c.id + ':'),
           );
@@ -139,9 +140,10 @@ export function LearningCards({
 
 export function LearningHub({ catalog }: { catalog: Catalog }) {
   const { data, ready } = useStudyData();
+  const path=useGrammarPath(data);
   if (!ready) return <p role="status" className="p-4">Đang đọc tiến độ…</p>;
   const level = studyLevel(data);
-  const active = resumable(data, 0, []).find((s) => matchesLevel(s.id, level) && canResume(data, catalog, s.id));
+  const active = resumable(data, 0, []).find((s) => path.canContinue(s.id) && matchesLevel(s.id, level) && canResume(data, catalog, s.id));
   return (
     <div className="study-page space-y-6">
       <PondHeader title="Học bài" pose="read" level={level}>

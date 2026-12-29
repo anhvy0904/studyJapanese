@@ -18,10 +18,11 @@ export function countAttempt(q:Question,correct:boolean,help:boolean){
   report[q.id]=current;
   learnerStorage.setItem(key,JSON.stringify(report));
 }
-export function pickReview(lessons:IndexLesson[],data:StudyData,limit:number){
+export function pickReview(lessons:IndexLesson[],data:StudyData,limit:number,available?:(unit:string,id:string)=>boolean){
   // Prefer a due point, then the less recently seen of its two contexts.
   const picks=lessons.flatMap(l=>l.points.map(p=>{
-    const items=pointItemIds(p.id).map(k=>data.items[k]).filter(Boolean);
+    const items=pointItemIds(p.id).filter(k=>!available||available(l.id,k.slice(prefix.length)))
+      .map(k=>data.items[k]).filter(Boolean);
     const contexts=pointItemIds(p.id).slice(0,2);
     const due=items.filter(i=>needsReview(i)).sort((a,b)=>a.updatedAt.localeCompare(b.updatedAt));
     const weight=due.some(i=>i.correct===false)?3:due.length?2:items.some(i=>i.mistakes)?1:0;

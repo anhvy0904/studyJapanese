@@ -4,6 +4,16 @@ Ngày khảo sát 29/12/2026 · [Quy trình soạn bài từ slide](docs/soan-ng
 
 **Chọn Bunpro làm mẫu chính cho cách tổ chức bài.** Học viên có thể đi theo thứ tự slide của lớp, mở từng mẫu để hiểu cách dùng, luyện trong tình huống mới và quay lại đúng phần còn yếu. Giữ tiếng Việt, bố cục thẻ, màu xanh và cách lưu tiến độ đang có của Học cùng VuyAnh.
 
+## Lộ trình Try N3 · Kiểm tra trên máy
+
+- [x] Dùng dấu tích ở cuối từng mẫu để mở mẫu sau. Tích đủ các mẫu mới mở bài sau và phần Luyện bài. Vẫn cho phép xem lại mẫu đã học.
+- [x] Phân biệt “Lưu mẫu”, “Đã học mẫu này” và “Thêm vào tổng ôn”. Hiện hướng dẫn tổng ôn khi rê chuột hoặc dùng bàn phím, hiển thị trực tiếp trên màn hình cảm ứng.
+- [x] Kiểm tra liên kết từ tìm kiếm, đường dẫn cũ, báo cáo, bài dịch và kết quả thi. Chỉ lấy mẫu đã tích cho lượt tổng ôn.
+- [x] Kiểm tra tiến độ sau khi tải lại, sao lưu, khôi phục và đổi hồ sơ. Giữ các bài cũ đã xác nhận hoặc hoàn tất lượt luyện đã chấm. Nếu thiếu bài trước, tiến độ ở bài sau được giữ cho đến khi mở lại bài đó.
+- [x] Khôi phục tiến độ của tài khoản thử trong lần đăng nhập thứ hai trên máy cục bộ. Kiểm tra mẫu đã tích và mẫu được mở tiếp theo.
+- [x] Đi hết 21 bài, 157 mẫu và 330 câu trên Chromium giả lập Android. Kiểm tra thao tác chạm và câu đầu tiên của mỗi bài trên WebKit giả lập iPhone.
+- [x] Đo chiều rộng vùng đọc và vị trí cuộn khi mở, đóng bài luyện từ danh mục và từng mẫu. Kiểm tra bằng bàn phím và trình đọc màn hình giả lập.
+
 ## Cập nhật Try N3 ngày 30/12/2026
 
 - [x] Mở [Học bài](https://websitereviewjlpt.vercel.app/learn) và xác nhận thẻ Try N3 xuất hiện một lần trong mục Ngữ pháp N3.
@@ -39,11 +49,12 @@ Ngày khảo sát 29/12/2026 · [Quy trình soạn bài từ slide](docs/soan-ng
 
 Trong bản mã tại máy, **Các thể động từ** có 12 bài, 24 câu luyện. **Kính ngữ** có 5 chủ đề, 10 câu luyện. Giữ nguyên hai mục và lịch sử học. Trong **Học bài**, mục **Ngữ pháp N3** có thẻ **Try N3** bên dưới, cùng cách trình bày với Từ vựng N3 và Tango N3. Khi mẫu yêu cầu thể ない hoặc cách nói kính ngữ, mở liên kết ôn nền tảng rồi quay lại đúng vị trí.
 
-| Màn hình đề xuất | Thao tác | Kết quả |
+| Màn hình | Thao tác | Kết quả |
 |---|---|---|
-| Học bài → Ngữ pháp N3 | Chọn **Học tiếp**, **Ôn hôm nay**, tìm mẫu hoặc mở bài theo số | Hiện đúng bài đang dở, số mẫu cần ôn và danh mục theo thứ tự slide. Khi chưa có nội dung, hiện thông báo và liên kết hai chuyên đề sẵn có. |
-| Bài 01 | Xem mục tiêu, chọn mẫu đầu tiên hoặc mẫu cụ thể | Hiện vị trí trong bài, mẫu nào đã xem, mẫu nào cần luyện. Không khóa tra cứu. |
+| Học bài → Ngữ pháp N3 | Mở **Try N3**, tìm mẫu hoặc chọn **Học tiếp** | Thấy số bài đã học, bài đang học, mẫu tiếp theo và điều kiện mở các bài còn lại. |
+| Bài 01 | Mở mẫu 1 và tích **Đã học mẫu này** | Mẫu 2 hiện ngay bên dưới. Sau khi tích đủ 9 mẫu, có thể mở Bài 02 hoặc luyện cả Bài 01. |
 | Một mẫu | Đọc tình huống, dự đoán nghĩa, mở cách nối, ví dụ và so sánh | Có thể tắt furigana, ẩn dịch Việt, nghe từng câu, đánh dấu mẫu và chuyển đến phần luyện. |
+| Tổng ôn theo bài | Chọn **Thêm vào tổng ôn** ở một hoặc nhiều bài đã bắt đầu học | Luyện chung các mẫu đã tích, theo bộ lọc đang dùng. Bỏ bài khỏi lượt ôn vẫn giữ nguyên tiến độ. |
 | Luyện ngay | Chọn đáp án, nhấn **Kiểm tra**, xem lý do hoặc thử lại | Ghi đúng một kết quả đầu tiên. Nếu sai, cho xem quy tắc liên quan rồi làm câu khác cùng mẫu. |
 | Tổng kết | Xem số đúng lần đầu, câu dùng gợi ý, câu bỏ qua và mẫu cần ôn | Nút **Luyện lại phần yếu** hoặc **Bài tiếp theo**. Không suy ra đỗ JLPT từ điểm bài học. |
 | Tiến độ → Ôn hôm nay | Mở mục đến hạn | Vào đúng mẫu và câu cần ôn. Quay lại bài đang học không mất câu trả lời dở. |
@@ -93,7 +104,7 @@ Các mã NP tách riêng khỏi 27 mục sửa lỗi cũ. Ô hoàn thành cần 
 
 ## 4. Quy tắc để dữ liệu và giao diện không lệch nhau
 
-- **Mức độ học.** “Đã xem” khi đã mở nội dung và xác nhận xem xong. “Đã luyện” khi hoàn tất lượt bài tập. Đề xuất “Đạt bài” khi đã trả lời đủ câu bắt buộc đã duyệt và đúng lần đầu ít nhất 80% trong một lượt đủ bài. Ví dụ 4/5 đạt, 4 đúng và 1 bỏ qua chưa đạt. Bài chưa có câu được duyệt chỉ hiện tiến độ đọc. “Cần ôn” độc lập với trạng thái đã đạt.
+- **Mức độ học.** “Đã học” dựa trên các mẫu đã tích theo thứ tự. Chỉ mở trang, lưu mẫu yêu thích hoặc luyện riêng đều không thay thế dấu tích. Điểm luyện tính riêng, cần trả lời đủ câu và tự làm đúng ít nhất 80% để đạt. Điểm này không ảnh hưởng đến việc mở bài kế tiếp.
 - **Chấm điểm.** Ở P0, cho đổi lựa chọn trước khi nhấn Kiểm tra. Lưu kết quả đầu tiên theo lượt và ID câu. Sau khi lộ đáp án, làm lại chỉ để củng cố. Ở P1, câu dùng gợi ý ghi riêng và không cộng vào số tự làm đúng. Câu trả lời mở chưa duyệt không vào mẫu số.
 - **Lịch ôn.** P0 dùng lịch hiện có của `recordStudyItem` cho câu đã chấm. Sai thì cần ôn, đúng liên tiếp thì hẹn sau 2, 4, 8 rồi 16 ngày. Không tạo lịch thứ hai khi thêm ôn theo nghĩa. Nhấn xem lý thuyết, làm lại ngay sau khi thấy đáp án hoặc tải lại không tăng chuỗi đúng.
 - **Phiên bản.** Đổi văn phong giữ ID. Khi thay ý nghĩa hoặc đổi đáp án, ghi phiên bản mới, lưu lịch sử cũ và yêu cầu làm lại phần bị ảnh hưởng. Nếu câu bị gỡ, mở mục lục bài kèm thông báo thay vì dẫn tới trang trống.

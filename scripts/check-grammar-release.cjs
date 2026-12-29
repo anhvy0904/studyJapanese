@@ -2,7 +2,8 @@
 // Run with the same Playwright runtime as check-grammar-ui.cjs. Add --webkit for touch coverage.
 const assert = require('node:assert/strict');
 const {chromium, webkit, devices} = require('playwright');
-const origin = 'https://websitereviewjlpt.vercel.app';
+const {finishReading}=require('./grammar-path-steps.cjs');
+const origin = process.env.GRAMMAR_LOCAL==='1'?'http://127.0.0.1:3128':'https://websitereviewjlpt.vercel.app';
 const useWebKit = process.argv.includes('--webkit');
 const mode = useWebKit ? 'WebKit / iPhone emulation' : 'Chromium / Android emulation';
 
@@ -33,22 +34,21 @@ async function run() {
     };
     await open('/learn/grammar');
     await page.locator('#grammar-query').fill('trong luc');
-    await page.locator('a[href$="#m-chance"]').waitFor();
-    await page.locator('a[href$="#m-chance"]').waitFor();
+    await page.locator('[data-unit="14"]').getByText('Chưa mở').waitFor();
+    assert.equal(await page.locator('a[href$="#m-chance"]').count(),0);
     page.off('request',track);
     assert.deepEqual(prefetchedLessons,[],'Directory should not fetch lessons before selection');
-    await page.locator('a[href$="#m-chance"]').tap();
-    await page.waitForURL('**/14#m-chance');
-    await page.locator('#m-chance button').filter({hasText:'Lưu mẫu'}).tap();
-    await page.locator('#m-chance button').filter({hasText:'Bỏ lưu'}).waitFor();
     const quiz=page.locator('#practice');
     const button=name=>quiz.getByRole('button',{name,exact:true});
     let total=0, points=0;
     for(const unit of grammarLessons) {
       const start=Date.now();
-      await open('/learn/grammar/'+unit.id+'#practice');
-      await button('Kiểm tra').waitFor();
+      await open('/learn/grammar/'+unit.id);
+      await page.locator('#contents').waitFor();
       const load=Date.now()-start;
+      await finishReading(page,unit);
+      await page.getByRole('button',{name:'Luyện bài',exact:true}).first().tap();
+      await button('Kiểm tra').waitFor();
       const rows=await page.locator('article[id^="m-"]').evaluateAll(cards=>cards.map(card=>({
         id:card.id.slice(2),source:card.textContent,
         examples:Array.from(card.querySelectorAll('span[lang="ja"]')).filter(e=>!e.closest('h2')).map(e=>{
@@ -96,7 +96,12 @@ async function run() {
     }
     await open('/learn/grammar');
     await page.locator('#grammar-query').waitFor();
-    if(!useWebKit)await page.getByText('Đã đạt 21/21 bài',{exact:false}).waitFor();
+    await page.getByText('Đã học 21/21 bài',{exact:false}).waitFor();
+    await page.locator('#grammar-query').fill('trong luc');
+    await page.locator('a[href$="#m-chance"]').tap();
+    await page.waitForURL('**/14#m-chance');
+    await page.locator('#m-chance button').filter({hasText:'Lưu mẫu'}).tap();
+    await page.locator('#m-chance button').filter({hasText:'Bỏ lưu'}).waitFor();
     assert.equal(total,useWebKit?21:330);
     assert.equal(points,157);
     assert.deepEqual(errors,[]);

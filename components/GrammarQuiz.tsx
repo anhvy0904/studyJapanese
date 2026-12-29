@@ -3,13 +3,19 @@ import { useEffect, useRef, useState } from 'react';
 import { base, normalized, pointUrl, prefix, quizUrl, type Question } from '@/lib/grammar';
 import { countAttempt } from '@/lib/grammarReview';
 import { needsReview, readStudy, recordLesson, recordStudyItem } from '@/lib/study';
-import { useSessionSnapshot, useStudySession } from './useStudy';
+import { LockedGrammar, useGrammarPath } from './GrammarPath';
+import { useSessionSnapshot, useStudySession, useStudyData } from './useStudy';
 
 type Props={id:string;title:string;questions:Question[];mixed?:string};
 type Mark={value:string;correct:boolean;help:boolean;typed:boolean};
 type Run={at:number;marks:Record<string,Mark>;typed:boolean;value:string;hint:number;retry:boolean};
 const fresh:Run={at:0,marks:{},typed:false,value:'',hint:0,retry:false};
 export function GrammarQuiz(props:Props){
+  const {data,ready}=useStudyData();
+  const path=useGrammarPath(data);
+  if(!ready)return <p role="status">Đang đọc tiến độ…</p>;
+  if(props.questions.some(q=>!path.questionAvailable(q.unit,q.id,true)))
+    return <LockedGrammar path={path}>Tổng ôn chỉ gồm những mẫu đã đánh dấu học xong. Hãy quay lại danh mục để chọn lại bài.</LockedGrammar>;
   if(!props.questions.length)return <p>Chưa có câu đã duyệt để chấm.</p>;
   return <section className="study-surface space-y-4" id="practice">
     <h2>Luyện tập</h2>
