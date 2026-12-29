@@ -1,4 +1,4 @@
-// Run after a production build on a local checkout with Playwright available.
+// Run after a local production build, or pass --production to check the public release.
 // This test uses a fresh, isolated browser profile and never connects to Turso.
 const assert = require('node:assert/strict');
 const http = require('node:http');
@@ -6,19 +6,25 @@ const next = require('next');
 const { chromium } = require('playwright');
 
 async function run() {
-  const app = next({ dev:false, hostname:'127.0.0.1' });
-  await app.prepare();
-  const server = http.createServer(app.getRequestHandler());
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  const base = 'http://127.0.0.1:' + server.address().port;
+  let app,server;
+  let base='https://websitereviewjlpt.vercel.app';
+  if (!process.argv.includes('--production')) {
+    app=next({dev:false,hostname:'127.0.0.1'});
+    await app.prepare();
+    server=http.createServer(app.getRequestHandler());
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    base='http://127.0.0.1:'+server.address().port;
+  }
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
   try {
     const page = await browser.newPage({viewport:{width:360,height:800}});
-    page.setDefaultTimeout(9500);
+    page.setDefaultTimeout(24000);
     const errors = [];
     page.on('pageerror',e=>errors.push(e.message));
     const go = async path=>{
-      await page.goto(base+path,{waitUntil:'domcontentloaded'});
+      const response=await page.goto(base+path,{waitUntil:'domcontentloaded'});
+      assert.equal(response.status(),200,path);
+      assert.equal(new URL(page.url()).origin,base);
       await page.locator('main').waitFor();
     };
     const button = name=>page.getByRole('button',{name,exact:true}).first();
@@ -56,6 +62,7 @@ async function run() {
     await button('Câu tiếp').click();
     await button('Bỏ qua').click();
     await contains('Câu 4/');
+    await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-describedby')==='grammar-instruction');
     await go('/learn/grammar/01?target=finish-meaning#practice');
     await button('Làm xong một việc').click();
     await check.click();
@@ -149,7 +156,39 @@ async function run() {
     await page.locator('#sentence-2 a[href$="#m-purpose"]').click();
     await page.waitForURL('**/learn/grammar/05#m-purpose');
     console.log('OK 21 lesson routes at 320 px, star, passage, passing, draft, report, mixed review and translation');
-    await page.screenshot({path:'grammar-reader.png'});
+    await page.locator('#m-purpose').waitFor();
+    await go('/dashboard');
+    const download=page.waitForEvent('download');
+    await button('Tải bản sao').click();
+    const source=await (await download).path();
+    const fresh=await browser.newPage();
+    fresh.setDefaultTimeout(24000);
+    await fresh.goto(base+'/dashboard',{waitUntil:'domcontentloaded'});
+    await fresh.locator('input[type=file]').setInputFiles(source);
+    await fresh.getByRole('button',{name:'Thay tiến độ trên máy này'}).click();
+    await fresh.waitForFunction(()=>JSON.parse(localStorage.getItem('jlptn3:v2:study'))?.lessons['grammar:patterns:07']?.passed===true);
+    await fresh.goto(base+'/learn/grammar/14#m-chance',{waitUntil:'domcontentloaded'});
+    await fresh.locator('#m-chance button').filter({hasText:'Bỏ lưu'}).waitFor();
+    await fresh.locator('#m-chance summary').filter({hasText:'Tự đặt câu'}).click();
+    assert.equal(await fresh.locator('#m-chance textarea').inputValue(),'若いうちに旅行したい。');
+    await fresh.close();
+    console.log('OK backup import in second isolated guest profile');
+    await go('/practice/n3-best-moshi-01?mode=exam');
+    await button('Nộp bài').waitFor();
+    assert.equal(await page.locator('a[href*="/learn/grammar/14"]').count(),0);
+    await button('Nộp bài').click();
+    await button('Nộp bài ngay').click();
+    await page.waitForURL('**/results/*');
+    const qid='n3-best-moshi-01-gr-010';
+    await page.getByText('Khảo sát sau bài thi',{exact:true}).waitFor();
+    await button('Bỏ qua').click();
+    await page.locator('#answer-'+qid+' a[href*="m-chance"]').click();
+    await page.locator('#m-chance a[href*="/results/"]').click();
+    await page.waitForFunction(id=>{
+      const y=document.getElementById('answer-'+id)?.getBoundingClientRect().top;
+      return y>=-15&&y<innerHeight;
+    },qid);
+    console.log('OK result to grammar point and back to exam question');
     const sample=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     const mobile=await sample.context().newCDPSession(sample);
     await mobile.send('Network.enable');
@@ -171,8 +210,8 @@ async function run() {
     assert.deepEqual(errors,[]);
   } finally {
     await browser.close();
-    server.close();
-    await app.close();
+    server?.close();
+    await app?.close();
   }
 }
 run().then(()=>process.exit(0)).catch(error=>{console.error(error);process.exit(1)});
