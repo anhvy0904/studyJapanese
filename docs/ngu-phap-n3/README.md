@@ -1,36 +1,36 @@
 # Bàn giao học liệu ngữ pháp N3
 
-[Bản xem thử cục bộ](http://127.0.0.1:3128/learn/grammar) · [Bảng 395 trang](doi-chieu.csv) · [TODO](../../TODO_NGU_PHAP_N3.md)
+[Học trên Vercel](https://websitereviewjlpt.vercel.app/learn/grammar) · [Bảng 395 trang](doi-chieu.csv) · [TODO](../../TODO_NGU_PHAP_N3.md)
 
 ## Phạm vi
 
 Đã biên soạn **157 cách dùng, 314 ví dụ Nhật–Việt và 330 câu luyện**. Có 18 bài giảng đánh số 01–16, 18 và 19, một phần ôn thay cho bài 17, một chuyên đề phân biệt する・なる và một chuyên đề mở rộng N2. Cấu trúc và mục tiêu dựa theo tài liệu lớp. Các ví dụ, câu hỏi, bản dịch, gợi ý và lời giải trên web được viết lại cho khóa học.
 
-Dấu [x] ở bảng bài nghĩa là đã có học liệu, kiểm tra được dữ liệu và mở được trang trong bản dựng cục bộ. Việc phát hành thật và thử trên máy thật được theo dõi riêng ở NP08, NP19. Các liên kết xem thử hoạt động khi máy đang chạy bản dựng ở cổng 3128. Đường dẫn của khóa trên website là `/learn/grammar`.
+Dấu [x] xác nhận các bài đã được mở và kiểm tra trên website công khai. [Kết quả phát hành và kiểm tra thiết bị](kiem-tra-vercel.md) ghi riêng từng mục NP08 và NP19.
 
 | Kiểm tra | Bài | Nội dung | Cách dùng | Câu luyện |
 |---|---|---|---:|---:|
-| [x] | [01](http://127.0.0.1:3128/learn/grammar/01) | Bắt đầu, kết thúc và thuật lại lời dặn | 9 | 19 |
-| [x] | [02](http://127.0.0.1:3128/learn/grammar/02) | Điều kiện, mức độ và diễn biến | 10 | 21 |
-| [x] | [03](http://127.0.0.1:3128/learn/grammar/03) | Xin phép, sai khiến và bị sai khiến | 10 | 20 |
-| [x] | [04](http://127.0.0.1:3128/learn/grammar/04) | Hành động đột ngột và việc định làm | 7 | 14 |
-| [x] | [05](http://127.0.0.1:3128/learn/grammar/05) | Phương tiện, đối tượng và mục đích | 7 | 15 |
-| [x] | [06](http://127.0.0.1:3128/learn/grammar/06) | Nguồn tin, chủ đề và ví dụ | 6 | 13 |
-| [x] | [07](http://127.0.0.1:3128/learn/grammar/07) | Nhượng bộ và nhớ lại trong hội thoại | 2 | 5 |
-| [x] | [08](http://127.0.0.1:3128/learn/grammar/08) | Khẳng định, phỏng đoán và nuối tiếc | 7 | 15 |
-| [x] | [09](http://127.0.0.1:3128/learn/grammar/09) | So sánh, ví von và thay thế | 5 | 11 |
-| [x] | [10](http://127.0.0.1:3128/learn/grammar/10) | Giữ nguyên trạng thái và các mốc hành động | 9 | 19 |
-| [x] | [11](http://127.0.0.1:3128/learn/grammar/11) | Cảm ơn, gợi liên tưởng và nêu bổn phận | 5 | 11 |
-| [x] | [12](http://127.0.0.1:3128/learn/grammar/12) | Góc nhìn, nguyên nhân và sự lặp lại | 5 | 11 |
-| [x] | [13](http://127.0.0.1:3128/learn/grammar/13) | Hướng dẫn và đề xuất lịch sự | 6 | 12 |
-| [x] | [14](http://127.0.0.1:3128/learn/grammar/14) | Khoảng thời gian, cơ hội và lời nhờ | 9 | 20 |
-| [x] | [15](http://127.0.0.1:3128/learn/grammar/15) | Kính ngữ trong công việc | 6 | 12 |
-| [x] | [16](http://127.0.0.1:3128/learn/grammar/16) | Điều kiện bắt buộc và hành động dang dở | 5 | 12 |
-| [x] | [17](http://127.0.0.1:3128/learn/grammar/17) | Ôn theo đề chung 17–18 | 5 | 11 |
-| [x] | [18](http://127.0.0.1:3128/learn/grammar/18) | Nhận định, trách cứ và dấu hiệu | 8 | 17 |
-| [x] | [19](http://127.0.0.1:3128/learn/grammar/19) | Phủ nhận, nhấn mạnh và nét điển hình | 8 | 16 |
-| [x] | [extra](http://127.0.0.1:3128/learn/grammar/extra) | Phân biệt する và なる | 9 | 18 |
-| [x] | [n2](http://127.0.0.1:3128/learn/grammar/n2) | Các mẫu mở rộng trong tài liệu N2 | 19 | 38 |
+| [x] | [01](https://websitereviewjlpt.vercel.app/learn/grammar/01) | Bắt đầu, kết thúc và thuật lại lời dặn | 9 | 19 |
+| [x] | [02](https://websitereviewjlpt.vercel.app/learn/grammar/02) | Điều kiện, mức độ và diễn biến | 10 | 21 |
+| [x] | [03](https://websitereviewjlpt.vercel.app/learn/grammar/03) | Xin phép, sai khiến và bị sai khiến | 10 | 20 |
+| [x] | [04](https://websitereviewjlpt.vercel.app/learn/grammar/04) | Hành động đột ngột và việc định làm | 7 | 14 |
+| [x] | [05](https://websitereviewjlpt.vercel.app/learn/grammar/05) | Phương tiện, đối tượng và mục đích | 7 | 15 |
+| [x] | [06](https://websitereviewjlpt.vercel.app/learn/grammar/06) | Nguồn tin, chủ đề và ví dụ | 6 | 13 |
+| [x] | [07](https://websitereviewjlpt.vercel.app/learn/grammar/07) | Nhượng bộ và nhớ lại trong hội thoại | 2 | 5 |
+| [x] | [08](https://websitereviewjlpt.vercel.app/learn/grammar/08) | Khẳng định, phỏng đoán và nuối tiếc | 7 | 15 |
+| [x] | [09](https://websitereviewjlpt.vercel.app/learn/grammar/09) | So sánh, ví von và thay thế | 5 | 11 |
+| [x] | [10](https://websitereviewjlpt.vercel.app/learn/grammar/10) | Giữ nguyên trạng thái và các mốc hành động | 9 | 19 |
+| [x] | [11](https://websitereviewjlpt.vercel.app/learn/grammar/11) | Cảm ơn, gợi liên tưởng và nêu bổn phận | 5 | 11 |
+| [x] | [12](https://websitereviewjlpt.vercel.app/learn/grammar/12) | Góc nhìn, nguyên nhân và sự lặp lại | 5 | 11 |
+| [x] | [13](https://websitereviewjlpt.vercel.app/learn/grammar/13) | Hướng dẫn và đề xuất lịch sự | 6 | 12 |
+| [x] | [14](https://websitereviewjlpt.vercel.app/learn/grammar/14) | Khoảng thời gian, cơ hội và lời nhờ | 9 | 20 |
+| [x] | [15](https://websitereviewjlpt.vercel.app/learn/grammar/15) | Kính ngữ trong công việc | 6 | 12 |
+| [x] | [16](https://websitereviewjlpt.vercel.app/learn/grammar/16) | Điều kiện bắt buộc và hành động dang dở | 5 | 12 |
+| [x] | [17](https://websitereviewjlpt.vercel.app/learn/grammar/17) | Ôn theo đề chung 17–18 | 5 | 11 |
+| [x] | [18](https://websitereviewjlpt.vercel.app/learn/grammar/18) | Nhận định, trách cứ và dấu hiệu | 8 | 17 |
+| [x] | [19](https://websitereviewjlpt.vercel.app/learn/grammar/19) | Phủ nhận, nhấn mạnh và nét điển hình | 8 | 16 |
+| [x] | [extra](https://websitereviewjlpt.vercel.app/learn/grammar/extra) | Phân biệt する và なる | 9 | 18 |
+| [x] | [n2](https://websitereviewjlpt.vercel.app/learn/grammar/n2) | Các mẫu mở rộng trong tài liệu N2 | 19 | 38 |
 | | | **Tổng** | **157** | **330** |
 
 ## Những điểm cần phân biệt khi dùng tài liệu
@@ -92,5 +92,5 @@ Chạy từ thư mục gốc của dự án.
 - `node scripts/check-grammar.mjs --answers` kiểm tra và xuất lại bản đáp án vào `.jlpt-data/grammar/dap-an.md` ở máy cục bộ. Tệp này chỉ gồm câu tự soạn. Với tự điền, so khớp cụm đã ẩn theo câu mẫu, có chuẩn hóa ký tự rộng, hẹp và khoảng trắng. Những cách dịch tự do hợp lý khác không được tự động chấm.
 - `node tests/grammar-course.test.mjs` kiểm tra mã, ví dụ, đáp án, khôi phục, bộ lọc cấp độ, 12 câu trong các đề phát hành, 2 câu dịch, 11 cặp so sánh, tổng ôn và thay phiên bản.
 - Khi thay học liệu, so sánh hai bản bằng `compareGrammar(current, candidate)` trong [grammarImport.ts](../../lib/grammarImport.ts). Đối chiếu các dòng di chuyển, gỡ và trùng. Nếu trả về `rekey`, cấp ID phiên bản mới cho nghĩa thay đáp án trước khi đưa vào [học liệu](../../lib/grammarContent.ts). Không dùng lại ID câu đã gỡ. Kiểm tra [bài tập theo đề](../../lib/grammarChecks.ts) và [liên kết](../../lib/grammarLinks.ts) kèm theo. Bộ so sánh nhận dữ liệu đã biên soạn, không tự xuất bản file PDF hay PowerPoint.
-- Lần chạy cuối đã qua 207 kiểm thử dự án và Next.js build 168 trang trong bản sao riêng. Chạy `node scripts/check-grammar-ui.cjs` với Playwright và Chromium sau khi dựng. Đã mở 21 trang học ở 320 px, riêng bài 01 ở 320, 360, 768 và 1366 px. Đã thử bàn phím, gõ IME mô phỏng, gợi ý, đánh dấu, làm sai, bỏ qua, sửa, tải lại, qua bài 07, câu ★, đoạn văn, tổng ôn, báo cáo, liên kết quay lại bài dịch và hai chuyên đề cũ. Đã thử riêng kết quả đề Best Moshi 01 → うちに → đúng câu gốc.
-- Một lượt Chromium di động mô phỏng 390 × 844, độ trễ 120 ms và tải xuống 450 kB/s, mở bài 01 đến lúc có nút kiểm tra trong 1.557 ms. Mất 62 ms từ thao tác nhấn Nghe tới cảnh báo khi giả lập trình duyệt không hỗ trợ. Đây là thời gian báo lỗi. Chưa đo thời gian phát tiếng trên thiết bị thật. Đã kiểm tra cây trợ năng, còn cần thử trình đọc màn hình, iOS Safari và Android thật.
+- Bản làm việc trước khi tách nhánh đã qua 207 kiểm thử dự án và Next.js build 168 trang trong bản sao riêng. Chạy `node scripts/check-grammar-ui.cjs` với Playwright và Chromium sau khi dựng. Đã mở 21 trang học ở 320 px, riêng bài 01 ở 320, 360, 768 và 1366 px. Đã thử bàn phím, gõ IME mô phỏng, gợi ý, đánh dấu, làm sai, bỏ qua, sửa, tải lại, qua bài 07, câu ★, đoạn văn, tổng ôn, báo cáo, liên kết quay lại bài dịch và hai chuyên đề cũ. Đã thử riêng kết quả đề Best Moshi 01 → うちに → đúng câu gốc.
+- Một lượt Chromium di động mô phỏng 390 × 844, độ trễ 120 ms và tải xuống 450 kB/s, mở bài 01 đến lúc có nút kiểm tra trong 1.557 ms. Mất 62 ms từ thao tác nhấn Nghe tới cảnh báo khi giả lập trình duyệt không hỗ trợ. Đây là thời gian báo lỗi. Kết quả giọng thật trên Windows cùng phần cần thử trên thiết bị di động có trong [phiếu Vercel](kiem-tra-vercel.md).

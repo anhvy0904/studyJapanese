@@ -42,9 +42,9 @@ Trong bản mã tại máy, **Các thể động từ** có 12 bài, 24 câu luy
 
 ## 3. TODO triển khai
 
-**[Kết quả tích hợp và kiểm tra theo bài](docs/ngu-phap-n3/README.md)** · 21 mục học, 157 cách dùng, 314 ví dụ và 330 câu luyện. Đã kiểm tra 395 dòng trong [bảng nguồn](docs/ngu-phap-n3/doi-chieu.csv). Bài 17 là phần ôn theo đề chung. NP08 còn kiểm tra bản phát hành, NP19 còn thiết bị và trình đọc màn hình thật.
+**[Kết quả tích hợp và kiểm tra theo bài](docs/ngu-phap-n3/README.md)** · 21 mục học, 157 cách dùng, 314 ví dụ và 330 câu luyện. Đã kiểm tra 395 dòng trong [bảng nguồn](docs/ngu-phap-n3/doi-chieu.csv). Bài 17 là phần ôn theo đề chung. [NP08 đã kiểm tra trên Vercel](docs/ngu-phap-n3/kiem-tra-vercel.md). NP19 còn phần thử thiết bị thật.
 
-**Lần kiểm tra bài 01** · NP01–07 chạy trên bản dựng riêng với 8 cách dùng và 16 câu ban đầu. Sau vòng rà lại, bài 01 có 9 cách dùng và 19 câu, đã chạy lại kiểm tra. Đã thử đọc, lưu, bỏ lưu, trả lời, bỏ qua, tải lại, ôn một câu, khôi phục dữ liệu và mở hai chuyên đề cũ. NP08 đã thử bản dựng cục bộ ở 320, 360, 768 và 1366 px. Còn bước xác minh trên bản phát hành thực tế. Tài liệu gốc và dữ liệu OCR nằm ngoài thư mục public.
+**Lần kiểm tra bài 01** · NP01–07 chạy trên bản dựng riêng với 8 cách dùng và 16 câu ban đầu. Sau vòng rà lại, bài 01 có 9 cách dùng và 19 câu, đã chạy lại kiểm tra. Đã thử đọc, lưu, bỏ lưu, trả lời, bỏ qua, tải lại, ôn một câu, khôi phục dữ liệu và mở hai chuyên đề cũ. NP08 đã thử bản dựng cục bộ ở 320, 360, 768 và 1366 px. Bản phát hành đã qua cùng các kích thước, kiểm tra IME mô phỏng, phím Enter và khôi phục tiến độ khách sang trình duyệt độc lập. Tài liệu gốc và dữ liệu OCR nằm ngoài thư mục public.
 
 
 Các mã NP tách riêng khỏi 27 mục sửa lỗi cũ. Ô hoàn thành cần có kết quả thử và nơi lưu minh chứng. Các con số, đường dẫn và ngưỡng bên dưới là đề xuất cho bài thí điểm, có thể điều chỉnh sau khi đọc slide.
@@ -60,7 +60,7 @@ Các mã NP tách riêng khỏi 27 mục sửa lỗi cũ. Ô hoàn thành cần 
 - [x] **NP05 · Trang mẫu ngữ pháp.** Từ mục lục mở đúng nghĩa bằng liên kết sâu. Hiện cấu trúc, ví dụ có furigana và bản dịch riêng, chú thích lỗi và liên kết kiến thức nền. Nút quay lại giữ vị trí đọc. Khi thiếu giọng Nhật vẫn đọc được câu và thấy thông báo rõ.
 - [x] **NP06 · Luyện và giải thích.** Mỗi mẫu thí điểm có ít nhất 2 câu khác ngữ cảnh, mỗi nghĩa được luyện ít nhất một lần. Mỗi câu trắc nghiệm có một đáp án phù hợp, lý do cho từng lựa chọn. Thử đúng, sai, bỏ qua, bấm hai lần và tải lại. Câu chưa duyệt không được chấm.
 - [x] **NP07 · Tiến độ và ôn lại.** Lưu theo hồ sơ, nối Học tiếp, Tiến độ và lịch ôn hiện có. Thử thoát ở giữa bài, mở lại, làm sai rồi sửa, ôn riêng một câu, xóa ghim và khôi phục bản sao. Không tự hoàn thành cả bài khi ôn một câu.
-- [ ] **NP08 · Duyệt và phát hành bài đầu.** Xem trước bằng cùng giao diện học viên. Kiểm tra lại nội dung, nguồn, quyền sử dụng, đáp án, bàn phím và các chiều rộng 320, 360, 768, 1366 px. Thử khôi phục học liệu từ bản sao sạch. Chỉ đánh dấu sau khi kiểm tra bản đã phát hành.
+- [x] **NP08 · Duyệt và phát hành bài đầu.** Xem trước bằng cùng giao diện học viên. Kiểm tra lại nội dung, nguồn, quyền sử dụng, đáp án, bàn phím và các chiều rộng 320, 360, 768, 1366 px. Thử khôi phục học liệu từ bản sao sạch. Chỉ đánh dấu sau khi kiểm tra bản đã phát hành.
 
 ### P1 · Mở rộng khi bài đầu đã chạy ổn
 
@@ -78,6 +78,10 @@ Các mã NP tách riêng khỏi 27 mục sửa lỗi cũ. Ô hoàn thành cần 
 - [x] **NP17 · Báo cáo theo mẫu.** Hiện số lần tự làm đúng, số lần cần gợi ý, lỗi nối từ và nhầm nghĩa. Bấm một lỗi phải mở được câu tương ứng. Không xếp hạng khi dữ liệu quá ít.
 - [x] **NP18 · Tự đặt câu và luyện dịch.** Cho viết trước, xem câu tham khảo sau. AI là tùy chọn khi có cấu hình. Nếu dịch vụ lỗi, giữ bản nháp và không tự cho điểm.
 - [ ] **NP19 · Rà soát thiết bị và tốc độ.** Thử iOS Safari, Android, trình đọc màn hình và mạng chậm. Chỉ tải danh mục và bài đang mở. Đo riêng lúc mở bài và lúc phát âm, ghi lại kết quả theo thiết bị.
+  - [x] Kiểm tra đủ 21 mục bằng Chromium và WebKit giả lập cảm ứng, bốn chiều rộng và mạng chậm.
+  - [x] Đo thời gian mở bài, giọng Nhật trên Chrome Windows và cảnh báo khi không có giọng. Xem [bảng số đo](docs/ngu-phap-n3/kiem-tra-vercel.md).
+  - [x] Kiểm tra trợ năng tự động và trình đọc màn hình ảo trên năm màn hình.
+  - [ ] Kiểm tra VoiceOver trên iOS Safari và TalkBack trên Android thật, đo tốc độ mở và phát âm trên từng máy.
 
 ## 4. Quy tắc để dữ liệu và giao diện không lệch nhau
 
