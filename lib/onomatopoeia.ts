@@ -60,7 +60,7 @@ export function acceptsAnswer(input: string, answers: string[]) {
   const normalized = normalizeAnswer(input);
   return !!normalized && answers.some(answer => normalizeAnswer(answer) === normalized);
 }
-export function makeActivities(book: OnomatopoeiaBook, selected: StudyEntry[], mode: PracticeMode): Activity[] {
+export function makeActivities(book: OnomatopoeiaBook & {alternatives?:Pick<StudyEntry,"word"|"meaning">[]}, selected: StudyEntry[], mode: PracticeMode): Activity[] {
   const ids = new Set(selected.map(entry => entry.id));
   if (mode === 'quiz') return selected.flatMap((entry, index) => {
     const provided = book.quizzes.filter(item => item.entryId === entry.id);
@@ -68,7 +68,7 @@ export function makeActivities(book: OnomatopoeiaBook, selected: StudyEntry[], m
     const unique = new Map<string, string>();
     const senses = (s: string) => s.split(/[,;/()]/).map(normalizeAnswer).filter(Boolean);
     const used = new Set(senses(entry.meaning));
-    for (const item of [...selected.slice(index + 1), ...selected.slice(0, index), ...book.entries]) {
+    for (const item of [...selected.slice(index + 1), ...selected.slice(0, index), ...(book.alternatives ?? book.entries)]) {
       const parts = senses(item.meaning);
       if (item.word === entry.word || parts.some(p => used.has(p))) continue;
       const norm = normalizeAnswer(item.meaning);

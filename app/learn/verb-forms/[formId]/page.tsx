@@ -259,15 +259,15 @@ export default function VerbFormDetailPage() {
           {lesson.soundChanges && lesson.soundChanges.length > 0 && (
             <div className="pt-3 space-y-2">
               <span className="text-xs font-bold text-slate-700 block">
-                Bảng biến âm chi tiết theo từng hàng chữ Hán:
+                Biến âm theo đuôi động từ
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {lesson.soundChanges.map((sc, i) => (
-                  <div key={i} className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2">
+                  <div key={i} className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-col gap-2">
                     <span className="font-bold text-slate-800 font-japanese">
                       {sc.ending} → <b className="text-emerald-600">{sc.result}</b>
                     </span>
-                    <span className="text-[11px] text-slate-500 font-japanese truncate">
+                    <span className="text-[11px] text-slate-500 font-japanese min-w-0 whitespace-normal break-words">
                       {sc.examples}
                     </span>
                   </div>

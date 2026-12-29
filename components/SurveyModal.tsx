@@ -25,6 +25,19 @@ export function SurveyModal({
   const [feedbackText, setFeedbackText] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const [failure,setFailure] = useState(false);
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  React.useLayoutEffect(() => {
+    const node = dialog.current;
+    if (!node || !isOpen) return;
+    setFailure(false);
+    const trigger = document.activeElement;
+    node.showModal();
+    return () => {
+      node.close();
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({preventScroll:true});
+    };
+  }, [isOpen]);
   if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -38,7 +51,7 @@ export function SurveyModal({
       submittedAt: new Date().toISOString(),
     };
 
-    saveSurvey(survey);
+    if (!saveSurvey(survey)) return setFailure(true);
     setSubmitted(true);
     setTimeout(() => {
       if (onSubmitted) onSubmitted();
@@ -47,10 +60,11 @@ export function SurveyModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 p-6 sm:p-7 overflow-hidden">
+    <dialog ref={dialog} aria-label="Khảo sát sau bài thi" onCancel={onClose}
+      className="m-auto w-[min(28rem,94vw)] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-slate-900/50">
+      <div className="relative p-5">
         <button
-          onClick={onClose}
+          aria-label="Đóng khảo sát" onClick={onClose}
           className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100"
         >
           <X className="w-5 h-5" />
@@ -63,7 +77,7 @@ export function SurveyModal({
             </div>
             <h3 className="text-lg font-bold text-slate-900">Cảm ơn đánh giá của bạn!</h3>
             <p className="text-sm text-slate-600">
-              Phản hồi đã được ghi nhận vào hệ thống để cải thiện chất lượng đề thi.
+              Đã lưu đánh giá trong trình duyệt này.
             </p>
           </div>
         ) : (
@@ -74,7 +88,7 @@ export function SurveyModal({
                 <span className="text-xs font-bold uppercase tracking-wider">Khảo sát sau bài thi</span>
               </div>
               <h3 className="text-lg font-bold text-slate-900">Cảm nhận của bạn về đề thi</h3>
-              <p className="text-xs text-slate-500">Giúp đội ngũ biên soạn nâng cao chất lượng lời giải</p>
+              <p className="text-xs text-slate-500">Đánh giá lưu riêng trên trình duyệt này. Nhóm biên soạn chưa nhận được thông tin.</p>
             </div>
 
             {/* Câu hỏi 1: Độ khó */}
@@ -87,7 +101,7 @@ export function SurveyModal({
                   <button
                     key={val}
                     type="button"
-                    onClick={() => setDifficultyRating(val)}
+                    aria-pressed={val===difficultyRating} onClick={() => setDifficultyRating(val)}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       difficultyRating === val
                         ? "bg-indigo-600 text-white shadow-sm"
@@ -115,7 +129,7 @@ export function SurveyModal({
                   <button
                     key={star}
                     type="button"
-                    onClick={() => setUsefulnessRating(star)}
+                    aria-label={star+" sao"} aria-pressed={star===usefulnessRating} onClick={() => setUsefulnessRating(star)}
                     className="p-1 hover:scale-110 transition-transform"
                   >
                     <Star
@@ -152,7 +166,8 @@ export function SurveyModal({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2">
+            {failure && <p role="alert">Không lưu được đánh giá. Hãy sao chép góp ý trước khi đóng.</p>}
+            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={onClose}
@@ -165,13 +180,13 @@ export function SurveyModal({
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 active:scale-95 transition-all shadow-sm"
               >
                 <Send className="w-4 h-4" />
-                <span>Gửi đánh giá</span>
+                <span>Lưu đánh giá</span>
               </button>
             </div>
           </form>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }
 

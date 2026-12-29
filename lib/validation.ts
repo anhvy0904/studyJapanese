@@ -1,14 +1,15 @@
+import { normalizeLegacyExam } from './legacyExam';
 import { z } from "zod";
 
 // Schema for Vocabulary Item
-export const vocabularyItemSchema = z.object({
+export const vocabularyItemSchema = z.looseObject({
   word: z.string().min(1, "Từ vựng tiếng Nhật không được để trống"),
   hiragana: z.string().min(1, "Cách đọc Hiragana không được để trống"),
   meaningVi: z.string().min(1, "Nghĩa tiếng Việt không được để trống"),
 });
 
 // Schema for Grammar Point
-export const grammarPointSchema = z.object({
+export const grammarPointSchema = z.looseObject({
   pattern: z.string().min(1, "Mẫu ngữ pháp không được để trống"),
   meaningVi: z.string().min(1, "Ý nghĩa tiếng Việt không được để trống"),
   usageVi: z.string().optional(),
@@ -17,7 +18,7 @@ export const grammarPointSchema = z.object({
 });
 
 // Schema for Question Explanation
-export const questionExplanationSchema = z.object({
+export const questionExplanationSchema = z.looseObject({
   summaryVi: z.string().default(""),
   correctReasonVi: z.string().default(""),
   optionReasonsVi: z.record(z.string(), z.string()).default({}),
@@ -29,19 +30,20 @@ export const questionExplanationSchema = z.object({
 });
 
 // Schema for Option
-export const examOptionSchema = z.object({
+export const examOptionSchema = z.looseObject({
   id: z.string().min(1, "ID lựa chọn không được để trống"),
   text: z.string().min(1, "Nội dung lựa chọn không được để trống"),
 });
 
 // Schema for Question Review
-export const questionReviewSchema = z.object({
+export const questionReviewSchema = z.looseObject({
   status: z.enum(["verified", "needs_review"]),
   notes: z.string().optional(),
 });
 
 // Schema for Question
-export const examQuestionSchema = z.object({
+export const examQuestionSchema = z.looseObject({
+  editedContent: z.boolean().optional(),
   id: z.string().min(1, "ID câu hỏi không được để trống"),
   number: z.number().int().positive("Số thứ tự câu hỏi phải là số nguyên dương"),
   section: z.enum(["vocabulary", "grammar", "reading"]),
@@ -63,7 +65,7 @@ export const examQuestionSchema = z.object({
 });
 
 // Schema for Passage
-export const examPassageSchema = z.object({
+export const examPassageSchema = z.looseObject({
   id: z.string().min(1, "ID bài đọc không được để trống"),
   title: z.string().optional(),
   text: z.string().default(""),
@@ -73,21 +75,23 @@ export const examPassageSchema = z.object({
 });
 
 // Schema for Exam Detail (Schema 1.0.0)
-export const examDetailSchema = z
-  .object({
+const normalizedExamSchema = z
+  .looseObject({
     schemaVersion: z.literal("1.0.0"),
     id: z.string().regex(/^[a-z0-9-]+$/, "ID đề thi chỉ được chứa chữ thường, số và dấu gạch nối"),
     title: z.string().min(3, "Tiêu đề đề thi phải có ít nhất 3 ký tự"),
     description: z.string().min(5, "Mô tả đề thi phải có ít nhất 5 ký tự"),
     level: z.literal("N3"),
     status: z.enum(["draft", "published"]),
-    source: z.object({
+    source: z.looseObject({
       fileName: z.string().min(1),
       type: z.string().default("official_mock"),
       notes: z.string().optional(),
       reviewedByHuman: z.boolean().default(false),
+      reviewer: z.string().optional(),
+      answerKeySource: z.string().optional(),
     }),
-    settings: z.object({
+    settings: z.looseObject({
       timeLimitMinutes: z.number().positive("Thời lượng làm bài phải lớn hơn 0"),
       allowedModes: z.array(z.enum(["practice", "exam"])).min(1),
     }),
@@ -96,6 +100,10 @@ export const examDetailSchema = z
     questionCount: z.number().int().positive(),
   })
   .superRefine((data, ctx) => {
+    if (data.status === 'published' && data.source.type === 'pdf' &&
+        (!data.source.reviewedByHuman || !data.source.reviewer?.trim() || !data.source.answerKeySource?.trim())) {
+      ctx.addIssue({code:'custom',path:['source'],message:'Ghi nguồn đáp án, người duyệt và xác nhận đối chiếu trước khi xuất bản.'});
+    }
     // 1. Check question count matches questions array
     if (data.questionCount !== data.questions.length) {
       ctx.addIssue({
@@ -183,7 +191,9 @@ export const examDetailSchema = z
         const hasPlaceholderOptions =
           !q.options ||
           q.options.length < 4 ||
-          q.options.every((o) => o.text.trim() === o.id.trim());
+          q.options.every((o) => o.text.trim() === o.id.trim()) ||
+          q.options.every(o => /^[①②③④]$/.test(o.text.trim())) ||
+          q.questionText.includes('原稿判読不可');
         if (hasPlaceholderOptions) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
@@ -252,5 +262,6 @@ export const examDetailSchema = z
     });
   });
 
+export const examDetailSchema = z.preprocess(normalizeLegacyExam, normalizedExamSchema);
 export type ValidatedExamDetail = z.infer<typeof examDetailSchema>;
 

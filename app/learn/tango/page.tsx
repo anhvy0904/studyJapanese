@@ -1,10 +1,7 @@
-import chapters from '@/public/data/tango_n3.json';
 import OnomatopoeiaStudy from '@/components/OnomatopoeiaStudy';
-import { fromTango } from '@/lib/vocabulary';
-import contexts from '@/public/data/flashcard-context.json';
-import { withPractice } from '@/lib/lessonPractice';
+import { courseIndex } from '@/lib/courseBooks';
 
 export const metadata = { title: 'Tango N3 | Học cùng VuyAnh' };
 export default function TangoPage() {
-  return <OnomatopoeiaStudy course="tango" data={withPractice(fromTango(chapters), contexts)} />;
+  return <OnomatopoeiaStudy course="tango" data={courseIndex('tango')} />;
 }

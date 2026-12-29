@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardAudio } from './useCardAudio';
+import { canGrade } from '@/lib/scoring';
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { ExamQuestion } from "@/lib/types";
@@ -32,6 +34,26 @@ import {
   Trash2,
 } from "lucide-react";
 
+function DraftVocabulary({words, saved, toggle}:{
+  words:EnrichedVocabularyItem[];
+  saved:Record<string,boolean>;
+  toggle:(word:EnrichedVocabularyItem)=>void;
+}) {
+  const audio=useCardAudio();
+  return <details>
+    <summary className="cursor-pointer">Từ vựng tham khảo</summary>
+    {words.map(v=><div key={v.word} className="mt-2 rounded-xl border p-3 text-sm">
+      <p><span lang="ja">{v.word}（{v.hiragana}）</span> · {v.meaningVi}</p>
+      <div className="flex flex-wrap gap-2 mt-2">
+        <button type="button" className="study-back" aria-label={'Nghe '+v.word} onClick={()=>audio.speak(v.hiragana)}>Nghe</button>
+        <button type="button" className="study-secondary" aria-label={(saved[v.word]?'Bỏ thẻ ':'Lưu thẻ ')+v.word}
+          onClick={()=>toggle(v)}>{saved[v.word]?'Bỏ thẻ':'Lưu thẻ'}</button>
+      </div>
+    </div>)}
+    {audio.error && <p role="status">{audio.error}</p>}
+  </details>;
+}
+
 interface AnswerExplanationProps {
   showReaction?: boolean;
   question: ExamQuestion;
@@ -49,7 +71,7 @@ export function AnswerExplanation({
   examTitle,
   className = "",
 }: AnswerExplanationProps) {
-  const hasVerifiedAnswer = question.correctOptionId !== null && question.correctOptionId !== undefined && question.correctOptionId !== "";
+  const hasVerifiedAnswer = canGrade(question);
   const isCorrect = hasVerifiedAnswer && selectedOptionId === question.correctOptionId;
   const isSkipped = !selectedOptionId;
   const { explanation } = question;
@@ -61,11 +83,15 @@ export function AnswerExplanation({
 
   const handleSendReport = (e: React.FormEvent) => {
     e.preventDefault();
-    saveQuestionReport({
+    const saved = saveQuestionReport({
       questionId: question.id,
       issueType,
       comment: reportComment.trim() || undefined,
     });
+    if (!saved) {
+      window.alert('Không lưu được ghi chú. Hãy sao chép nội dung trước khi rời trang.');
+      return;
+    }
     setReportSuccess(true);
     setTimeout(() => {
       setShowReportForm(false);
@@ -121,42 +147,27 @@ export function AnswerExplanation({
   }
 
   const handleToggleFlashcard = (v: { word: string; hiragana: string; meaningVi: string }) => {
-    const isSaved = !!savedVocab[v.word];
-    if (isSaved) {
-      removeFlashcard(v.word, resolvedExamId);
-      setSavedVocab((prev) => ({ ...prev, [v.word]: false }));
-    } else {
-      saveFlashcard({
-        word: v.word,
-        reading: v.hiragana,
-        meaning: v.meaningVi,
-        sinoVietnamese: getHanViet(v.word),
-        ...exampleFor(v.word),
-        examId: resolvedExamId,
-        examTitle: resolvedExamTitle,
-        questionId: question.id,
+    try {
+      const remove = !!savedVocab[v.word];
+      if (remove) removeFlashcard(v.word, resolvedExamId);
+      else saveFlashcard({
+        word:v.word,reading:v.hiragana,meaning:v.meaningVi,
+        sinoVietnamese:getHanViet(v.word),...exampleFor(v.word),
+        examId:resolvedExamId,examTitle:resolvedExamTitle,questionId:question.id,
       });
-      setSavedVocab((prev) => ({ ...prev, [v.word]: true }));
+      if (isFlashcardSaved(v.word,resolvedExamId) === remove) throw Error();
+      setSavedVocab(prev=>({...prev,[v.word]:!remove}));
+      return true;
+    } catch {
+      window.alert('Chưa cập nhật được thẻ. Kiểm tra dung lượng và quyền lưu của trình duyệt.');
+      return false;
     }
   };
 
   const handleAddAllVocabToFlashcard = () => {
-    if (!enrichedVocabulary || enrichedVocabulary.length === 0) return;
-    const newMap = { ...savedVocab };
     for (const v of enrichedVocabulary) {
-      saveFlashcard({
-        word: v.word,
-        reading: v.hiragana,
-        meaning: v.meaningVi,
-        sinoVietnamese: getHanViet(v.word),
-        ...exampleFor(v.word),
-        examId: resolvedExamId,
-        examTitle: resolvedExamTitle,
-        questionId: question.id,
-      });
-      newMap[v.word] = true;
+      if (!savedVocab[v.word] && !isFlashcardSaved(v.word, resolvedExamId) && !handleToggleFlashcard(v)) break;
     }
-    setSavedVocab(newMap);
   };
 
   // Detect related learning module per PRD Addendum Section A3
@@ -191,6 +202,17 @@ export function AnswerExplanation({
     return null;
   };
 
+  if (!hasVerifiedAnswer) return (
+    <section className="study-surface space-y-3">
+      <p className="font-semibold text-amber-900">Câu đang chờ duyệt, chưa tính điểm.</p>
+      <ul className="space-y-2">{question.options.map(o => (
+        <li key={o.id} lang="ja" className="font-japanese">{o.id}. {o.text}
+          {selectedOptionId === o.id && <span lang="vi" className="ml-2 text-emerald-900">Bạn đã chọn</span>}
+        </li>
+      ))}</ul>
+      {enrichedVocabulary.length > 0 && <DraftVocabulary words={enrichedVocabulary} saved={savedVocab} toggle={handleToggleFlashcard}/>}
+    </section>
+  );
   const relatedTopic = getRelatedTopicLink();
 
   return (
@@ -664,14 +686,14 @@ export function AnswerExplanation({
               className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-600 transition-colors"
             >
               <AlertTriangle className="w-3.5 h-3.5" />
-              <span>Báo lỗi câu hỏi này</span>
+              <span>Ghi chú lỗi câu hỏi</span>
             </button>
           ) : (
             <form onSubmit={handleSendReport} className="p-4 rounded-xl bg-white border border-slate-200 space-y-3 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-800 flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
-                  Báo lỗi câu hỏi (ID: {question.id})
+                  Ghi chú riêng trên trình duyệt này · {question.id}
                 </span>
                 <button
                   type="button"
@@ -685,7 +707,7 @@ export function AnswerExplanation({
               {reportSuccess ? (
                 <div className="py-2 text-emerald-600 font-semibold flex items-center gap-1.5">
                   <Check className="w-4 h-4" />
-                  Đã ghi nhận báo lỗi! Cảm ơn bạn.
+                  Đã lưu ghi chú trên thiết bị này.
                 </div>
               ) : (
                 <>
@@ -737,7 +759,7 @@ export function AnswerExplanation({
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700"
                     >
                       <Send className="w-3 h-3" />
-                      Gửi báo lỗi
+                      Lưu ghi chú
                     </button>
                   </div>
                 </>

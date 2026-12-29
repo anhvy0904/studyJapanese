@@ -1,4 +1,6 @@
 "use client";
+import { reviewQuestion } from '@/lib/examCorrections';
+import { FormattedQuestionText } from './FormattedQuestionText';
 import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState } from "react";
@@ -43,7 +45,8 @@ export function AdminReviewEditor({
   const [publishMessage, setPublishMessage] = useState<{ success?: boolean; text: string } | null>(null);
   const [zoomImageSrc, setZoomImageSrc] = useState<string | null>(null);
 
-  const currentQ = exam.questions[activeQuestionIdx] || exam.questions[0];
+  const rawQuestion = exam.questions[activeQuestionIdx] || exam.questions[0];
+  const currentQ = rawQuestion && exam.status === "published" ? reviewQuestion(rawQuestion) : rawQuestion;
 
   // Progress metrics calculation (Requirement 9)
   const totalQuestions = exam.questions.length;
@@ -53,7 +56,8 @@ export function AdminReviewEditor({
   const verifiedQuestions = exam.questions.filter(
     (q) => q.review.status === "verified" && q.correctOptionId != null
   ).length;
-  const totalPassages = exam.passages && exam.passages.length > 0 ? exam.passages.length : 9;
+  const totalPassages = exam.passages?.length ?? 0;
+  const preview = currentQ;
   const passagesWithText = (exam.passages || []).filter(
     (p) => p.text && p.text.trim().length > 0
   ).length;
@@ -93,10 +97,11 @@ export function AdminReviewEditor({
   // Handler: Update current question
   const updateQuestion = (updatedQ: ExamQuestion) => {
     const newQuestions = [...exam.questions];
-    newQuestions[activeQuestionIdx] = updatedQ;
+    newQuestions[activeQuestionIdx] = { ...updatedQ, editedContent: true };
     onUpdateExam({
       ...exam,
       questions: newQuestions,
+      source: {...exam.source, reviewedByHuman:false},
     });
   };
 
@@ -111,6 +116,7 @@ export function AdminReviewEditor({
     onUpdateExam({
       ...exam,
       passages: newPassages,
+      source: {...exam.source, reviewedByHuman:false},
     });
   };
 
@@ -137,7 +143,7 @@ export function AdminReviewEditor({
 
       setPublishMessage({
         success: true,
-        text: `Đã lưu bản nháp bộ đề ${exam.id} thành công vào hệ thống!`,
+        text: `Đã lưu bộ đề ${exam.id} thành công vào hệ thống!`,
       });
     } catch (err: any) {
       setPublishMessage({
@@ -193,6 +199,8 @@ export function AdminReviewEditor({
   const handlePublish = async () => {
     // 1. Strict Requirement 10 checks
     const publishBlockers: string[] = [];
+    if (!exam.source?.reviewer?.trim() || !exam.source?.answerKeySource?.trim() || !exam.source?.reviewedByHuman)
+      publishBlockers.push("Cần ghi người duyệt, nguồn đáp án và xác nhận đã đối chiếu.");
 
     if (questionsWithText < totalQuestions) {
       publishBlockers.push(
@@ -256,18 +264,6 @@ export function AdminReviewEditor({
       const verifiedExam = {
         ...exam,
         status: "published" as const,
-        source: {
-          ...exam.source,
-          reviewedByHuman: true,
-        },
-        questions: exam.questions.map((q) => ({
-          ...q,
-          review: { ...q.review, status: "verified" as const },
-        })),
-        passages: (exam.passages || []).map((p) => ({
-          ...p,
-          reviewStatus: "verified" as const,
-        })),
       };
 
       const adminSecret = learnerStorage.getItem("jlpt_admin_secret") || "";
@@ -367,7 +363,7 @@ export function AdminReviewEditor({
             ) : (
               <Save className="w-4 h-4 text-slate-600" />
             )}
-            <span>{isSaving ? "Đang lưu..." : "Lưu bản nháp"}</span>
+            <span>{isSaving ? "Đang lưu..." : exam.status === "draft" ? "Lưu bản nháp" : "Lưu đề đã xuất bản"}</span>
           </button>
 
           {/* Module 2: AI Explanation Button */}
@@ -413,6 +409,20 @@ export function AdminReviewEditor({
           </button>
         </div>
       </div>
+
+      <fieldset className="grid gap-3 rounded-xl bg-white p-4 text-sm sm:grid-cols-2">
+        <legend className="font-bold">Đối chiếu trước khi xuất bản</legend>
+        <label>Người duyệt (tên hoặc mã công khai)
+          <input className="study-select w-full" value={exam.source?.reviewer ?? ''}
+            onChange={e=>onUpdateExam({...exam,source:{...exam.source,reviewer:e.target.value,reviewedByHuman:false}})}/>
+        </label>
+        <label>Nguồn đáp án và phiên bản
+          <input className="study-select w-full" value={exam.source?.answerKeySource ?? ''}
+            onChange={e=>onUpdateExam({...exam,source:{...exam.source,answerKeySource:e.target.value,reviewedByHuman:false}})}/>
+        </label>
+        <label className="sm:col-span-2"><input type="checkbox" checked={!!exam.source?.reviewedByHuman}
+          onChange={e=>onUpdateExam({...exam,source:{...exam.source,reviewedByHuman:e.target.checked}})}/> Tôi đã đối chiếu từng câu, đoạn, ảnh, đáp án và lời giải với nguồn.</label>
+      </fieldset>
 
       {/* Progress Indicators (Requirement 9) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -809,6 +819,12 @@ export function AdminReviewEditor({
                     )}
                   </div>
                 </div>
+                <details className="mb-4 rounded-xl bg-emerald-50 p-4 text-sm">
+                  <summary className="cursor-pointer font-bold">Xem trước nội dung học viên thấy</summary>
+                  <p lang="ja" className="my-3 text-lg"><FormattedQuestionText text={preview.questionText}/></p>
+                  {preview.options.map(o=><p key={o.id}>{o.id}. {o.text} {preview.review.status==='verified' && preview.correctOptionId ? ' · '+(preview.explanation.optionReasonsVi[o.id] || '') : ''}</p>)}
+                  {preview.review.status==='verified' && preview.correctOptionId ? <p>{preview.explanation.correctReasonVi}</p> : <p>Câu đang chờ duyệt, chưa tính điểm.</p>}
+                </details>
                 <textarea
                   value={currentQ.questionText}
                   onChange={(e) => updateQuestion({ ...currentQ, questionText: e.target.value })}
@@ -842,7 +858,7 @@ export function AdminReviewEditor({
                           correctOptionId: e.target.value || null,
                           review: {
                             ...currentQ.review,
-                            status: e.target.value ? "verified" : "needs_review",
+                            status: "needs_review",
                           },
                         })
                       }

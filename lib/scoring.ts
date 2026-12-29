@@ -92,10 +92,16 @@ export function getEffectiveQuestionWeight(q: ExamQuestion): number {
  * - Tổng điểm: 0 - 120 điểm (Điểm đỗ >= 67/120 và không bị điểm liệt phần nào)
  * - Đề lẻ/mini-test: Tự động điều chỉnh thang điểm và xét ngưỡng >= 60%
  */
+export function canGrade(q: ExamQuestion): boolean {
+  return q.review?.status === 'verified' && !!q.correctOptionId &&
+    q.options.some(option => option.id === q.correctOptionId);
+}
+
 export function calculateJLPTScore(
   questions: ExamQuestion[],
   answers: Record<string, string>
 ): JLPTScoreResult {
+  questions = questions?.filter(canGrade);
   if (!questions || questions.length === 0) {
     return {
       vocabularyScore: 0,
@@ -251,11 +257,15 @@ export function scoreAttempt(exam: ExamDetail, attempt: ExamAttempt): AttemptSco
   const questionResults = exam.questions.map((q) => {
     const selectedOptionId = attempt.answers[q.id];
     const isSkipped = !selectedOptionId || selectedOptionId.trim() === "";
-    const hasVerifiedAnswer = q.correctOptionId !== null && q.correctOptionId !== undefined && q.correctOptionId !== "";
+    const hasVerifiedAnswer = canGrade(q);
     const isCorrect = !isSkipped && hasVerifiedAnswer && String(selectedOptionId) === String(q.correctOptionId);
     const isFlagged = Array.isArray(attempt.flaggedQuestionIds) && attempt.flaggedQuestionIds.includes(q.id);
     const weight = getEffectiveQuestionWeight(q);
 
+    if (!hasVerifiedAnswer) {
+      return { questionId: q.id, number: q.number, section: q.section, subtype: q.subtype,
+        selectedOptionId, correctOptionId: null, isCorrect: false, isSkipped, isFlagged, weight: 0 };
+    }
     // Section counting
     if (sectionStats[q.section]) {
       sectionStats[q.section].total++;
@@ -296,8 +306,9 @@ export function scoreAttempt(exam: ExamDetail, attempt: ExamAttempt): AttemptSco
     };
   });
 
-  const answeredCount = totalQuestions - skippedCount;
-  const scorePercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 1000) / 10 : 0;
+  const answeredCount = questionResults.filter(r => !r.isSkipped).length;
+  const gradedCount = correctCount + incorrectCount + skippedCount;
+  const scorePercent = gradedCount > 0 ? Math.round((correctCount / gradedCount) * 1000) / 10 : 0;
 
   // Calculate percentages
   (Object.keys(sectionStats) as SectionType[]).forEach((sec) => {
@@ -311,8 +322,9 @@ export function scoreAttempt(exam: ExamDetail, attempt: ExamAttempt): AttemptSco
   });
 
   const jlptScore = calculateJLPTScore(exam.questions, attempt.answers);
-  const unverifiedCount = exam.questions.filter((q) => q.correctOptionId == null || q.correctOptionId === "").length;
-  const hasUnverifiedAnswers = unverifiedCount > 0;
+  const unverifiedCount = totalQuestions - gradedCount;
+  const hasUnverifiedAnswers = unverifiedCount > 0 || exam.status !== "published";
+  if (hasUnverifiedAnswers) jlptScore.isOverallPassed = false;
 
   jlptScore.hasUnverifiedAnswers = hasUnverifiedAnswers;
   jlptScore.unverifiedCount = unverifiedCount;
@@ -322,6 +334,7 @@ export function scoreAttempt(exam: ExamDetail, attempt: ExamAttempt): AttemptSco
     examId: exam.id,
     mode: attempt.mode,
     totalQuestions,
+    gradedCount,
     answeredCount,
     correctCount,
     incorrectCount,

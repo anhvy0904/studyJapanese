@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizeExam } from '@/lib/legacyExam';
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -33,7 +34,7 @@ export default function AdminReviewPage() {
         return res.json();
       })
       .then((data: ExamDetail) => {
-        setExam(data);
+        setExam(normalizeExam(data));
       })
       .catch((err) => {
         console.error("Lỗi:", err);

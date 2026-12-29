@@ -1,8 +1,5 @@
 import OnomatopoeiaStudy from '@/components/OnomatopoeiaStudy';
-import data from '@/public/data/learning/onomatopoeia/index.json';
-import { onomatopoeiaBookSchema } from '@/lib/onomatopoeia';
-import contexts from '@/public/data/flashcard-context.json';
-import { withPractice } from '@/lib/lessonPractice';
+import { courseIndex } from '@/lib/courseBooks';
 
 export const metadata = {
   title: 'Tượng hình – Tượng thanh | Học cùng VuyAnh',
@@ -10,5 +7,5 @@ export const metadata = {
 };
 
 export default function OnomatopoeiaPage() {
-  return <OnomatopoeiaStudy data={withPractice(onomatopoeiaBookSchema.parse(data), contexts)} />;
+  return <OnomatopoeiaStudy data={courseIndex('ono')} />;
 }

@@ -12,6 +12,11 @@
     "start": "next start",
     "lint": "next lint",
     "test": "node --test tests/*.test.mjs",
+    "audit": "node scripts/audit-content.mjs",
+    "audit:remote": "node scripts/audit-content.mjs --remote",
+    "test:ui": "node scripts/check-learning-ui.cjs",
+    "test:grammar": "node scripts/check-grammar-ui.cjs",
+    "verify": "npm test && npm run build && npm run audit && npm run test:ui && npm run test:grammar",
     "exams:sync": "node scripts/sync-exams.mjs"
   },
   "dependencies": {
