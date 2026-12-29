@@ -13,7 +13,7 @@ async function run(){
     const base=process.env.GRAMMAR_LOCAL==='1'?'http://127.0.0.1:3128':'https://websitereviewjlpt.vercel.app';
     const audit=async(path,selector,expected)=>{
       await page.goto(base+'/learn/grammar'+path,{waitUntil:'domcontentloaded'});
-      await page.locator(path?'#practice button':'#grammar-query').first().waitFor();
+      await page.locator(path?selector+' button':'#grammar-query').first().waitFor();
       await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
       const results=await page.evaluate(async()=>{
         const scan=await window.axe.run('main',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
@@ -39,7 +39,7 @@ async function run(){
       for (const text of expected)assert.ok(phrases.join(' ').includes(text),text+' missing '+phrases.slice(0,14).join(' | '));
       console.log(path||'directory',selector,phrases.length,'reader phrases, axe violations',results.length);
     };
-    await audit('','main',['Ngữ pháp theo bài','Tra mẫu','Đã lưu']);
+    await audit('','main',['Ngữ pháp Try N3','Tra mẫu','Đã lưu']);
     await audit('/01','#m-start',['Bắt đầu làm gì','Lưu mẫu','Nghe','Bản dịch']);
     const example=page.locator('#m-start button').filter({hasText:'Nghe'}).first();
     const ref=await example.getAttribute('aria-describedby');

@@ -1,13 +1,13 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { base, prefix, titleOf, type GrammarLesson, type Question } from '@/lib/grammar';
 import { comparisons, examGrammar, translationUrl } from '@/lib/grammarLinks';
 import { recordLesson, lessonStatus } from '@/lib/study';
 import { useStudyData } from './useStudy';
 import { useCardAudio } from './useCardAudio';
 import { useNotebook } from './GrammarNotes';
-import { GrammarQuiz } from './GrammarQuiz';
+import { GrammarDialog } from './GrammarQuiz';
 
 function Sentence({text,show}:{text:string;show:boolean}){
   return <span lang="ja" className="text-xl leading-[2.3]">{text.split(/(\[[^|]+\|[^\]]+\])/).map((s,i)=>{
@@ -24,6 +24,22 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
   const [playing,setPlaying]=useState('');
   const {notes,change,ready,error}=useNotebook();
   const [back,setBack]=useState({point:'',href:''});
+  // null is reading mode. An empty target is the whole lesson.
+  const [target,setTarget]=useState<string|null>(null);
+  const readingUrl=useRef('');
+  function practice(question=''){
+    const url=new URL(location.href);
+    if(target===null)readingUrl.current=url.href;
+    if(question)url.searchParams.set('target',question);
+    else url.searchParams.delete('target');
+    url.hash='practice';
+    history.replaceState(history.state,'',url);
+    setTarget(question);
+  }
+  function dismiss(){
+    if(readingUrl.current)history.replaceState(history.state,'',readingUrl.current);
+    setTarget(null);
+  }
   const key=prefix+l.id;
   const title=titleOf(l.id)+' · '+l.title;
   useEffect(()=>{
@@ -35,14 +51,23 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
       setBack({point:match[1],href:'/results/'+attempt+'#answer-'+question});
     function jump(){
       const id=location.hash.slice(1);
-      if(id) document.getElementById(id)?.scrollIntoView();
+      const url=new URL(location.href);
+      if(id==='practice'||url.searchParams.has('target')){
+        setTarget(url.searchParams.get('target')||'');
+        url.searchParams.delete('target');
+        url.hash='';
+        readingUrl.current=url.href;
+        return;
+      }
+      setTarget(null);
+      if(id) document.getElementById(id)?.scrollIntoView({behavior:'instant'});
     }
     jump();
     window.addEventListener('hashchange',jump);
     return ()=>window.removeEventListener('hashchange',jump);
   },[l.id]);
   return <div className="study-page !max-w-4xl space-y-5 [&_section]:scroll-mt-24 [&_article]:scroll-mt-24">
-    <Link className="study-back" href={base}>← Ngữ pháp N3</Link>
+    <Link className="study-back" href={base}>← Ngữ pháp Try N3</Link>
     <header className="space-y-2">
       <p className="font-semibold text-emerald-700">{titleOf(l.id)} · {lessonStatus(data,key)}</p>
       <h1>{l.title}</h1><p>{l.intro}</p>
@@ -50,7 +75,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
     </header>
     <nav id="contents" aria-label="Mục lục bài" className="study-surface scroll-mt-24">
       <div className="mb-3 flex flex-wrap gap-2">
-        <a className="study-primary" href="#practice">Luyện bài ↓</a>
+        <button className="study-primary" aria-haspopup="dialog" onClick={()=>practice()}>Luyện bài</button>
         <button className="study-secondary" aria-pressed={ruby} onClick={()=>setRuby(!ruby)}>{ruby?'Ẩn':'Hiện'} furigana</button>
       </div>
       {l.points.map((p,i)=><a key={p.id} className="block border-t py-3 hover:text-emerald-700" href={'#m-'+p.id}>
@@ -92,14 +117,16 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
         {notes[p.id]?.draft?.trim()&&<details><summary className="cursor-pointer py-2">Xem câu tham khảo</summary>{p.examples[1].ja}</details>}
       </details>
       <div className="flex flex-wrap gap-2">
-        <a aria-describedby={'heading-'+p.id} className="study-secondary" href={base+'/'+l.id+'?target='+p.id+'-meaning#practice'}>Ôn nghĩa</a>
-        <a aria-describedby={'heading-'+p.id} className="study-secondary" href={base+'/'+l.id+'?target='+p.id+'-form#practice'}>Luyện cách nối</a>
+        <button aria-describedby={'heading-'+p.id} aria-haspopup="dialog" className="study-secondary" onClick={()=>practice(p.id+'-meaning')}>Ôn nghĩa</button>
+        <button aria-describedby={'heading-'+p.id} aria-haspopup="dialog" className="study-secondary" onClick={()=>practice(p.id+'-form')}>Luyện cách nối</button>
       </div>
       <div className="flex flex-wrap justify-between gap-2 text-sm text-slate-600"><span>Nguồn kiến thức · {p.source}</span>
         <a className="underline" href="#contents">Mục lục ↑</a></div>
     </article>)}
     <button className="study-secondary" onClick={()=>recordLesson(key,undefined,undefined,false,title)}>{data.lessons[key]?.exposed?'Đã xem bài ✓':'Xác nhận đã xem bài'}</button>
-    <GrammarQuiz id={l.id} title={title} questions={questions}/>
+    <button className="study-primary" aria-haspopup="dialog" onClick={()=>practice()}>Luyện bài</button>
+    {target!==null&&<GrammarDialog id={l.id} title={title} questions={questions} target={target}
+      onFull={()=>practice()} onDismiss={dismiss}/>}
     {next&&<Link prefetch={false} className="study-secondary" href={base+'/'+next}>Tiếp theo · {titleOf(next)} →</Link>}
   </div>;
 }

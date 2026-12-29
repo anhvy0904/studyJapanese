@@ -1,6 +1,5 @@
 'use client';
-import { Suspense, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import { base, normalized, pointUrl, prefix, quizUrl, type Question } from '@/lib/grammar';
 import { countAttempt } from '@/lib/grammarReview';
 import { needsReview, readStudy, recordLesson, recordStudyItem } from '@/lib/study';
@@ -11,19 +10,69 @@ type Mark={value:string;correct:boolean;help:boolean;typed:boolean};
 type Run={at:number;marks:Record<string,Mark>;typed:boolean;value:string;hint:number;retry:boolean};
 const fresh:Run={at:0,marks:{},typed:false,value:'',hint:0,retry:false};
 export function GrammarQuiz(props:Props){
+  if(!props.questions.length)return <p>Chưa có câu đã duyệt để chấm.</p>;
   return <section className="study-surface space-y-4" id="practice">
     <h2>Luyện tập</h2>
-    <Suspense fallback={<p>Đang mở câu hỏi…</p>}><SelectRun {...props}/></Suspense>
+    <Practice {...props} single={false}/>
   </section>;
 }
-function SelectRun(props:Props){
-  const target=useSearchParams().get('target')||'';
-  const match=props.questions.find(q=>q.id===target);
-  if(target&&!match)return <p>Câu này đã được cập nhật. <a className="underline" href={base+'/'+props.id}>Mở lại mục lục</a></p>;
-  if(!props.questions.length)return <p>Chưa có câu đã duyệt để chấm.</p>;
-  return <Practice {...props} key={target||props.mixed||props.id} questions={match?[match]:props.questions} single={!!match}/>;
+
+type DialogProps = Omit<Props,'questions'> & {
+  questions?: Question[];
+  target?: string;
+  onDismiss: () => void;
+  onFull?: () => void;
+};
+
+export function GrammarDialog({id,title,questions,target,onDismiss,onFull}:DialogProps){
+  const ref=useRef<HTMLDialogElement>(null);
+  const [loaded,setLoaded]=useState<Question[]>();
+  const [failed,setFailed]=useState(false);
+  const [attempt,setAttempt]=useState(0);
+  useEffect(()=>{
+    const dialog=ref.current!;
+    const opener=document.activeElement;
+    dialog.showModal();
+    return ()=>{
+      dialog.close();
+      if(opener instanceof HTMLElement&&opener.isConnected) opener.focus({preventScroll:true});
+    };
+  },[]);
+  useEffect(()=>{
+    if(questions) return;
+    const controller=new AbortController();
+    fetch('/api/grammar/'+encodeURIComponent(id),{signal:controller.signal})
+      .then(async response=>{
+        if(!response.ok)throw new Error();
+        const bank:Question[]=await response.json();
+        if(!bank.length||!bank.every(q=>q.unit===id))throw new Error();
+        if(!controller.signal.aborted)setLoaded(bank);
+      })
+      .catch(()=>{if(!controller.signal.aborted)setFailed(true)});
+    return ()=>controller.abort();
+  },[id,questions,attempt]);
+  const bank=questions??loaded;
+  const match=target?bank?.find(q=>q.id===target):undefined;
+  const heading=match?.kind==='form'?'Luyện cách nối':match?.kind==='meaning'?'Ôn nghĩa':match?'Ôn riêng':'Luyện bài';
+  return <dialog ref={ref} className="grammar-dialog" aria-labelledby="grammar-dialog-title"
+    onCancel={event=>{event.preventDefault();onDismiss()}}
+    onClick={event=>{if(event.target===event.currentTarget)onDismiss()}}>
+    <div className="flex min-h-0 flex-col">
+      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-emerald-100 bg-emerald-50 px-4 py-2 sm:px-6">
+        <h2 id="grammar-dialog-title">{heading} · {title.split(' · ')[0]}</h2>
+        <button type="button" className="study-secondary shrink-0" onClick={onDismiss}>Đóng <span aria-hidden="true">×</span></button>
+      </header>
+      <section id="practice" className="space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
+        {failed?<div role="alert">Chưa tải được câu hỏi. <button className="study-secondary" onClick={()=>{setFailed(false);setAttempt(n=>n+1)}}>Thử lại</button></div>
+          :!bank?<p role="status">Đang mở câu hỏi…</p>
+          :target&&!match?<p>Câu này đã được cập nhật. <button className="underline" onClick={onDismiss}>Mở lại mục lục</button></p>
+          :<Practice key={target||id} id={id} title={title} questions={match?[match]:bank} single={!!match} onFull={onFull} onDismiss={onDismiss}/>}
+      </section>
+    </div>
+  </dialog>;
 }
-function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
+
+function Practice({id,title,questions,single,mixed,onFull,onDismiss}:Props&{single:boolean;onFull?:()=>void;onDismiss?:()=>void}){
   const total=questions.length;
   const unit=prefix+id;
   const sessionId=unit+':quiz'+(single?':'+questions[0].id+':review':mixed?':'+mixed:'');
@@ -44,7 +93,9 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
     if(!moveFocus.current||!ready)return;
     moveFocus.current=false;
     position.current?.focus({preventScroll:true});
-    document.getElementById('practice')?.scrollIntoView({block:'start'});
+    const panel=position.current?.closest('#practice');
+    if(panel?.closest('dialog')) panel.scrollTop=0;
+    else panel?.scrollIntoView({block:'start',behavior:'instant'});
   },[s.at,ready]);
   const q=questions[s.at];
   const mark=q&&s.marks[q.id];
@@ -81,12 +132,12 @@ function Practice({id,title,questions,single,mixed}:Props&{single:boolean}){
       {i+1}. {q.pattern} · {s.marks[q.id]?.help?'Có trợ giúp':s.marks[q.id]?.correct?'Đúng':s.marks[q.id]?'Sai':'Bỏ qua'}
     </summary><p>{q.context} {q.example.ja}</p><p>{q.example.vi}</p><p>{q.usage}</p>
       <p>{q.order?'★ ':''}Đáp án · {s.marks[q.id]?.typed?q.example.answer:q.answer}</p>
-      <a href={pointUrl(q.unit,q.point)} className="underline">Ôn cách dùng</a></details>)}
+      <a href={pointUrl(q.unit,q.point)} onClick={onDismiss} className="underline">Ôn cách dùng</a></details>)}
     <div className="flex flex-wrap gap-3">
       <button className="study-secondary" onClick={again}>Luyện lại không tính điểm</button>
       {!single&&<button className="study-primary" onClick={()=>{moveFocus.current=true;lock.current=false;set(fresh);touch()}}>Bắt đầu lượt mới</button>}
       {single&&<button className="study-primary" onClick={()=>{moveFocus.current=true;lock.current=false;set(fresh);touch()}}>Ôn lượt mới</button>}
-      {single&&<a className="study-primary" href={base+'/'+id+'#practice'}>Về bài đầy đủ</a>}
+      {single&&onFull&&<button className="study-primary" onClick={onFull}>Về bài đầy đủ</button>}
     </div>
   </>;
   const {ja,vi,answer,offset}=q.example;

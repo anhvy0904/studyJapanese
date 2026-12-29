@@ -457,3 +457,24 @@ body:has(.card-player[open]) { overflow: hidden; }
 .card-player .study-card [data-speaking="true"] {
   background: #fff0ad; border-radius: .5rem; box-shadow: 0 0 0 3px #fff0ad; scroll-margin-block: .75rem;
 }
+
+/* The lesson stays in place while only the exercise pane scrolls. */
+.grammar-dialog {
+  width: min(42rem, calc(100vw - 1.25rem));
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.4rem;
+  color: inherit;
+  background: white;
+  box-shadow: 0 20px 64px #102b2540;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.grammar-dialog > div { max-height: 92dvh; }
+.grammar-dialog::backdrop { background: #112e29a3; }
+html:has(.grammar-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.grammar-dialog #practice { scroll-behavior: auto; }
+.grammar-dialog #practice button { min-height: 44px; }

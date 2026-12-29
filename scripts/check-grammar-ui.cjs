@@ -23,7 +23,7 @@ async function run() {
     page.on('pageerror',e=>errors.push(e.message));
     const go = async path=>{
       const response=await page.goto(base+path,{waitUntil:'domcontentloaded'});
-      assert.equal(response.status(),200,path);
+      assert.ok([200,304].includes(response.status()),path+' HTTP '+response.status());
       assert.equal(new URL(page.url()).origin,base);
       await page.locator('main').waitFor();
     };
@@ -32,8 +32,34 @@ async function run() {
     const study='jlptn3:v2:study';
     const record=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)||'{}'),study);
     await go('/learn');
-    await page.locator('[data-course=patterns] a').first().click();
-    await contains('Ngữ pháp theo bài');
+    const group=page.getByRole('region',{name:'Ngữ pháp N3',exact:true});
+    await group.getByRole('heading',{name:'Try N3',exact:true}).waitFor();
+    assert.equal(await page.locator('[data-course=patterns]').count(),1);
+    await group.locator('[data-course=patterns] a').first().click();
+    await contains('Ngữ pháp Try N3');
+    const dialog=page.getByRole('dialog');
+    const exercise=async(trigger,title)=>{
+      await trigger.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      const at=await page.evaluate(()=>scrollY);
+      await trigger.click();
+      await page.getByRole('dialog',{name:title}).waitFor();
+      await dialog.getByRole('button',{name:'Kiểm tra',exact:true}).waitFor();
+      assert.ok(await dialog.evaluate(d=>d.contains(document.activeElement)&&d.scrollWidth<=d.clientWidth+1));
+      assert.equal(await page.evaluate(()=>scrollY),at);
+      return async escape=>{
+        if(escape)await page.keyboard.press('Escape');
+        else await dialog.getByRole('button',{name:'Đóng',exact:true}).click();
+        await dialog.waitFor({state:'detached'});
+        assert.equal(await page.evaluate(()=>scrollY),at);
+        assert.ok(await trigger.evaluate(el=>document.activeElement===el));
+      };
+    };
+    const first=page.locator('main article').first();
+    await first.getByRole('button',{name:'Thêm bài',exact:true}).click();
+    await first.getByText('Đã chọn 1 bài để tổng ôn').waitFor();
+    const end=await exercise(first.getByRole('button',{name:'Luyện bài'}),/Luyện bài · Bài 01/);
+    await end(true);
+    await first.getByRole('button',{name:'Bỏ khỏi tổng ôn'}).click();
     await page.locator('main input[type=search]').fill('bat dau lam');
     await page.locator('a[href$="#m-start"]').first().click();
     await button('Ẩn furigana').click();
@@ -46,7 +72,17 @@ async function run() {
     }
     await button('Lưu mẫu').click();
     await button('Bỏ lưu').click();
+    const point=page.locator('#m-start');
+    for(const label of ['Ôn nghĩa','Luyện cách nối']){
+      const close=await exercise(point.getByRole('button',{name:label,exact:true}),label+' · Bài 01');
+      await contains(label==='Ôn nghĩa'?'Phần tô đậm':'Chọn cách nối');
+      await close(label==='Ôn nghĩa');
+      assert.ok(page.url().endsWith('#m-start'));
+    }
     await button('Xác nhận đã xem bài').click();
+    await button('Luyện bài').click();
+    await dialog.waitFor();
+    console.log('OK Try N3 directory, scope, exercise dialogs, scroll position, focus and Escape');
     const check=button('Kiểm tra');
     await button('Bắt đầu làm gì').click();
     await check.focus();
@@ -96,7 +132,7 @@ async function run() {
     await page.setViewportSize({width:320,height:760});
     for(const unit of grammarLessons){
       await go('/learn/grammar/'+unit.id);
-      await check.waitFor();
+      await button('Luyện bài').waitFor();
       assert.equal(await page.locator('article[id^=m-]').count(),unit.points.length, unit.id);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow unit '+unit.id);
     }
@@ -196,7 +232,7 @@ async function run() {
     await sample.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{configurable:true,value:undefined}));
     const start=Date.now();
     await sample.goto(base+'/learn/grammar/01',{waitUntil:'domcontentloaded'});
-    await sample.locator('#practice button').first().waitFor({timeout:35000});
+    await sample.locator('#contents button').first().waitFor({timeout:35000});
     const opened=Date.now()-start;
     await sample.locator('#m-start button').filter({hasText:'Nghe'}).first().scrollIntoViewIfNeeded();
     const spoke=Date.now();
