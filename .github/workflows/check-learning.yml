@@ -31,4 +31,6 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/ui-tools/node_modules
           JLPT_TEST_ACCOUNTS: '1'
       - if: github.event_name == 'workflow_dispatch'
-        run: npm run audit:remote
+        run: npm run verify:release
+        env:
+          NODE_PATH: ${{ github.workspace }}/ui-tools/node_modules
