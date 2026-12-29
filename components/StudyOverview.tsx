@@ -4,6 +4,8 @@ import { reviewExam } from '@/lib/examCorrections';
 import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useGrammarPath } from './GrammarPath';
+import { prefix as grammarPrefix, titleOf } from '@/lib/grammar';
 import { useStudyData } from './useStudy';
 import {
   dayKey,
@@ -32,6 +34,7 @@ import { ArrowRight, BookmarkCheck, RotateCcw } from 'lucide-react';
 import { gradeSchema, gradeTotal } from '@/lib/translation-grading';
 
 const modeNames: Record<string, string> = {
+  read: 'Học mẫu',
   list: 'Danh sách',
   quiz: 'Trắc nghiệm',
   flashcards: 'Flashcard',
@@ -51,6 +54,7 @@ export default function StudyOverview({
 }) {
   const { data, ready } = useStudyData();
   const level = studyLevel(data);
+  const path=useGrammarPath(data);
   const suggestion = studySuggestion(data, catalog);
   const included = (id: string) => variant !== 'home' || matchesLevel(id, level);
   const [reviewable, setReviewable] = useState(new Set<string>());
@@ -223,10 +227,15 @@ export default function StudyOverview({
       examSessions.map((s) => s.id),
     ),
     ...examSessions.filter((s) => !data.sessions[s.id]),
-  ].filter(s => included(s.id) && canResume(data, catalog, s.id)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  ].filter(s => path.canContinue(s.id) && included(s.id) && canResume(data, catalog, s.id)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const active = sessions[0];
   // Ignore old mistakes without a graded answer or a surviving attempt.
-  const items = Object.values(data.items).filter(i => !i.id.startsWith('exam:') || reviewable.has(i.id));
+  const items = Object.values(data.items).filter(i => {
+    if (i.lessonId.startsWith(grammarPrefix)) {
+      return path.questionAvailable(i.lessonId.slice(grammarPrefix.length),i.id.slice(grammarPrefix.length));
+    }
+    return !i.id.startsWith('exam:') || reviewable.has(i.id);
+  });
   const reviews = reviewItems(legacyReviews, items)
     .filter((i) => included(i.id) && canResume(data, catalog, i.lessonId) && needsReview(i) && (!i.id.startsWith('card:') || cardIds.includes(i.id)))
     .sort(
@@ -441,6 +450,15 @@ export default function StudyOverview({
         <>
           <section className="study-surface space-y-3">
             <h2>Mức độ nắm bài</h2>
+            <div className="try-continue">
+              <div>
+                <h3 className="font-bold">Try N3 · Đã học {path.done}/{path.units.length} bài</h3>
+                <p>{path.next?titleOf(path.next.id)+' · Đã học '+path.next.count+'/'+path.next.points.length+' mẫu':'Đã hoàn thành lộ trình Try N3'}</p>
+              </div>
+              <Link href={path.next?.href??'/learn/grammar'} prefetch={false} className="study-secondary">
+                {path.next?'Học tiếp Try N3':'Ôn lại Try N3'}
+              </Link>
+            </div>
             <p className="text-sm text-slate-600">
               Với từ tượng hình – tượng thanh, cần kiểm tra đủ bài và đạt ít nhất 80% số từ. Một từ chỉ đạt
               khi đúng ở mọi ngữ cảnh. Tự đánh giá thẻ không thay đổi điểm kiểm tra.
@@ -449,17 +467,19 @@ export default function StudyOverview({
               {Object.values(data.lessons)
                 .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
                 .map((l) => {
+                  const grammar=l.id.startsWith(grammarPrefix)?path.lookup.get(l.id.slice(grammarPrefix.length)):undefined;
                   const due = reviews.find((i) => i.lessonId === l.id);
                   const weak = Object.entries(l.answers || {})
                     .filter(([, ok]) => !ok)
-                            .map(([id]) => data.items[(l.id.startsWith('ono:') ? 'ono:' : l.id.split(':')[0] + ':word:') + id]?.label)
+                            .map(([id]) => data.items[(grammar ? grammarPrefix : l.id.startsWith('ono:') ? 'ono:' : l.id.split(':')[0] + ':word:') + id]?.label)
                     .filter(Boolean);
                   return (
                     <li key={l.id} className="review-row">
                       <div>
                         <strong>
-                          {title(l.id)} · {lessonStatus(data, l.id)}
+                          {title(l.id)} · {grammar&&!grammar.open?'Chưa mở · Đã lưu tiến độ cũ':lessonStatus(data, l.id)}
                         </strong>
+                        {grammar&&<p className="text-sm">{grammar.count}/{grammar.points.length} mẫu đã học</p>}
                         {l.accuracy !== undefined && (
                           <p className="text-sm">
                             {l.questions
@@ -470,7 +490,7 @@ export default function StudyOverview({
                               ? Object.values(l.answers).filter(Boolean).length +
                                 '/' +
                                 Object.keys(l.answers).length +
-                                ' từ · '
+                                (grammar?' câu · ':' từ · ')
                               : ''}
                             {Math.round(l.accuracy * 100)}%
                           </p>
@@ -483,6 +503,8 @@ export default function StudyOverview({
                         <Link className="study-secondary" href={link(due)}>
                           Ôn ngay
                         </Link>
+                      ) : grammar?.open ? (
+                        <Link className="study-secondary" href={grammar.href} prefetch={false}>{grammar.complete?'Xem lại bài':'Học tiếp'}</Link>
                       ) : lessonStatus(data, l.id) === 'Cần ôn' && l.id.startsWith('ono:') ? (
                         <Link className="study-secondary" href={testLink(l.id)}>
                           Kiểm tra lại
