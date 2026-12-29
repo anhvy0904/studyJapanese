@@ -1,4 +1,5 @@
 "use client";
+import { canGrade } from '@/lib/scoring';
 import { reviewExam } from '@/lib/examCorrections';
 import StudyOverview from "@/components/StudyOverview";
 import { PondHeader } from '@/components/PondGreeting';
@@ -7,7 +8,7 @@ import { readStudy, needsReview, recordStudyItem } from '@/lib/study';
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { ExamDetail, ExamQuestion } from "@/lib/types";
-import { getAllAttempts, getBookmarkedQuestions, toggleBookmarkQuestion } from "@/lib/storage";
+import { getAllAttempts, getBookmarkedQuestions, unpinExamQuestion } from "@/lib/storage";
 import { AnswerExplanation } from "@/components/AnswerExplanation";
 import { PassageViewer } from "@/components/PassageViewer";
 import { FormattedQuestionText } from "@/components/FormattedQuestionText";
@@ -27,6 +28,8 @@ import {
 
 interface ReviewItem {
   question: ExamQuestion;
+  passage?: ExamDetail["passages"][number];
+  pinned: boolean;
   examTitle: string;
   examId: string;
   sourceType: "wrong" | "flagged" | "due";
@@ -72,13 +75,13 @@ export default function ReviewPage() {
             const key='exam:'+exam.id+':'+q.id;
             if(latest.has(key))continue;
             const userAnswer=att.answers[q.id];
-            const pinned=att.flaggedQuestionIds?.includes(q.id)||bookmarks.has(q.id);
+            const pinned=bookmarks.has(q.id) || attempts.some(a => a.examId === exam.id && a.status === 'completed' && a.flaggedQuestionIds?.includes(q.id));
             const result=study.items[key];
             if(!userAnswer&&!pinned&&!result)continue;
             latest.add(key);
-            const due=result ? needsReview(result) : userAnswer&&userAnswer!==q.correctOptionId;
-            if(!pinned&&!due&&window.location.hash!=='#'+key) continue;
-            itemsMap[key]={question:q,examTitle:exam.title,examId:exam.id,userAnswer,
+            const due=canGrade(q) && (result ? needsReview(result) : userAnswer&&userAnswer!==q.correctOptionId);
+            if(!pinned&&!due&&window.location.hash.replace(/%3A/gi, ':')!=='#'+key) continue;
+            itemsMap[key]={question:q,pinned,passage:exam.passages?.find(p=>p.id===q.passageId),examTitle:exam.title,examId:exam.id,userAnswer,
               sourceType:due||!pinned?(result?.correct?'due':'wrong'):'flagged'};
           }
         }
@@ -118,7 +121,7 @@ export default function ReviewPage() {
 
   const handleSelectDrillOption = (item:ReviewItem, optId:string) => {
     const qId='exam:'+item.examId+':'+item.question.id;
-    recordStudyItem({id:qId,topic:'Câu hỏi đề thi',lessonId:item.examId,label:item.examTitle+' · Câu '+item.question.number,
+    if (canGrade(item.question)) recordStudyItem({id:qId,topic:'Câu hỏi đề thi',lessonId:item.examId,label:item.examTitle+' · Câu '+item.question.number,
       href:'/review#'+encodeURIComponent(qId),correct:optId===item.question.correctOptionId});
     setDrillAnswers((prev) => ({
       ...prev,
@@ -132,7 +135,13 @@ export default function ReviewPage() {
   };
 
   const handleRemoveBookmark = (item:ReviewItem) => {
-    if(getBookmarkedQuestions().includes(item.question.id)) toggleBookmarkQuestion(item.question.id);
+    if(item.pinned) {
+      if (!unpinExamQuestion(item.examId, item.question.id)) return;
+      if (item.sourceType !== 'flagged') {
+        setReviewItems(prev=>prev.map(i=>i===item?{...i,pinned:false}:i));
+        return;
+      }
+    }
     setReviewItems(prev=>prev.filter(i=>i!==item));
   };
 
@@ -204,7 +213,7 @@ export default function ReviewPage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {selectedOpt===question.correctOptionId?<span className="text-sm text-emerald-800">Đã trả lời đúng</span>:sourceType==='due'?<span className="text-sm">Đến hạn ôn</span>:sourceType === "wrong" ? (
+                    {!canGrade(question)?<span className="text-sm text-amber-900">Chờ duyệt</span>:selectedOpt===question.correctOptionId?<span className="text-sm text-emerald-800">Đã trả lời đúng</span>:sourceType==='due'?<span className="text-sm">Đến hạn ôn</span>:sourceType === "wrong" ? (
                       <span className="flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
                         <XCircle className="w-3.5 h-3.5" />
                         Từng làm sai
@@ -219,13 +228,17 @@ export default function ReviewPage() {
                     <button
                       onClick={() => handleRemoveBookmark(item)}
                       className="p-1.5 text-slate-300 hover:text-rose-600 rounded-lg hover:bg-slate-50 transition-colors"
-                      title="Ẩn khỏi lượt này và bỏ ghim nếu có"
+                      title={item.pinned ? "Bỏ ghim" : "Ẩn khỏi lượt này"}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
 
+                {item.passage && <PassageViewer passage={item.passage} isMobileCollapsible={false} />}
+                {question.questionImagePath && <details><summary className="cursor-pointer">Ảnh đề gốc</summary>
+                  <img loading="lazy" src={question.questionImagePath} alt={'Câu '+question.number} className="max-w-full"/>
+                </details>}
                 {/* Question Text */}
                 <div>
                   <p className="font-japanese text-slate-900 text-xl font-medium leading-[1.8]">
@@ -241,8 +254,8 @@ export default function ReviewPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {question.options.map((opt) => {
                       const isChosen = selectedOpt === opt.id;
-                      const isCorrect = isRevealed && opt.id === question.correctOptionId;
-                      const isWrongChoice = isRevealed && isChosen && !isCorrect;
+                      const isCorrect = canGrade(question) && isRevealed && opt.id === question.correctOptionId;
+                      const isWrongChoice = canGrade(question) && isRevealed && isChosen && !isCorrect;
 
                       let style = "border-slate-200 hover:border-indigo-300 bg-slate-50/50 text-slate-800";
                       if (isCorrect) {

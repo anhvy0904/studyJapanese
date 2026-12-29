@@ -35,7 +35,7 @@
   }
   [data-motion="true"] .watering-message { animation: old-growth .3s 3.5s both; }
   [data-motion="true"] .watering-result { animation: new-growth .4s 3.8s both; }
-  [data-motion="true"] .watering-scene {
+  [data-motion="true"] :is(.watering-scene, .orchard-tending) {
     .watering-can { transform-origin: 120px 126px; animation: can-tip 3.25s ease-in-out both; }
     .frog-body { animation: gardener-hop .65s 4.15s ease-in-out; }
     .watering-rain { animation: rain-fall 1.65s 1s linear; }

@@ -21,7 +21,7 @@ async function run(){
     });
     const start=Date.now();
     await page.goto('https://websitereviewjlpt.vercel.app/learn/grammar/01#m-start',{waitUntil:'domcontentloaded'});
-    await page.locator('#practice button').first().waitFor();
+    await page.locator('#contents button').first().waitFor();
     console.log('Desktop 1366x768, lesson ready (ms)',Date.now()-start);
     await page.waitForFunction(()=>speechSynthesis.getVoices().some(v=>v.lang.startsWith('ja')&&v.localService));
     const button=page.locator('#m-start button').filter({hasText:'Nghe'}).first();

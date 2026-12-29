@@ -60,6 +60,7 @@ export interface QuestionReview {
 }
 
 export interface ExamQuestion {
+  editedContent?: boolean;
   id: string;
   number: number;
   section: SectionType;
@@ -94,6 +95,8 @@ export interface ExamSource {
   type: string;
   notes?: string;
   reviewedByHuman: boolean;
+  reviewer?: string;
+  answerKeySource?: string;
 }
 
 export interface ExamSettings {
@@ -183,6 +186,7 @@ export interface AttemptScoringResult {
   examId: string;
   mode: ExamMode;
   totalQuestions: number;
+  gradedCount: number;
   answeredCount: number;
   correctCount: number;
   incorrectCount: number;

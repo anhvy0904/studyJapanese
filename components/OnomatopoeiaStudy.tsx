@@ -35,6 +35,7 @@ import {
   tangoDictationHref,
   readStudy,
 } from '@/lib/study';
+import type { courseIndex } from '@/lib/courseBooks';
 import { makeActivities } from '@/lib/onomatopoeia';
 
 const modes = [
@@ -71,7 +72,7 @@ type Route = {
 };
 const initial: Route = { section: '', mode: null, guided: false, review: false, target: '', reviewIds: [] };
 
-export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: VocabBook; course?: Course }) {
+export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: ReturnType<typeof courseIndex>; course?: Course }) {
   const { title: topic, path: base, prefix } = vocabulary[course];
   const chapters = data.chapters ?? defaultChapters;
   const study = useStudyData();
@@ -157,7 +158,28 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
   }
   const openCount = unlockedCount(study.data, lessons.map(l => l.key));
   const unlocked = lessons.slice(0, openCount);
-  const current = unlocked.find(l => l.id === route.section);
+  const selected = unlocked.find(l => l.id === route.section);
+  const selectedId = selected?.id;
+  const [loaded, setLoaded] = useState<{key:string;book:VocabBook}>();
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const key = course + '/' + selectedId;
+  const book = loaded?.key === key ? loaded.book : undefined;
+  useEffect(() => {
+    setFailed(false);
+    if (!selectedId || book) return;
+    const request = new AbortController();
+    fetch('/api/lessons/' + key, {signal:request.signal})
+      .then(async res => {
+        if (!res.ok) throw Error();
+        const payload:VocabBook = await res.json();
+        if (payload.sections[0]?.id !== selectedId || !payload.entries.length) throw Error();
+        if (!request.signal.aborted) setLoaded({key,book:payload});
+      })
+      .catch(() => { if (!request.signal.aborted) setFailed(true); });
+    return () => request.abort();
+  }, [selectedId, key, book, retry]);
+  const current = useMemo(() => selected && book ? {...selected,entries:book.entries} : undefined,[selected,book]);
   const passed = (l: (typeof lessons)[number]) => passedQuiz(study.data.lessons[l.key]);
   const completed = unlocked.filter(passed).length;
   const statusOf = (s: (typeof lessons)[number]) => lessonStatus(study.data, s.key, legacy.includes(s.id));
@@ -165,18 +187,24 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
   const active = unlocked.find(l => sessions[0]?.id.startsWith(l.key + ':'));
   const suggested = active || unlocked.find(l => !passed(l)) || unlocked[0];
   const activities = useMemo(() => {
-    const entries = current?.entries || [];
+    if (!book) return {quiz:[],dictation:[],exercise:[]};
+    const entries = book.entries;
     return {
-      quiz: makeActivities(data, entries, 'quiz'),
-      dictation: makeActivities(data, entries, 'dictation'),
-      exercise: makeActivities(data, entries, 'exercise'),
+      quiz: makeActivities(book, entries, 'quiz'),
+      dictation: makeActivities(book, entries, 'dictation'),
+      exercise: makeActivities(book, entries, 'exercise'),
     };
-  }, [current, data]);
+  }, [book]);
   useEffect(() => {
-    if (study.ready && route.mode) return revealActivity('lesson-activity');
-  }, [study.ready, route]);
+    if (study.ready && current && route.mode) return revealActivity('lesson-activity');
+  }, [study.ready, route, current]);
 
-  if (!study.ready)
+  if (selected && !book && failed) return <div className="study-page space-y-3">
+    <p role="alert">Không tải được bài học. Kiểm tra kết nối rồi thử lại.</p>
+    <button className="study-secondary" onClick={()=>setRetry(n=>n+1)}>Thử lại</button>
+    <button className="study-back" onClick={()=>go()}>Lộ trình</button>
+  </div>;
+  if (!study.ready || (selected && !book))
     return (
       <p className="study-page" role="status">
         Đang tải bài học…

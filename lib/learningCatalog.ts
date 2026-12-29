@@ -50,7 +50,7 @@ export const learningCatalog = [
   {
     id: 'patterns',
     href: '/learn/grammar',
-    title: 'Ngữ pháp N3 theo bài',
+    title: 'Try N3',
     group: 'Ngữ pháp',
     description: 'Học cách dùng, đối chiếu mẫu dễ nhầm và luyện theo câu.',
     total: grammarLessons.length,

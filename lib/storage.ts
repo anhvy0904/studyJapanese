@@ -69,10 +69,10 @@ export function getActiveAttempt(examId: string, mode?: ExamAttempt["mode"]): Ex
   return attempts.find((a) => a.examId === examId && a.status === "in_progress" && (!mode || a.mode === mode)) || null;
 }
 
-export function saveAttempt(attempt: ExamAttempt): void {
-  if (!isLocalStorageAvailable()) return;
+export function saveAttempt(attempt: ExamAttempt): boolean {
+  if (!isLocalStorageAvailable()) return false;
   try {
-    const attempts = getAllAttempts();
+    const attempts: ExamAttempt[] = JSON.parse(learnerStorage.getItem(ATTEMPTS_KEY) ?? "[]");
     const index = attempts.findIndex((a) => a.attemptId === attempt.attemptId);
 
     if (index >= 0) {
@@ -82,18 +82,56 @@ export function saveAttempt(attempt: ExamAttempt): void {
     }
 
     learnerStorage.setItem(ATTEMPTS_KEY, JSON.stringify(attempts));
+    return true;
   } catch (err) {
-    console.error("Lỗi khi lưu attempt vào localStorage:", err);
+    return false;
   }
 }
 
-export function deleteAttempt(attemptId: string): void {
-  if (!isLocalStorageAvailable()) return;
+export function deleteAttempt(attemptId: string): boolean {
+  const snapshots = new Map<string,string | null>();
   try {
-    const attempts = getAllAttempts().filter((a) => a.attemptId !== attemptId);
+    const studyKey = 'jlptn3:v2:study';
+    for (const key of [ATTEMPTS_KEY,SURVEYS_KEY,studyKey]) snapshots.set(key,learnerStorage.getItem(key));
+    const all: ExamAttempt[] = JSON.parse(snapshots.get(ATTEMPTS_KEY) ?? '[]');
+    const removed = all.find(a=>a.attemptId===attemptId);
+    if (!removed) return false;
+    const rest = all.filter(a=>a.attemptId!==attemptId);
+    const rows: ExamSurvey[] = JSON.parse(snapshots.get(SURVEYS_KEY) ?? '[]');
+    const study = JSON.parse(snapshots.get(studyKey) ?? 'null');
+    if (study) {
+      delete study.sessions['exam:'+attemptId];
+      // Dropping the latest answer lets the overview derive due items from the preceding attempt.
+      if (removed.status==='completed') for (const q of Object.keys(removed.answers)) {
+        const key='exam:'+removed.examId+':'+q;
+        const later=rest.some(a=>a.examId===removed.examId && a.status==='completed' && a.answers[q] &&
+          (a.submittedAt||a.startedAt) > (removed.submittedAt||removed.startedAt));
+        if (!later) delete study.items[key];
+      }
+    }
+    learnerStorage.setItem(ATTEMPTS_KEY,JSON.stringify(rest));
+    if (snapshots.get(SURVEYS_KEY)) learnerStorage.setItem(SURVEYS_KEY,JSON.stringify(rows.filter(s=>s.attemptId!==attemptId)));
+    if (study) learnerStorage.setItem(studyKey,JSON.stringify(study));
+    return true;
+  } catch {
+    for (const [key,raw] of Array.from(snapshots)) {
+      try { if (raw !== null) learnerStorage.setItem(key,raw); } catch { /* storage blocked */ }
+    }
+    return false;
+  }
+}
+
+export function unpinExamQuestion(examId: string, questionId: string) {
+  try {
+    const attempts = getAllAttempts().map(a =>
+      a.examId === examId && a.status === 'completed' && a.flaggedQuestionIds?.includes(questionId)
+        ? { ...a, flaggedQuestionIds: a.flaggedQuestionIds.filter(id => id !== questionId) } : a);
     learnerStorage.setItem(ATTEMPTS_KEY, JSON.stringify(attempts));
-  } catch (err) {
-    console.error("Lỗi khi xóa attempt:", err);
+    learnerStorage.setItem(BOOKMARKS_KEY, JSON.stringify(getBookmarkedQuestions().filter(id => id !== questionId)));
+    return true;
+  } catch {
+    window.dispatchEvent(new Event('study-storage-error'));
+    return false;
   }
 }
 
@@ -115,8 +153,8 @@ export function getSurvey(attemptId: string): ExamSurvey | null {
   return surveys.find((s) => s.attemptId === attemptId) || null;
 }
 
-export function saveSurvey(survey: ExamSurvey): void {
-  if (!isLocalStorageAvailable()) return;
+export function saveSurvey(survey: ExamSurvey): boolean {
+  if (!isLocalStorageAvailable()) return false;
   try {
     const surveys = getAllSurveys();
     const index = surveys.findIndex((s) => s.attemptId === survey.attemptId);
@@ -126,8 +164,9 @@ export function saveSurvey(survey: ExamSurvey): void {
       surveys.unshift(survey);
     }
     learnerStorage.setItem(SURVEYS_KEY, JSON.stringify(surveys));
+    return true;
   } catch (err) {
-    console.error("Lỗi khi lưu survey:", err);
+    return false;
   }
 }
 
@@ -176,8 +215,8 @@ export function getAllQuestionReports(): (QuestionReport & { createdAt: string }
   }
 }
 
-export function saveQuestionReport(report: QuestionReport): void {
-  if (!isLocalStorageAvailable()) return;
+export function saveQuestionReport(report: QuestionReport): boolean {
+  if (!isLocalStorageAvailable()) return false;
   try {
     const reports = getAllQuestionReports();
     reports.unshift({
@@ -185,8 +224,9 @@ export function saveQuestionReport(report: QuestionReport): void {
       createdAt: new Date().toISOString(),
     });
     learnerStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
+    return true;
   } catch (err) {
-    console.error("Lỗi khi lưu report:", err);
+    return false;
   }
 }
 

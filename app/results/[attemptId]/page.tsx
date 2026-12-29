@@ -138,8 +138,8 @@ export default function ResultsPage() {
   // Filter questions for review
   const filteredQuestionResults = scoring.questionResults.filter((qr) => {
     if (filter === "correct") return qr.isCorrect;
-    if (filter === "incorrect") return !qr.isCorrect && !qr.isSkipped;
-    if (filter === "skipped") return qr.isSkipped;
+    if (filter === "incorrect") return !!qr.correctOptionId && !qr.isCorrect && !qr.isSkipped;
+    if (filter === "skipped") return !!qr.correctOptionId && qr.isSkipped;
     if (filter === "flagged") return qr.isFlagged;
     return true;
   });
@@ -192,19 +192,13 @@ export default function ResultsPage() {
         {/* Decorative corner accent */}
         <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-emerald-100/60 to-transparent rounded-bl-full pointer-events-none" />
 
-        {/* Unverified Draft Notice if present */}
-        {scoring.hasUnverifiedAnswers && (
-          <div className="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-sm flex items-start gap-3 relative z-10">
-            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div>
-              <div className="font-bold text-amber-900">Đề thi Bản nháp — Chưa xác minh đáp án</div>
-              <div className="text-xs text-amber-800 mt-1 leading-relaxed">
-                Đề thi này có {scoring.unverifiedCount} câu chưa có đáp án chính thức từ nguồn đề. Điểm số chỉ phản ánh các câu đã xác minh (nếu có).
-              </div>
-            </div>
-          </div>
-        )}
-
+        {scoring.hasUnverifiedAnswers ? (
+          <section className="relative space-y-2" role="status">
+            <h2 className="text-xl font-bold">{scoring.gradedCount ? "Kết quả các câu đã duyệt" : "Chưa đủ dữ liệu để chấm"}</h2>
+            <p>Đã trả lời {scoring.answeredCount}/{scoring.totalQuestions} câu · {scoring.unverifiedCount} câu chờ duyệt.</p>
+            <p>Câu chưa xác minh không tính điểm và không được ghi vào danh sách câu sai. Chưa xét kết quả toàn đề.</p>
+          </section>
+        ) : <>
         {/* Header & Mascot */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-100/80 pb-5">
           <div className="flex items-center gap-3">
@@ -215,22 +209,17 @@ export default function ResultsPage() {
                   Mô phỏng Thang điểm JLPT
                 </span>
                 <span className="text-xs text-slate-400">•</span>
-                <span className="text-xs text-slate-500 font-medium">Quy đổi trọng số chuẩn</span>
+                <span className="text-xs text-slate-500 font-medium">Ước tính theo dạng bài</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-1">
-                Bảng Điểm Chuẩn JLPT N3
+                Điểm mô phỏng JLPT N3
               </h2>
             </div>
           </div>
 
           {/* Pass/Fail Main Badge */}
           <div className="flex items-center">
-            {scoring.hasUnverifiedAnswers ? (
-              <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-amber-500 text-white font-extrabold text-sm sm:text-base shadow-sm ring-4 ring-amber-100">
-                <AlertCircle className="w-5 h-5" />
-                <span>CHƯA CHẤM ĐIỂM (CHƯA XÁC MINH ĐÁP ÁN)</span>
-              </div>
-            ) : scoring.jlptScore.isOverallPassed ? (
+            {scoring.jlptScore.isOverallPassed ? (
               <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-sm ring-4 ring-emerald-100">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>ĐẠT (合格)</span>
@@ -545,8 +534,10 @@ export default function ResultsPage() {
             )}
           </div>
         </div>
+        </>}
       </div>
 
+      {scoring.gradedCount > 0 && <>
       {/* Score Summary Card (Raw Metrics & Detailed Counts) */}
       <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
@@ -559,7 +550,7 @@ export default function ResultsPage() {
               {scoring.scorePercent}%
             </div>
             <p className="text-xs text-slate-500 font-medium">
-              Đúng {scoring.correctCount} / {scoring.totalQuestions} câu hỏi
+              Đúng {scoring.correctCount} / {scoring.gradedCount} câu đã duyệt
             </p>
           </div>
 
@@ -586,7 +577,7 @@ export default function ResultsPage() {
             <div className="col-span-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
               <span>
-                <strong>Đối chiếu thang điểm:</strong> Tỷ lệ đúng thô (% Raw Score) thể hiện tỷ lệ số câu đúng/tổng câu; trong khi <strong>Bảng Điểm Chuẩn JLPT N3</strong> phía trên đã quy đổi theo trọng số từng Mondai chuẩn kỳ thi thật.
+                Tỷ lệ tính trên toàn bộ câu đã duyệt, kể cả câu bỏ trống. Điểm mô phỏng của đề hoàn chỉnh sử dụng trọng số riêng theo dạng bài.
               </span>
             </div>
           </div>
@@ -602,7 +593,7 @@ export default function ResultsPage() {
               { key: "vocabulary", label: "Chữ Hán & Từ vựng", stats: scoring.sectionStats.vocabulary },
               { key: "grammar", label: "Ngữ pháp", stats: scoring.sectionStats.grammar },
               { key: "reading", label: "Đọc hiểu", stats: scoring.sectionStats.reading },
-            ].map((sec) => (
+            ].filter(sec => sec.stats.total > 0).map((sec) => (
               <div key={sec.key} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                   <span>{sec.label}</span>
@@ -623,6 +614,7 @@ export default function ResultsPage() {
         </div>
       </div>
 
+      </>}
       {/* Review Section */}
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

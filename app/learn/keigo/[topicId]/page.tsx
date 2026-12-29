@@ -173,7 +173,7 @@ export default function KeigoTopicDetailPage() {
                           </div>
                           <button
                             type="button"
-                            onClick={() => speak(ex.result)}
+                            aria-label={"Nghe cách đọc " + (ex.result)} onClick={() => speak(ex.result)}
                             className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 transition-colors"
                           >
                             <Volume2 className="w-3.5 h-3.5" />
@@ -247,7 +247,7 @@ export default function KeigoTopicDetailPage() {
                       <td className="py-3 px-4 font-sans">
                         <button
                           type="button"
-                          onClick={() => speak(v.sonkeigo || v.kenjougo || v.base)}
+                          aria-label={"Nghe cách đọc " + (v.sonkeigo || v.kenjougo || v.base)} onClick={() => speak(v.sonkeigo || v.kenjougo || v.base)}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 transition-colors"
                         >
                           <Volume2 className="w-4 h-4" />
@@ -291,7 +291,7 @@ export default function KeigoTopicDetailPage() {
                     <span>⭕ {sit.correctJa}</span>
                     <button
                       type="button"
-                      onClick={() => speak(sit.correctJa)}
+                      aria-label={"Nghe cách đọc " + (sit.correctJa)} onClick={() => speak(sit.correctJa)}
                       className="p-1 rounded-lg text-emerald-700 hover:text-emerald-900"
                     >
                       <Volume2 className="w-4 h-4" />

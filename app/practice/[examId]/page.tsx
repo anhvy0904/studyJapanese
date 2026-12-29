@@ -1,5 +1,6 @@
 "use client";
 
+import { canGrade } from '@/lib/scoring';
 import { reviewExam } from '@/lib/examCorrections';
 import React, { useEffect, useState, useMemo, useRef, useCallback, Suspense } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -50,6 +51,7 @@ function PracticeContent() {
   // Modals & UI
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [showMobileNavigator, setShowMobileNavigator] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const session = { id:'exam:'+attemptId, topic:'Luyện đề', title:exam?.title || examId, mode, href:`/practice/${examId}?mode=${mode}`, position:Math.max(0,exam?.questions.findIndex(q=>q.id===currentQuestionId) || 0), total:exam?.questions.length || 0, finished:isSubmitting };
   const touch = useStudySession(session, !!attemptId && !!exam && !loading);
@@ -146,7 +148,7 @@ function PracticeContent() {
       status: "in_progress",
     };
 
-    saveAttempt(attempt);
+    setSaveFailed(!saveAttempt(attempt));
   }, [
     attemptId,
     exam,
@@ -180,9 +182,14 @@ function PracticeContent() {
       status: "completed",
     };
 
-    saveAttempt(completedAttempt);
+    if (!saveAttempt(completedAttempt)) {
+      setSaveFailed(true);
+      setShowSubmitModal(false);
+      setIsSubmitting(false);
+      return;
+    }
     saveStudySession({...session,finished:true});
-    recordStudyItems(exam.questions.filter(q=>answers[q.id]).map(q => ({
+    recordStudyItems(exam.questions.filter(q=>answers[q.id] && canGrade(q)).map(q => ({
       id:'exam:'+exam.id+':'+q.id,topic:'Câu hỏi đề thi',lessonId:exam.id,
       label:exam.title+' · Câu '+q.number,href:'/review#'+encodeURIComponent('exam:'+exam.id+':'+q.id),
       correct:answers[q.id]===q.correctOptionId
@@ -204,7 +211,7 @@ function PracticeContent() {
 
   // Timer Hook
   useEffect(() => {
-    if (loading || !exam || isSubmitting) return;
+    if (loading || !exam || isSubmitting || (mode==="exam" && elapsedSeconds >= exam.settings.timeLimitMinutes * 60 && saveFailed)) return;
 
     const timer = setInterval(() => {
       setElapsedSeconds((prev) => {
@@ -225,7 +232,7 @@ function PracticeContent() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [loading, exam, mode, isSubmitting, handleSubmitExam]);
+  }, [loading, exam, mode, isSubmitting, handleSubmitExam, saveFailed, elapsedSeconds]);
 
   // Current Question and Index
   const currentQuestionIndex = useMemo(() => {
@@ -333,7 +340,15 @@ function PracticeContent() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      {exam.status==='draft'&&<div role="note" className="text-center bg-amber-50 p-2 text-sm text-amber-900">Đề chưa kiểm duyệt · Điểm và lời giải chỉ mang tính tham khảo.</div>}
+      {exam.status==='draft'&&<div role="note" className="text-center bg-amber-50 p-2 text-sm text-amber-900">Đề nháp · Chỉ chấm câu đã duyệt. Không xét đỗ hoặc trượt.</div>}
+      {saveFailed && <div role="alert" className="sticky top-0 z-40 bg-amber-100 p-3 text-sm text-amber-950">
+        Chưa lưu được lượt làm. Giữ trang mở, kiểm tra dung lượng hoặc quyền lưu rồi nộp lại.
+        <button className="ml-2 underline" onClick={()=>{
+          const url=URL.createObjectURL(new Blob([JSON.stringify({examId,answers,flaggedQuestionIds,elapsedSeconds})],{type:'application/json'}));
+          const a=document.createElement('a'); a.href=url; a.download=examId+'-tra-loi.json'; a.click();
+          setTimeout(()=>URL.revokeObjectURL(url),5000);
+        }}>Tải câu trả lời</button>
+      </div>}
       {/* Sticky Test Header Bar */}
       <div id="exam-toolbar" className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
@@ -429,7 +444,7 @@ function PracticeContent() {
                       const isCurrent = pq.id === currentQuestion.id;
                       const isAnswered = Boolean(answers[pq.id]);
                       const isChecked = checkedQuestionIds.includes(pq.id);
-                      const hasVerifiedAnswer = pq.correctOptionId !== null && pq.correctOptionId !== undefined && pq.correctOptionId !== "";
+                      const hasVerifiedAnswer = canGrade(pq);
                       const isCorrect = isChecked && hasVerifiedAnswer && answers[pq.id] === pq.correctOptionId;
 
                       let badgeClass = "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200";

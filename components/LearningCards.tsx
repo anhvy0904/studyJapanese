@@ -59,6 +59,8 @@ export function LearningCards({
   const sessions = resumable(data, 0, []).filter(s => canResume(data, catalog, s.id));
   const level = studyLevel(data);
   const { vocabulary, discovery } = courseSections(catalog, level);
+  const grammar = discovery.filter(c => c.id === 'patterns');
+  const other = discovery.filter(c => c.id !== 'patterns');
   function cards(courses: Catalog) {
     return (
       <div className="grid gap-3 sm:grid-cols-2">
@@ -121,9 +123,15 @@ export function LearningCards({
           </div>
         )}
       </section>
+      {grammar.length > 0 && (
+        <section aria-labelledby="grammar-title">
+          <h2 id="grammar-title" className="mb-3">Ngữ pháp N3</h2>
+          {cards(grammar)}
+        </section>
+      )}
       <section id="discover" aria-labelledby="discovery-title">
         <h2 id="discovery-title" className="mb-3">Khám phá nội dung học</h2>
-        {cards(discovery)}
+        {cards(other)}
       </section>
     </div>
   );

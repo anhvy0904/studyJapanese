@@ -37,3 +37,19 @@ export function withPractice(book: VocabBook, contexts: Examples): VocabBook {
   });
   return { ...book, entries, exercises };
 }
+
+export function lessonSlice(book:VocabBook, section:string) {
+  const sections=book.sections.filter(s=>s.id===section);
+  if (!sections.length) return null;
+  const entries=book.entries.filter(e=>e.sectionId===section);
+  const ids=new Set(entries.map(e=>e.id));
+  const included=(item:{entryId:string})=>ids.has(item.entryId);
+  return {
+    ...book, sections, entries, chapters:undefined,
+    quizzes:book.quizzes.filter(included),
+    dictations:book.dictations.filter(included),
+    exercises:book.exercises.filter(included),
+    // Short lessons may need additional meanings to supply three distractors.
+    alternatives:book.entries.slice(0,16).map(({word,meaning})=>({word,meaning})),
+  };
+}

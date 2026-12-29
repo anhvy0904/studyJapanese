@@ -1,0 +1,92 @@
+.garden-dialog[data-view="garden"] {
+  width: min(95vw, 47rem);
+  max-height: 92dvh;
+}
+.garden-heading, .garden-toolbar, .garden-heading button, .garden-toolbar button,
+.garden-selection, .garden-count {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.garden-heading { padding: .75rem 1rem .75rem 1.25rem; }
+.garden-heading h2 { margin-right: auto; outline: none; }
+.garden-heading button, .garden-toolbar button {
+  justify-content: center;
+  padding: .5rem;
+  min-width: 2.4rem;
+  border-radius: .85rem;
+  font-size: .875rem;
+  font-weight: 800;
+  color: #38653f;
+}
+.garden-heading .garden-seeds { background: #e8f3d9; padding-inline: .85rem; }
+.garden-heading button:hover, .garden-toolbar button:hover { background: #d9edc4; }
+.garden-viewport {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(54dvh, 32rem);
+  background: #d8ed94;
+  scrollbar-color: #77a355 #e9efcc;
+  scrollbar-width: thin;
+}
+.garden-meadow { width: 100%; display: block; }
+.garden-plot { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.garden-plant .plot-ring { opacity: 0; }
+.garden-plant[data-selected="true"] .plot-ring { opacity: .95; stroke: #fffce5; stroke-width: 2.5; }
+.garden-plant:hover .plot-ring, .garden-plant:focus-within .plot-ring { opacity: 1; stroke: #397146; stroke-width: 2.5; }
+.garden-plot:focus-visible { stroke: #265f37; stroke-dasharray: 4 4; stroke-width: 2; rx: 12; }
+.garden-toolbar {
+  padding: .4rem 1.25rem;
+  justify-content: space-between;
+  font-size: .93rem;
+  font-weight: 800;
+}
+.garden-selection { margin: 0 1.25rem; gap: .8rem; padding: .6rem 1rem; border-radius: 1.1rem; background: #eff6e4; }
+.garden-selection svg { width: 3.2rem; flex: none; }
+.garden-selection strong { font-weight: 850; }
+.garden-selection p, .garden-hint { color: #4d684f; font-size: .88rem; }
+.garden-hint { text-align: center; padding: .72rem 1rem 1rem; }
+@media (max-width: 520px) {
+  .garden-heading, .garden-toolbar { padding: .45rem .7rem; gap: .25rem; }
+  .garden-dialog .garden-heading h2 { font-size: 1.06rem; }
+  .garden-heading .garden-seeds { font-size: .8rem; padding-inline: .55rem; gap: .25rem; }
+  .garden-heading .garden-seeds svg { display: none; }
+  .garden-selection { margin-inline: .75rem; padding-inline: .6rem; }
+  .garden-toolbar, .garden-toolbar button, .garden-selection p, .garden-hint { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden-walk[data-moving="true"] .orchard-clouds { animation: clouds-pass 16s ease-in-out infinite alternate; }
+  .garden-walk[data-moving="true"] .orchard-ripples { animation: pond-shimmer 3s ease-in-out infinite alternate; }
+  .garden-walk[data-moving="true"] .garden-plant .growing-tree {
+    animation: orchard-breeze 6s ease-in-out infinite;
+    transform-origin: 60px 98px;
+  }
+  .garden-walk[data-moving="true"] .garden-plant:nth-child(2n) .growing-tree { animation-delay: -2s; }
+  .garden-walk[data-moving="true"] .garden-plant:nth-child(3n) .growing-tree { animation-delay: -4s; }
+  .garden-walk[data-moving="true"] .garden-butterfly { animation: flutter-around 11s ease-in-out infinite; }
+  .garden-walk[data-moving="true"] .garden-butterfly > g { animation: flap-wings .28s ease-in-out infinite alternate; }
+  .garden-walk[data-moving="true"] .garden-heart { animation: care-heart 1.3s 3.25s ease-out both; }
+}
+.garden-heart { opacity: 0; }
+@keyframes care-heart {
+  0% { opacity: 0; transform: translate(26px,-93px) scale(.25); }
+  35% { opacity: 1; transform: translate(36px,-123px) rotate(12deg); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(28px,-158px) rotate(-8deg) scale(.83); }
+}
+.garden-walk[data-moving="false"] * { animation: none !important; }
+@keyframes clouds-pass { to { transform: translateX(-44px); } }
+@keyframes pond-shimmer { to { transform: translateX(8px); opacity: .4; } }
+@keyframes orchard-breeze {
+  0%, 100% { transform: rotate(-1deg); }
+  40% { transform: rotate(2deg); }
+  67% { transform: rotate(-2deg); }
+  75% { transform: rotate(.7deg); }
+}
+@keyframes flutter-around {
+  0%, 100% { transform: translate(0,0) rotate(-12deg); }
+  26% { transform: translate(-90px,27px) rotate(-27deg); }
+  52% { transform: translate(-132px,-22px) rotate(19deg); }
+  81% { transform: translate(26px,-4px) rotate(27deg); }
+}
+@keyframes flap-wings { to { transform: scaleX(.32); } }

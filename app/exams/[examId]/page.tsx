@@ -151,6 +151,7 @@ export default function ExamDetailPage() {
               <input
                 type="radio"
                 name="exam-mode"
+                aria-label="Chế độ Luyện tập"
                 checked={selectedMode === "practice"}
                 onChange={() => setSelectedMode("practice")}
                 className="w-4 h-4 text-[#1B5E20] accent-[#1B5E20]"
@@ -178,6 +179,7 @@ export default function ExamDetailPage() {
               <input
                 type="radio"
                 name="exam-mode"
+                aria-label="Chế độ Thi thử"
                 checked={selectedMode === "exam"}
                 onChange={() => setSelectedMode("exam")}
                 className="w-4 h-4 text-[#1B5E20] accent-[#1B5E20]"

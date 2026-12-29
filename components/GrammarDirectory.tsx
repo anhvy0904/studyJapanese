@@ -5,6 +5,7 @@ import { base, pointItemIds, pointUrl, prefix, quizUrl, searchKey, titleOf, type
 import { lessonStatus, needsReview, passedQuiz } from '@/lib/study';
 import { grammarCounts, pickReview, type Counts } from '@/lib/grammarReview';
 import { useStudyData } from './useStudy';
+import { GrammarDialog } from './GrammarQuiz';
 import { useNotebook } from './GrammarNotes';
 
 export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
@@ -13,6 +14,10 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
   const [filter,setFilter]=useState('Tất cả');
   const {notes,error}=useNotebook();
   const [scope,setScope]=useState<string[]>([]);
+  const [practice,setPractice]=useState<IndexLesson>();
+  function toggleLesson(id:string){
+    setScope(current=>current.includes(id)?current.filter(x=>x!==id):[...current,id]);
+  }
   const [limit,setLimit]=useState(10);
   const [counts,setCounts]=useState<Counts>({});
   const [notice,setNotice]=useState('');
@@ -35,7 +40,7 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
     <Link className="study-back" href="/learn">← Học bài</Link>
     <header className="space-y-2">
       <p className="text-sm font-bold text-emerald-700">文法 · JLPT N3</p>
-      <h1>Ngữ pháp theo bài</h1>
+      <h1>Ngữ pháp Try N3</h1>
       <p>Đã đạt {done}/{lessons.length} bài · {lessons.reduce((n,l)=>n+l.points.length,0)} cách dùng</p>
     </header>
     <section className="study-surface space-y-3">
@@ -46,10 +51,10 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
       {error&&<p role="alert">{error}</p>}
     </section>
     <details className="study-surface">
-      <summary className="cursor-pointer font-bold">Tổng ôn theo bài · {picks.length} câu</summary>
+      <summary className="cursor-pointer font-bold">Tổng ôn theo bài · {scope.length>0&&scope.length+' bài · '}{picks.length} câu</summary>
       <p className="my-3 text-sm">Ưu tiên mẫu sai và đến hạn trong kết quả đang lọc. Mỗi mẫu lấy một câu. Để trống phạm vi để chọn tất cả.</p>
       <div className="flex flex-wrap gap-3">{lessons.map(l=><label className="py-2" key={l.id}>
-        <input type="checkbox" checked={scope.includes(l.id)} onChange={e=>setScope(e.target.checked?[...scope,l.id]:scope.filter(x=>x!==l.id))}/> {titleOf(l.id)}</label>)}</div>
+        <input type="checkbox" checked={scope.includes(l.id)} onChange={()=>toggleLesson(l.id)}/> {titleOf(l.id)}</label>)}</div>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <label>Số câu tối đa <select className="rounded border p-2" value={limit} onChange={e=>setLimit(Number(e.target.value))}>
           {[5,10,20,30].map(n=><option key={n}>{n}</option>)}</select></label>
@@ -78,10 +83,17 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
         <div className="flex flex-wrap justify-between gap-2 text-sm font-bold text-emerald-700">
           <span>{titleOf(l.id)}</span><span>{lessonStatus(data,prefix+l.id)}</span>
         </div>
-        <h2><Link prefetch={false} href={base+'/'+l.id}>{l.title} →</Link></h2>
+        <h2 id={'lesson-'+l.id}><Link prefetch={false} href={base+'/'+l.id}>{l.title} →</Link></h2>
         <p className="text-sm text-slate-600">{l.intro}</p>
         <div className="flex flex-wrap gap-2">{l.points.map(p=><Link key={p.id} prefetch={false} className="rounded-xl bg-emerald-50 px-3 py-2 text-emerald-900 hover:bg-emerald-100"
           href={pointUrl(l.id,p.id)}>{p.pattern} <span className="text-sm">· {p.meaning}</span></Link>)}</div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-emerald-100 pt-3">
+          <button className="study-primary" aria-haspopup="dialog" aria-describedby={'lesson-'+l.id} onClick={()=>setPractice(l)}>Luyện bài</button>
+          <button className="study-secondary" aria-pressed={scope.includes(l.id)} aria-describedby={'lesson-'+l.id}
+            onClick={()=>toggleLesson(l.id)}>{scope.includes(l.id)?'Bỏ khỏi tổng ôn':'Thêm bài'}</button>
+          {scope.includes(l.id)&&<span role="status" className="text-sm text-emerald-800">Đã chọn {scope.length} bài để tổng ôn</span>}
+        </div>
       </article>)}</div>
+    {practice&&<GrammarDialog key={practice.id} id={practice.id} title={titleOf(practice.id)+' · '+practice.title} onDismiss={()=>setPractice(undefined)}/>}
   </div>;
 }

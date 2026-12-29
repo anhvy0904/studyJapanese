@@ -37,24 +37,25 @@ export default function GuidePage() {
           <li>Nếu đã có tài khoản, chọn <Link href="/login" className="font-semibold text-emerald-800 underline">Đăng nhập</Link> và nhập email cùng mật khẩu.</li>
           <li>Nhấn tên hoặc ảnh đại diện để thay đổi tên, ghi mục tiêu cá nhân hoặc đăng xuất.</li>
         </ol>
-        <p>Hồ sơ theo tài khoản trên các thiết bị. Tiến độ học lưu riêng trên từng trình duyệt. Bài học trước khi đăng nhập được giữ trong chế độ khách.</p>
+        <p>Hồ sơ theo tài khoản trên các thiết bị. Tiến độ học lưu riêng trên từng trình duyệt. Bài học trước khi đăng nhập được giữ trong chế độ khách. Vào Tiến độ để tải bản sao. Khi đã đăng nhập, chọn So sánh với máy chủ và lưu bản cần chuyển. Trên thiết bị khác, đăng nhập cùng tài khoản, so sánh lại rồi chọn Thay tiến độ trên máy này.</p>
       </section>
       <section className="study-surface space-y-3">
         <h2 className="text-xl font-bold">Bắt đầu một buổi học</h2>
         <p>Chạm vào chú ếch ngồi trên lá sen để chơi cùng. Nhấn vào tên ếch hoặc chọn “Bạn đồng hành” trong menu để đặt biệt danh, đổi tên ếch, chọn phụ kiện và bật hoặc tắt chuyển động. Mỗi hồ sơ có tùy chọn riêng trên trình duyệt này.</p>
-        <p>Chọn cấp độ ở Trang chủ, Học bài hoặc Hồ sơ. Từ vựng N3 có Tango và Mimikara với tiến độ riêng. N2 và N1 hiện chưa có bài riêng. Bạn có thể học các chủ đề chung trong Khám phá nội dung học hoặc mở Luyện đề để làm đề N3.</p>
+        <p>Chọn cấp độ ở Trang chủ, Học bài hoặc Hồ sơ. Từ vựng N3 có Tango và Mimikara với tiến độ riêng. Trong Ngữ pháp N3, chọn Try N3 để học theo bài. Chọn “Thêm bài” để đưa bài vào Tổng ôn. “Luyện bài” mở bài tập ngay tại chỗ. Khi đang đọc một mẫu, chọn “Ôn nghĩa” hoặc “Luyện cách nối” để luyện riêng. Đóng bằng nút Đóng hoặc phím Esc để đọc tiếp. N2 và N1 hiện chưa có bài riêng. Bạn có thể học các chủ đề chung trong Khám phá nội dung học hoặc mở Luyện đề để làm đề N3.</p>
         <p>Tango, Mimikara và Tượng hình – tượng thanh đều mở từ bài 1. Làm hết trắc nghiệm và đạt ít nhất 80% số từ để mở bài tiếp theo. Bạn có thể kiểm tra lại từ sai. Bài đã mở vẫn được giữ khi ôn lại. Phần trăm đã luyện cho biết số từ bạn đã thực hành, còn điểm kiểm tra tính riêng.</p>
-        <p>Chọn một ô trên lịch để xem ngày học, thời gian và số mục đã luyện ở mọi cấp. Bạn có thể cuộn ngang trên điện thoại. Ô xanh đậm dần khi đạt 5, 15 và 30 phút hoặc số mục tương ứng. Chỉ mở trang sẽ không làm đổi màu ô.</p>
+        <p>Ở Trang chủ, chọn một ô trên lịch để xem ngày học, thời gian và số mục đã luyện ở mọi cấp. Bạn có thể cuộn ngang trên điện thoại. Ô xanh đậm dần khi đạt 5, 15 và 30 phút hoặc số mục tương ứng. Chỉ mở trang sẽ không làm đổi màu ô.</p>
         <p>Trên trang chủ, chọn “Tiếp tục học” để quay lại phiên gần nhất hoặc vào “Học bài” để chọn chủ đề. Bạn có thể điều chỉnh mục tiêu theo phút, số mục và ngày học trong tuần.</p>
         <p>Trong “Mục tiêu hôm nay”, mở “Vườn cây” để chọn quýt, anh đào hoặc thông. Mỗi ngày học đủ số phút và luyện đủ số mục, cây lớn thêm một bước. Hạt nảy mầm, vươn thân, đâm cành rồi mới ra lá. Sau 7 ngày đạt mục tiêu, cây trưởng thành và được lưu vào vườn. Những ngày này không cần liên tiếp. Khi hạt đã nảy mầm, đổi giống chỉ áp dụng cho cây tiếp theo.</p>
         <p>Khi bạn đạt mục tiêu, ếch sẽ tưới cây. Chạm vào cây ở trang chủ để xem lại cảnh tưới trong ngày. Xem lại không cộng thêm ngày chăm cây.</p>
+        <p>Trong “Vườn cây”, chạm vào từng cây để xem tiến độ hoặc ngày trưởng thành và gọi ếch đến tưới. Cuộn xuống để xem thêm các hàng cây. Chọn “Tạm dừng” nếu bạn muốn ngắm vườn đứng yên, hoặc “Chọn giống” để xem các giai đoạn lớn lên của cây.</p>
         <p>Trong Tượng hình – tượng thanh, chọn bài rồi bấm “Học theo lộ trình” để xem danh sách, lật thẻ và kiểm tra. Bạn cũng có thể vào thẳng một hoạt động. Sau mỗi 10 mục, bạn có thể nghỉ và tiếp tục sau.</p>
         <p>Để được ghi nhận “Đã nắm”, hãy làm đủ bài kiểm tra và đạt ít nhất 80% số từ. Mỗi từ cần đúng ở tất cả ngữ cảnh. Ôn trắc nghiệm sẽ cập nhật mức độ nắm bài, còn tự đánh giá thẻ giúp lên lịch ôn.</p>
         <h3 className="text-lg font-bold">Ôn bằng flashcard</h3>
         <p>Bật “Hán Việt” để xem gợi ý cho từ có chữ Hán, hoặc tắt để tự nhớ. Lật thẻ để xem cách đọc, nghĩa và các ví dụ, cụm từ có sẵn. Tùy chọn này được lưu riêng cho từng người học.</p>
         <p>Với thẻ mới, chọn “Quên” để gặp lại sau 1 phút, “Khó” sau 6 phút, “Nhớ” sau 10 phút hoặc “Dễ” sau 4 ngày. Khi đã nhớ ở bước 10 phút, lần ôn tiếp theo chuyển sang ngày mai. Mỗi nút luôn hiển thị khoảng thời gian mới.</p>
         <p>Thẻ đến hạn sẽ hiện sau khi bạn chấm thẻ đang đọc. Bạn có thể rời trang khi chờ và quay lại sau trong mục Ôn tập. Để tự ôn sớm thẻ cá nhân, chọn “Tất cả”.</p>
-        <p>Tiến độ lưu trên trình duyệt của thiết bị này. Trang Tiến độ có lịch tuần, từ hay sai và báo cáo luyện đề.</p>
+        <p>Tiến độ lưu trên trình duyệt của thiết bị này. Trang Tiến độ có thống kê theo ngày, các mục hay sai và báo cáo luyện đề.</p>
         <Link href="/" className="study-secondary">Về trang chủ để học tiếp</Link>
       </section>
       {/* Phần 1: Cấu trúc bài thi N3 */}
@@ -104,7 +105,7 @@ export default function GuidePage() {
         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <strong>Lưu ý về phạm vi của website:</strong> Học cùng VuyAnh 🌸 tập trung chuyên sâu vào các kỹ năng trắc nghiệm Từ vựng, Ngữ pháp và Đọc hiểu. Hệ thống <strong>không tích hợp phần thi Nghe hiểu</strong>. Điểm số bài làm được tính là <strong>Tỷ lệ % câu đúng thô (raw percent)</strong>, không quy đổi thành điểm scaled score 0–180 của kỳ thi chính thức.
+            <strong>Lưu ý về phạm vi của website:</strong> Học cùng VuyAnh 🌸 tập trung chuyên sâu vào các kỹ năng trắc nghiệm Từ vựng, Ngữ pháp và Đọc hiểu. Hệ thống <strong>không tích hợp phần thi Nghe hiểu</strong>. Tỷ lệ đúng tính trên toàn bộ câu đã duyệt, kể cả câu bỏ trống. Đề tổng hợp có điểm mô phỏng theo trọng số, tối đa 30 điểm từ vựng, 30 điểm ngữ pháp và 60 điểm đọc. Mốc tham khảo là 67/120, với kiến thức ngôn ngữ và đọc hiểu mỗi phần từ 19/60. Bài Kanji riêng cần 18/30. Đây là ước tính của ứng dụng. Đề nháp không xét đỗ hoặc trượt. Trang Tiến độ tính độ chính xác trên những câu đã trả lời và đã duyệt.
           </div>
         </div>
       </section>

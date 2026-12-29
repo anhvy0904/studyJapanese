@@ -3,16 +3,36 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-const origins = process.env.JLPT_CONTENT_ORIGIN ? [process.env.JLPT_CONTENT_ORIGIN] :
-  ['https://websitejlpt.vercel.app', 'https://websitereviewjlpt.vercel.app'];
+import { origins } from './content-origins.mjs';
+const backup = process.env.JLPT_CONTENT_BACKUP || '.jlpt-data/content-backup';
+const backupOnly = process.argv.includes('--offline');
+const saveBackup = process.argv.includes('--backup');
+const hash = text => createHash('sha256').update(JSON.stringify(JSON.parse(text))).digest('hex');
 const files = readFileSync(new URL('./content.sha256', import.meta.url), 'utf8').trim().split(/\r?\n/);
 const verifyOnly = process.argv.includes('--verify-remote');
-const missing = files.filter(line => verifyOnly || !existsSync(line.split(' ')[1]));
+const missing = files.filter(line => saveBackup || verifyOnly || !existsSync(line.split(' ')[1]));
 const count = missing.length;
 
 async function restore(line) {
   const [digest, file] = line.split(' ');
   if (!/^public\/data\/[a-z0-9_/-]+\.json$/i.test(file)) throw new Error('Invalid data path');
+  const cached = path.join(backup, digest + '.json');
+  if (saveBackup) {
+    const text = readFileSync(file,'utf8');
+    if (hash(text) !== digest) throw Error('Refusing to back up changed file: ' + file);
+    mkdirSync(backup,{recursive:true});
+    if (!existsSync(cached)) writeFileSync(cached,text,{flag:'wx'});
+    if (hash(readFileSync(cached,'utf8')) !== digest) throw Error('Invalid backup: ' + file);
+    return;
+  }
+  if (!verifyOnly && existsSync(cached)) {
+    const text = readFileSync(cached,'utf8');
+    if (hash(text) !== digest) throw Error('Invalid backup: ' + file);
+    mkdirSync(path.dirname(file),{recursive:true});
+    writeFileSync(file,text,{flag:'wx'});
+    return;
+  }
+  if (backupOnly) throw Error('Missing offline backup: ' + file);
   let failure;
   for (const origin of origins) {
     try {
@@ -21,8 +41,7 @@ async function restore(line) {
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const text = await res.text();
-      const hash = createHash('sha256').update(JSON.stringify(JSON.parse(text))).digest('hex');
-      if (hash !== digest) throw new Error('Content checksum mismatch');
+      if (hash(text) !== digest) throw new Error('Content checksum mismatch');
       if (!verifyOnly) {
         mkdirSync(path.dirname(file), { recursive: true });
         writeFileSync(file, text, { flag: 'wx' });
@@ -37,4 +56,4 @@ await Promise.all(Array.from({ length: 4 }, async () => {
   while (missing.length) await restore(missing.pop());
 }));
 console.log('Verified ' + count + ' content files.');
-if (!verifyOnly && !existsSync('public/data/exams/index.json')) await import('./sync-exams.mjs');
+if (!saveBackup && !verifyOnly && !existsSync('public/data/exams/index.json')) await import('./sync-exams.mjs');

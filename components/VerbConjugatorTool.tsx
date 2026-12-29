@@ -93,7 +93,7 @@ export function VerbConjugatorTool({ initialVerb = "書く", className = "" }: P
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm động từ..."
+              aria-label="Tìm động từ" placeholder="Tìm động từ..."
               className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 bg-slate-50/50"
             />
           </div>

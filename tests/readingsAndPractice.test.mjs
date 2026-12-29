@@ -8,7 +8,7 @@ const lib = name => require('../.jlpt-data/context/' + name + '.js');
 const read = path => require('../public/data/' + path + '.json');
 const { getHanViet, getKanjiBreakdown, extractTestedTarget } = lib('hanviet');
 const { fromTango, fromMimikara, spokenReading, readingNote } = lib('vocabulary');
-const { withPractice } = lib('lessonPractice');
+const { withPractice, lessonSlice } = lib('lessonPractice');
 const { makeActivities, acceptsAnswer, normalizeAnswer } = lib('onomatopoeia');
 const { reviewExam, reviewQuestion } = lib('examCorrections');
 const { getEnrichedQuestionVocabulary, HIRAGANA_TO_KANJI_DICT, KANJI_WORDS_DICT } = lib('kanji-dict');
@@ -86,11 +86,33 @@ for (const [course, book] of Object.entries({ tango, mimi, sounds })) {
   });
 }
 
+test('lesson routes preserve all 2530 entries and their activities without loading the whole course', () => {
+  let count = 0;
+  for (const book of [tango,mimi,sounds]) {
+    assert.equal(lessonSlice(book,'missing'),null);
+    for (const {id} of book.sections) {
+      const part = lessonSlice(book,id);
+      assert.deepEqual(part.entries,book.entries.filter(e=>e.sectionId===id));
+      count += part.entries.length;
+      for (const mode of ['quiz','dictation','exercise']) {
+        const expected = makeActivities(book,part.entries,mode);
+        const actual = makeActivities(part,part.entries,mode);
+        const order = rows => rows.map(q=>({...q,options:q.options?.slice().sort()}));
+        assert.deepEqual(order(actual),order(expected),id+' '+mode);
+      }
+    }
+  }
+  assert.equal(count,2530);
+});
+
 test('All grammar topics have distinct options, a unique answer and an explanation', () => {
   for (const module of ['verb-forms','keigo']) {
     const index = read('learning/' + module + '/index');
     const items = reviewGrammar(module, read('learning/quizzes/' + module + '-quizzes'));
     assert.deepEqual(new Set(items.map(q => q.formId || q.topicId)), new Set((index.categories ?? index).map(t => t.id)));
+    for (const topic of index.categories ?? index) {
+      assert.ok(items.filter(q => (q.formId || q.topicId) === topic.id).length >= 2, topic.id);
+    }
     assert.equal(new Set(items.map(q => q.id)).size, items.length);
     for (const q of items) {
       assert.equal(q.options.filter(o => o.id === q.correctOptionId).length, 1, q.id);

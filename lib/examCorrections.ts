@@ -1,3 +1,4 @@
+import { normalizeExam } from './legacyExam';
 import type { ExamDetail, ExamQuestion } from './types';
 import { getHanViet } from './hanviet';
 
@@ -47,6 +48,7 @@ const affixes: Record<string, [string, string, string]> = {
 };
 
 export function reviewQuestion(q: ExamQuestion): ExamQuestion {
+  if (q.editedContent) return q;
   // Reconcile old, manually written annotations with the same contextual
   // dictionary used by the flashcards. Leave plain Vietnamese prose alone.
   const align = (text: string) => text.replace(
@@ -96,6 +98,7 @@ export function reviewQuestion(q: ExamQuestion): ExamQuestion {
 }
 
 export function reviewExam(exam: ExamDetail): ExamDetail {
+  exam = normalizeExam(exam);
   if (exam.status !== 'published') return exam;
   return { ...exam, questions: exam.questions.map(reviewQuestion) };
 }

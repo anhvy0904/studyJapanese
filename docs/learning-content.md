@@ -10,10 +10,16 @@ Dữ liệu học phục vụ trang công khai vẫn có thể đọc từ websi
 
 ## Khôi phục và cập nhật
 
-Giữ bản sao riêng của thư mục dữ liệu. Nếu cả hai website không còn phục vụ dữ liệu, khôi phục từ bản sao cục bộ trước khi build. Có thể dùng biến `JLPT_CONTENT_ORIGIN` cho máy chủ thay thế có cấu trúc `/data/...`. Khi cập nhật học liệu, chuẩn bị nguồn ngoài Git, cập nhật giá trị kiểm tra tương ứng và chạy `node scripts/restore-content.mjs --verify-remote` trước khi triển khai. Không thay đổi số định danh cũ khi chỉnh nghĩa từ.
+Giữ bản sao riêng của thư mục dữ liệu. Chạy `node scripts/restore-content.mjs --backup` để tạo bản sao 37 tệp nguồn đã kiểm tra trong `.jlpt-data/content-backup`. Giữ thêm bản sao thư mục này trên ổ riêng. Khi tải lại, ưu tiên bản sao theo mã kiểm tra, sau đó mới dùng websitereviewjlpt.vercel.app. Đặt `JLPT_CONTENT_BACKUP` để dùng thư mục khác. Chạy `node scripts/restore-content.mjs --offline` để chỉ đọc bản sao. Cờ `--verify-remote` luôn kiểm tra trực tiếp máy chủ. Có thể dùng biến `JLPT_CONTENT_ORIGIN` cho máy chủ thay thế có cấu trúc `/data/...`. Khi cập nhật học liệu, chuẩn bị nguồn ngoài Git, cập nhật giá trị kiểm tra tương ứng và chạy `node scripts/restore-content.mjs --verify-remote` trước khi triển khai. Không thay đổi số định danh cũ khi chỉnh nghĩa từ.
 
 ## Mở khóa
 
 Ba lộ trình dùng chung giao diện và lưu tiến độ theo tài khoản trên trình duyệt. Mỗi bộ bắt đầu từ bài 1. Mở khóa khi hoàn thành toàn bộ trắc nghiệm và đúng ít nhất 80% số từ. Một từ có nhiều câu cần đúng tất cả các câu. Kiểm tra lại các từ sai sẽ cập nhật kết quả sau khi đã làm đủ bài. Một bài đã mở sẽ vẫn mở sau khi kiểm tra lại. Phần trăm khóa học tính theo bài đã đạt, phần trăm bài tính theo số từ đã luyện, phần trăm lượt luyện tính theo số câu hoặc thẻ đã xử lý.
 
 Khóa bài là tính năng hướng dẫn học trên trình duyệt. Nó không giới hạn quyền đọc tệp nội dung trên máy chủ.
+
+## Kế hoạch mở rộng ngoài phạm vi sửa dữ liệu N3
+
+- [ ] N2 · Chọn giáo trình có quyền sử dụng, xây mục lục và bài mẫu, duyệt độc lập trước khi cho chọn lộ trình.
+- [ ] N1 · Xây bộ từ, ngữ pháp, đọc hiểu và kiểm thử lịch ôn theo cấp độ riêng.
+- [ ] Nghe · Chuẩn bị bản thu được phép sử dụng, lời thoại và đáp án đã duyệt. Kiểm tra phát trên thiết bị thật trước khi thay đổi thang điểm.

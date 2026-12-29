@@ -11,7 +11,7 @@ import Link from "next/link";
 import { ExamAttempt, ExamDetail, ExamSurvey } from "@/lib/types";
 import { getAllAttempts, getAllSurveys, deleteAttempt } from "@/lib/storage";
 import { formatTime, formatDate } from "@/lib/utils";
-import { scoreAttempt } from "@/lib/scoring";
+import { canGrade, scoreAttempt } from "@/lib/scoring";
 import { StatsCharts, SectionStatItem } from "@/components/StatsCharts";
 import { Compass, ArrowRight, AlertTriangle, Star, MessageSquare, Trash2 } from "lucide-react";
 
@@ -50,6 +50,7 @@ export default function DashboardPage() {
   // Compute Overall KPIs
   const stats = useMemo(() => {
     let totalQuestionsPracticed = 0;
+    let availableQuestions = 0;
     let totalCorrectAnswers = 0;
     let totalSeconds = 0;
 
@@ -67,6 +68,8 @@ export default function DashboardPage() {
       if (!exam) return;
 
       exam.questions.forEach((q) => {
+        if (!canGrade(q)) return;
+        availableQuestions++;
         const userAns = attempt.answers[q.id];
         if (userAns) {
           totalQuestionsPracticed++;
@@ -97,6 +100,7 @@ export default function DashboardPage() {
       .map(([subtype, errorCount]) => ({ subtype, errorCount }));
 
     return {
+      availableQuestions,
       totalCompleted: completedAttempts.length,
       totalQuestionsPracticed,
       totalCorrectAnswers,
@@ -107,38 +111,14 @@ export default function DashboardPage() {
     };
   }, [completedAttempts, examMap]);
 
-  const jlptReadiness = useMemo(() => {
-    const sec = stats.sectionCounts;
-    const vocabScaled =
-      sec.vocabulary.total > 0 ? Math.round((sec.vocabulary.correct / sec.vocabulary.total) * 30) : 0;
-    const grammarScaled =
-      sec.grammar.total > 0 ? Math.round((sec.grammar.correct / sec.grammar.total) * 30) : 0;
-    const readingScaled =
-      sec.reading.total > 0 ? Math.round((sec.reading.correct / sec.reading.total) * 60) : 0;
-    const langScore = vocabScaled + grammarScaled;
-    const totalScore = langScore + readingScaled;
-
-    const isLangPass = langScore >= 19;
-    const isReadingPass = readingScaled >= 19;
-    const isOverallPass = totalScore >= 67 && isLangPass && isReadingPass;
-
-    return {
-      vocabScaled,
-      grammarScaled,
-      readingScaled,
-      langScore,
-      totalScore,
-      isLangPass,
-      isReadingPass,
-      isOverallPass,
-      hasData: stats.totalQuestionsPracticed > 0,
-    };
-  }, [stats]);
-
+  // Keep performance on individual answers separate from full exam scores.
   // Prepare chart data
   const historyChartData = useMemo(() => {
     return completedAttempts
-      .slice()
+      .filter(a => {
+        const exam = examMap[a.examId];
+        return exam?.status === 'published' && exam.questions.every(canGrade);
+      })
       .reverse()
       .map((att, idx) => {
         const exam = examMap[att.examId];
@@ -220,7 +200,8 @@ export default function DashboardPage() {
 
   const handleDeleteAttempt = (attemptId: string) => {
     if (confirm("Bạn có chắc muốn xóa lịch sử lượt làm này?")) {
-      deleteAttempt(attemptId);
+      if (!deleteAttempt(attemptId)) return window.alert("Chưa xóa được lượt làm. Hãy kiểm tra quyền lưu dữ liệu.");
+      setSurveys(getAllSurveys());
       setAttempts(getAllAttempts());
     }
   };
@@ -246,8 +227,8 @@ export default function DashboardPage() {
             </div>
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
               <span className="text-xs font-semibold text-slate-500">Độ chính xác TB</span>
-              <div className="text-3xl font-extrabold text-indigo-600">{stats.averagePercent}%</div>
-              <p className="text-xs text-slate-400">tỉ lệ trả lời đúng</p>
+              <div className="text-3xl font-extrabold text-indigo-600">{stats.totalQuestionsPracticed ? stats.averagePercent + "%" : "—"}</div>
+              <p className="text-xs text-slate-400">{stats.totalCorrectAnswers}/{stats.totalQuestionsPracticed} câu đã trả lời đúng · đã làm {stats.totalQuestionsPracticed}/{stats.availableQuestions}</p>
             </div>
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
               <span className="text-xs font-semibold text-slate-500">Thời gian làm đề</span>
@@ -256,62 +237,8 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* JLPT Readiness Banner */}
-          {jlptReadiness.hasData && (
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-[#E8F5E9] via-white to-emerald-50/40 border-2 border-[#A5D6A7] shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <Frog pose="read" className="w-16" />
-                  <div>
-                    <h3 className="font-extrabold text-slate-900 text-base">
-                      Ước Tính Năng Lực JLPT N3 Tích Lũy
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      Tính dựa trên toàn bộ các câu hỏi trắc nghiệm đã hoàn thành
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-3xl font-black text-[#1B5E20]">
-                    {jlptReadiness.totalScore}
-                  </span>
-                  <span className="text-xs font-bold text-slate-400">/ 120 điểm</span>
-                  {jlptReadiness.isOverallPass ? (
-                    <span className="ml-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-xs">
-                      Đạt chuẩn JLPT
-                    </span>
-                  ) : (
-                    <span className="ml-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-500 text-white shadow-xs">
-                      Cần rèn luyện thêm
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-emerald-100">
-                <div className="p-3 rounded-xl bg-white/80 border border-[#A5D6A7]/50 text-xs">
-                  <div className="text-slate-500 font-medium">Từ vựng (文字・語彙)</div>
-                  <div className="text-lg font-bold text-slate-900 mt-0.5">
-                    {jlptReadiness.vocabScaled} <span className="text-xs text-slate-400 font-normal">/ 30đ</span>
-                  </div>
-                </div>
-                <div className="p-3 rounded-xl bg-white/80 border border-indigo-200/50 text-xs">
-                  <div className="text-slate-500 font-medium">Ngữ pháp (文法)</div>
-                  <div className="text-lg font-bold text-slate-900 mt-0.5">
-                    {jlptReadiness.grammarScaled} <span className="text-xs text-slate-400 font-normal">/ 30đ</span>
-                  </div>
-                </div>
-                <div className="p-3 rounded-xl bg-white/80 border border-purple-200/50 text-xs">
-                  <div className="text-slate-500 font-medium">Đọc hiểu (読解)</div>
-                  <div className="text-lg font-bold text-slate-900 mt-0.5">
-                    {jlptReadiness.readingScaled} <span className="text-xs text-slate-400 font-normal">/ 60đ</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-          {completedAttempts.length > 0 && (
+          <p className="text-sm text-slate-600">Chỉ tính câu đã duyệt. Điểm mô phỏng từng lượt nằm trong lịch sử bên dưới.</p>
+          {historyChartData.length > 0 && (
             <StatsCharts historyData={historyChartData} sectionData={sectionChartData} />
           )}
 
@@ -449,7 +376,7 @@ export default function DashboardPage() {
                         </span>
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
-                        {res ? (
+                        {res?.hasUnverifiedAnswers ? <span>Chờ duyệt</span> : res ? (
                           <div className="flex items-center gap-1.5">
                             <span className="font-extrabold text-slate-900">
                               {res.jlptScore.totalScaledScore}/{res.jlptScore.maxTotalScore}đ
@@ -469,7 +396,7 @@ export default function DashboardPage() {
                         )}
                       </td>
                       <td className="py-3 px-4 font-semibold text-slate-700">
-                        {res ? `${res.scorePercent}% (${res.correctCount}/${res.totalQuestions})` : `${answeredCount} câu`}
+                        {res?.gradedCount ? `${res.scorePercent}% (${res.correctCount}/${res.gradedCount})` : `${answeredCount} câu`}
                       </td>
                       <td className="py-3 px-4 font-mono">{formatTime(att.elapsedSeconds)}</td>
                       <td className="py-3 px-4 text-right space-x-2">

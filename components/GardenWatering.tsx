@@ -11,20 +11,9 @@ import { Tree, stageNames } from './GardenTree';
 const lastShown = 'jlpt:garden:watered';
 type Reward = { today: string; kind: TreeKind; stage: number; replay: boolean; id: number };
 
-function WateringScene({ kind, stage }: Reward) {
+export function Gardener() {
   return (
-    <svg className="watering-scene" viewBox="0 0 360 154" aria-hidden="true" data-stage={stage}>
-      <circle cx="41" cy="33" r="20" fill="#ffdf82"/>
-      <path fill="#fffef4" d="M6 50q0-10 13-10c2-18 30-18 32 0q14-1 15 10ZM165 32q0-9 11-9c1-18 30-18 30 0q13-1 14 9Z"/>
-      <path fill="#c1e4af" d="M0 101Q60 61 144 96Q250 39 360 94V154H0Z"/>
-      <path fill="#a8d483" d="M0 96Q132 131 248 96Q321 73 360 88V154H0Z"/>
-      <path fill="#d8ed9e" d="M0 114Q119 92 223 112Q289 128 360 108V154H0Z"/>
-      <ellipse cx="101" cy="134" rx="67" ry="10" fill="#a1c66b"/>
-      <path d="M14 131l-4-6m8 6 1-8m313 13 4-7m-10 5-3-7" stroke="#82b455" strokeWidth="3" strokeLinecap="round" />
-      <g transform="translate(196 19) scale(1.16)">
-        <g className="watering-before"><Tree kind={kind} stage={stage - 1} nested /></g>
-        <g className="watering-after"><Tree kind={kind} stage={stage} nested /></g>
-      </g>
+    <>
       <g transform="translate(30 14) scale(.7)">
         <Frog pose="water" />
       </g>
@@ -39,6 +28,25 @@ function WateringScene({ kind, stage }: Reward) {
       <g className="watering-splash" stroke="#3badce" strokeWidth="2.6" strokeLinecap="round" fill="none">
         <path d="M229 132q-1-6-6-7m13 7q2-8 7-9m-12 3v-4"/>
       </g>
+    </>
+  );
+}
+
+function WateringScene({ kind, stage }: Reward) {
+  return (
+    <svg className="watering-scene" viewBox="0 0 360 154" aria-hidden="true" data-stage={stage}>
+      <circle cx="41" cy="33" r="20" fill="#ffdf82"/>
+      <path fill="#fffef4" d="M6 50q0-10 13-10c2-18 30-18 32 0q14-1 15 10ZM165 32q0-9 11-9c1-18 30-18 30 0q13-1 14 9Z"/>
+      <path fill="#c1e4af" d="M0 101Q60 61 144 96Q250 39 360 94V154H0Z"/>
+      <path fill="#a8d483" d="M0 96Q132 131 248 96Q321 73 360 88V154H0Z"/>
+      <path fill="#d8ed9e" d="M0 114Q119 92 223 112Q289 128 360 108V154H0Z"/>
+      <ellipse cx="101" cy="134" rx="67" ry="10" fill="#a1c66b"/>
+      <path d="M14 131l-4-6m8 6 1-8m313 13 4-7m-10 5-3-7" stroke="#82b455" strokeWidth="3" strokeLinecap="round" />
+      <g transform="translate(196 19) scale(1.16)">
+        <g className="watering-before"><Tree kind={kind} stage={stage - 1} nested /></g>
+        <g className="watering-after"><Tree kind={kind} stage={stage} nested /></g>
+      </g>
+      <Gardener />
       {[[213,42],[326,68],[293,19],[208,90]].map(([x,y],i) => (
         <g transform={`translate(${x} ${y})`} key={x}>
           <path className="watering-star" style={{ animationDelay: (3.6 + i * .23) + 's' }}

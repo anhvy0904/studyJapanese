@@ -1,12 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { examDetailSchema } from "@/lib/validation";
 import { verifyAdminRequest } from "@/lib/auth";
-import fs from "fs";
-import path from "path";
-import { exec } from "child_process";
-import { promisify } from "util";
-
-const execAsync = promisify(exec);
+import path from "node:path";
+import { syncExams } from "@/lib/examFiles";
 
 export async function POST(req: NextRequest) {
   try {
@@ -28,30 +24,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Force verified and published checks via Zod
-    const validated = examDetailSchema.parse({
-      ...exam,
-      status: "published",
-      source: {
-        ...exam.source,
-        reviewedByHuman: true,
-      },
-    });
-
-    const examsDir = path.join(process.cwd(), "public", "data", "exams");
-    if (!fs.existsSync(examsDir)) {
-      fs.mkdirSync(examsDir, { recursive: true });
+    const validated = examDetailSchema.parse({ ...exam, status: "published" });
+    if (!validated.source.reviewedByHuman || !validated.source.reviewer?.trim() || !validated.source.answerKeySource?.trim()) {
+      return NextResponse.json({success:false,error:"Cần xác nhận người duyệt và nguồn đáp án."},{status:400});
     }
 
-    const filePath = path.join(examsDir, `${validated.id}.json`);
-    fs.writeFileSync(filePath, JSON.stringify(validated, null, 2), "utf8");
-
-    // Run sync script to rebuild index.json
-    try {
-      await execAsync("node scripts/sync-exams.mjs");
-    } catch (syncErr: any) {
-      console.warn("Cảnh báo khi chạy sync-exams:", syncErr.message);
-    }
+    syncExams(path.join(process.cwd(), "public", "data", "exams"), validated);
 
     return NextResponse.json({
       success: true,

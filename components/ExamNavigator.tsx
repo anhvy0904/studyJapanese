@@ -1,5 +1,6 @@
 "use client";
 
+import { canGrade } from '@/lib/scoring';
 import React from "react";
 import { ExamQuestion } from "@/lib/types";
 import { Flag, CheckCircle, HelpCircle } from "lucide-react";
@@ -54,7 +55,7 @@ export function ExamNavigator({
           const isAnswered = Boolean(answers[q.id]);
           const isFlagged = flaggedQuestionIds.includes(q.id);
           const isChecked = checkedQuestionIds.includes(q.id);
-          const hasVerifiedAnswer = q.correctOptionId !== null && q.correctOptionId !== undefined && q.correctOptionId !== "";
+          const hasVerifiedAnswer = canGrade(q);
           const isCorrect = isChecked && hasVerifiedAnswer && answers[q.id] === q.correctOptionId;
 
           // Color calculation

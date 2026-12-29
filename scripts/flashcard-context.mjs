@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import ts from 'typescript';
 
 fs.mkdirSync('.jlpt-data/context', { recursive: true });
-for (const name of ['hanviet', 'cardGlossary', 'kanji-dict', 'vocabulary', 'examCorrections', 'onomatopoeia', 'lessonPractice', 'grammarPractice']) {
+for (const name of ['hanviet', 'cardGlossary', 'kanji-dict', 'vocabulary', 'legacyExam', 'examCorrections', 'onomatopoeia', 'lessonPractice', 'grammarPractice']) {
   const { outputText } = ts.transpileModule(fs.readFileSync('lib/' + name + '.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   });
@@ -125,8 +125,10 @@ if (index !== sounds.length) throw Error('Unused sound examples');
 for (const file of fs.readdirSync(root + 'exams')) {
   if (!file.endsWith('.json') || file === 'index.json') continue;
   const exam = read('exams/' + file.slice(0, -5));
-  if (exam.status !== 'published') continue;
-  for (const q of reviewExam(exam).questions) for (const v of getEnrichedQuestionVocabulary(q)) register(v.word, v.hiragana);
+  const published = exam.status === 'published';
+  for (const q of reviewExam(exam).questions) for (const v of getEnrichedQuestionVocabulary(q)) {
+    if (published || (!result[v.word] && byWord.has(v.word))) register(v.word, v.hiragana);
+  }
 }
 // Keep contexts available for older cards even when their source option
 // is no longer included in the reviewed set of suggested vocabulary.

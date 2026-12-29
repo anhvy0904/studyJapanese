@@ -208,9 +208,14 @@ body { font-family: 'Nunito Variable', 'Noto Sans JP', sans-serif; font-weight: 
 .seed-picker { background: #fffef9; padding: .25rem .55rem; box-shadow: 0 1px 3px #45652330; }
 .garden-link { margin-left: auto; }
 @container (max-width: 22rem) {
-  .garden-link span { display: none; }
   .garden-info button { font-size: .8rem; }
   .seed-picker { padding-inline: .4rem; }
+}
+@container (max-width: 20rem) {
+  .garden-link span { display: none; }
+}
+@container (max-width: 17.5rem) {
+  .garden-link svg { display: none; }
 }
 .garden-link:hover { text-decoration: underline; }
 .seed-picker:hover { background: #fff7d9; }
@@ -227,12 +232,6 @@ body:has(.garden-dialog[open]) { overflow: hidden; }
 }
 .seed-choice svg { width: min(90%, 5.7rem); margin: auto; }
 .seed-choice[aria-pressed="true"], .seed-choice:hover { border-color: #6ca654; background: #edf8dc; }
-.garden-history {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .8rem .4rem;
-  margin-top: .65rem; padding: .8rem .5rem; text-align: center; border-radius: 1rem;
-  background: #eef7dc; font-size: .82rem;
-}
-.garden-history time { display: block; font-size: .75rem; }
 .calendar [data-shade="0"] { background: #edf1e7; }
 .calendar [data-shade="1"] { background: #c2e595; }
 .calendar [data-shade="2"] { background: #8aca63; }
@@ -458,3 +457,24 @@ body:has(.card-player[open]) { overflow: hidden; }
 .card-player .study-card [data-speaking="true"] {
   background: #fff0ad; border-radius: .5rem; box-shadow: 0 0 0 3px #fff0ad; scroll-margin-block: .75rem;
 }
+
+/* The lesson stays in place while only the exercise pane scrolls. */
+.grammar-dialog {
+  width: min(42rem, calc(100vw - 1.25rem));
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.4rem;
+  color: inherit;
+  background: white;
+  box-shadow: 0 20px 64px #102b2540;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.grammar-dialog > div { max-height: 92dvh; }
+.grammar-dialog::backdrop { background: #112e29a3; }
+html:has(.grammar-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.grammar-dialog #practice { scroll-behavior: auto; }
+.grammar-dialog #practice button { min-height: 44px; }

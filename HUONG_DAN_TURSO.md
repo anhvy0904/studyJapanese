@@ -16,7 +16,7 @@ Sao chép trường URL từ lệnh thứ hai và lưu kết quả lệnh cuối
 
 ## 2. Nối Vercel với Turso
 
-1. Vào [Vercel Dashboard](https://vercel.com/dashboard) và chọn dự án đang phục vụ tên miền của bạn. Kho mã này có hai dự án liên kết là `websitejlpt` và `websitereviewjlpt`. Cấu hình riêng cho từng dự án cần bật tài khoản. Chỉ dùng chung cơ sở dữ liệu nếu cả hai phải dùng cùng danh sách học viên.
+1. Vào [Vercel Dashboard](https://vercel.com/dashboard) và chọn dự án đang phục vụ tên miền của bạn. Dự án đang phục vụ trang này là `websitereviewjlpt`. Cấu hình đúng môi trường Production.
 2. Mở **Settings → Environment Variables**, chọn **Production**, thêm hai mục trong bảng. Khi dùng **Preview**, nên dùng cơ sở dữ liệu thử riêng.
 3. Lưu biến. Vào **Deployments**, chọn bản mới nhất của `main` rồi **Redeploy**. [Vercel áp dụng biến mới cho lần triển khai tiếp theo](https://vercel.com/docs/environment-variables/managing-environment-variables).
 4. Sau khi triển khai thành công, mở `/register` và tạo tài khoản. Ứng dụng tự khởi tạo ba bảng `learners`, `learner_sessions`, `account_limits` khi kết nối lần đầu. Không cần chạy tệp SQL của Supabase.
@@ -39,7 +39,7 @@ Sao chép trường URL từ lệnh thứ hai và lưu kết quả lệnh cuối
 ## Dữ liệu và giới hạn
 
 - Hồ sơ trên máy chủ gồm email, tên, mục tiêu cá nhân và ngày tham gia. Mật khẩu được băm bằng scrypt với salt riêng. Cookie HttpOnly chứa mã phiên ngẫu nhiên, máy chủ lưu bản băm. Phiên có hạn 14 ngày. Đăng xuất thu hồi phiên hiện tại.
-- Bài làm, thẻ, lịch sử, mục tiêu theo ngày và tiến độ từng bài được tách theo ID trong localStorage của mỗi trình duyệt. Chúng chưa đồng bộ giữa thiết bị. Dữ liệu cũ thuộc chế độ khách. Việc tách khóa giúp tránh lẫn dữ liệu trong ứng dụng, người có quyền truy cập bộ nhớ trình duyệt vẫn có thể đọc dữ liệu cục bộ. Trên máy dùng chung, nên dùng hồ sơ trình duyệt riêng.
+- Bài làm, thẻ, lịch sử, mục tiêu theo ngày và tiến độ từng bài được tách theo ID trong localStorage của mỗi trình duyệt. Chúng chỉ chuyển giữa các thiết bị khi bạn chủ động so sánh và chọn bản cần giữ trong Hồ sơ. Bảng `learner_progress` giữ một bản theo tài khoản và phiên bản để chống ghi đè. Có thể sao lưu ra tệp riêng. Dữ liệu cũ thuộc chế độ khách. Việc tách khóa giúp tránh lẫn dữ liệu trong ứng dụng, người có quyền truy cập bộ nhớ trình duyệt vẫn có thể đọc dữ liệu cục bộ. Trên máy dùng chung, nên dùng hồ sơ trình duyệt riêng.
 - Email dùng để đăng nhập. Phiên bản này chưa gửi thư xác minh hoặc khôi phục mật khẩu. Tài khoản học viên không cấp quyền quản trị. Đặt `ADMIN_SECRET` riêng trên Vercel để thay giá trị mẫu của phần quản trị.
 - Trên máy cá nhân, khi bỏ cả hai biến, `npm run dev` dùng SQLite tại `.jlpt-data/accounts.db` đã được loại khỏi Git. Tài khoản thử cục bộ không tự chuyển lên Turso. Muốn chạy thử với Turso, đặt hai biến của cơ sở dữ liệu thử vào `.env.local` rồi khởi động lại.
 - Trên Vercel, thiếu biến sẽ vô hiệu hóa biểu mẫu tài khoản và giữ chế độ khách. Nếu có biến nhưng đăng ký thất bại, kiểm tra URL, quyền token, thời hạn và môi trường vừa triển khai. Nếu thử quá nhiều lần, đợi một phút trước khi thử lại.

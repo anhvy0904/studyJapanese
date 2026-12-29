@@ -2423,6 +2423,27 @@ Dấu 《 》 ghi âm đọc trong ngữ cảnh, chỉ dùng khi phát tiếng N
 - カーブで【電車《でんしゃ》が*ゆれる*】ので気《き》をつけて。 — Cẩn thận vì tàu lắc khi vào cua. — tàu lắc
 - 弟《おとうと》は《わ》【一人《ひとり》で*にやにや*する】ことがある。 — Đôi khi em trai tôi cười tủm tỉm một mình. — cười tủm tỉm một mình
 
+- 信号《しんごう》が変《か》わるまで【あと十《じゅう》*秒*】です。 — Còn mười giây nữa là đèn tín hiệu đổi màu. — còn mười giây
+- 【ケーキの*残り*】は《わ》冷蔵庫《れいぞうこ》に入《い》れた。 — Tôi đã cất phần bánh còn lại vào tủ lạnh. — phần bánh còn lại
+- グラフで【人口《じんこう》の*増減*】を調《しら》べた。 — Tôi dùng biểu đồ để tìm hiểu biến động dân số. — sự tăng giảm dân số
+- 旅先《たびさき》では《わ》【母《はは》の料理《りょうり》が*恋しい*】。 — Khi đi xa, tôi nhớ những món mẹ nấu. — nhớ món ăn mẹ nấu
+- 毎晩《まいばん》、【翌日《よくじつ》の授業《じゅぎょう》の*予習*をする】。 — Tối nào tôi cũng chuẩn bị bài trước cho buổi học hôm sau. — chuẩn bị trước bài học ngày mai
+- 展示室《てんじしつ》に【*高価*な時計《とけい》】が並《なら》んでいる。 — Trong phòng trưng bày có một dãy đồng hồ đắt tiền. — đồng hồ đắt tiền
+- 来年《らいねん》は《わ》【マラソンに*チャレンジ*したい】。 — Năm sau tôi muốn thử sức chạy marathon. — muốn thử sức với marathon
+- 祖父《そふ》は《わ》【この*土地*の歴史《れきし》】に詳《くわ》しい。 — Ông tôi biết rõ lịch sử vùng đất này. — lịch sử vùng đất này
+- 【*このあいだ*借《か》りた本《ほん》】を返《かえ》しに来《き》ました。 — Tôi đến trả cuốn sách mượn hôm nọ. — cuốn sách mượn hôm nọ
+- 彼女《かのじょ》には《わ》【最後《さいご》まで続《つづ》ける強《つよ》い*意志*】がある。 — Cô ấy có ý chí mạnh mẽ để theo đuổi đến cùng. — ý chí kiên trì đến cùng
+- 皆《みな》さん、【今日《きょう》も*おつかれさま*でした】。 — Mọi người hôm nay cũng đã vất vả rồi. — lời cảm ơn sau một ngày làm việc
+- 展示品《てんじひん》に【手《て》で*触れる*】ことは《わ》できません。 — Không được dùng tay chạm vào hiện vật trưng bày. — chạm bằng tay
+- 【全員《ぜんいん》が*納得する*】まで話《はな》し合《あ》った。 — Chúng tôi thảo luận cho đến khi mọi người đều thấy thỏa đáng. — mọi người đều thấy thỏa đáng
+- 通学用《つうがくよう》に【*中古*の自転車《じてんしゃ》】を買《か》った。 — Tôi mua một chiếc xe đạp cũ để đi học. — xe đạp đã qua sử dụng
+- 【布《ぬの》の*見本*】を三枚《さんまい》送《おく》ってください。 — Vui lòng gửi cho tôi ba mẫu vải. — mẫu vải
+- 北海道《ほっかいどう》の【冬《ふゆ》は《わ》寒《さむ》さが*厳しい*】。 — Mùa đông ở Hokkaido rất khắc nghiệt. — mùa đông lạnh khắc nghiệt
+- 【司会《しかい》を*引き受けて*】くれてありがとう。 — Cảm ơn bạn đã nhận dẫn chương trình. — nhận làm người dẫn chương trình
+- もう遅《おそ》いので、【*そろそろ*帰《かえ》りましょう】。 — Muộn rồi, mình về thôi. — cũng đến lúc về rồi
+- 駅前《えきまえ》の【*古い*映画館《えいがかん》】が閉館《へいかん》した。 — Rạp chiếu phim lâu đời trước ga đã đóng cửa. — rạp chiếu phim lâu đời
+- 友達《ともだち》と【*楽しい*時間《じかん》を過《す》ごした】。 — Tôi đã có khoảng thời gian vui vẻ bên bạn bè. — trải qua khoảng thời gian vui vẻ
+
 ## Âm thanh và sắc thái
 
 - 朝《あさ》から【頭《あたま》が*がんがん*する】。 — Từ sáng tôi đã đau đầu như búa bổ. — đầu đau như búa bổ

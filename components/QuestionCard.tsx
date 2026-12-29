@@ -1,5 +1,6 @@
 "use client";
 
+import { canGrade } from '@/lib/scoring';
 import React, { useEffect, useCallback, useState } from "react";
 import { ExamQuestion } from "@/lib/types";
 import { Flag, Star, Check, ArrowRight, ArrowLeft, CheckCircle2, Image as ImageIcon, AlertTriangle } from "lucide-react";
@@ -92,7 +93,7 @@ export function QuestionCard({
 
   const hasQuestionText = Boolean(question.questionText && question.questionText.trim().length > 0);
   const hasQuestionImage = Boolean(question.questionImagePath && question.questionImagePath.trim().length > 0);
-  const hasVerifiedAnswer = question.correctOptionId !== null && question.correctOptionId !== undefined && question.correctOptionId !== "";
+  const hasVerifiedAnswer = canGrade(question);
 
   // Reset toggle when question changes
   useEffect(() => {

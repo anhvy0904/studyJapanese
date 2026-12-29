@@ -22,6 +22,7 @@ import {
 } from "@/lib/learningStorage";
 
 export interface LearningQuizItem {
+  editedContent?: boolean;
   id: string;
   formId?: string;
   topicId?: string;

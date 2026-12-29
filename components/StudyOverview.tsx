@@ -1,4 +1,5 @@
 'use client';
+import { canGrade } from '@/lib/scoring';
 import { reviewExam } from '@/lib/examCorrections';
 import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
@@ -52,6 +53,7 @@ export default function StudyOverview({
   const level = studyLevel(data);
   const suggestion = studySuggestion(data, catalog);
   const included = (id: string) => variant !== 'home' || matchesLevel(id, level);
+  const [reviewable, setReviewable] = useState(new Set<string>());
   const [legacyReviews, setLegacyReviews] = useState<StudyItem[]>([]);
   const [examSessions, setExamSessions] = useState<StudySession[]>([]);
   const [cardIds, setCardIds] = useState<string[]>([]);
@@ -186,7 +188,7 @@ export default function StudyOverview({
           if (!exam) continue;
           for (const q of exam.questions) {
             const key = 'exam:' + attempt.examId + ':' + q.id;
-            if (seen.has(key) || !attempt.answers[q.id]) continue;
+            if (!canGrade(q) || seen.has(key) || !attempt.answers[q.id]) continue;
             seen.add(key);
             if (attempt.answers[q.id] !== q.correctOptionId)
               old.push({
@@ -202,6 +204,7 @@ export default function StudyOverview({
               });
           }
         }
+        if (!cancelled) setReviewable(seen);
       } catch {
         /* Legacy source is optional; never modify unreadable originals. */
       }
@@ -222,7 +225,8 @@ export default function StudyOverview({
     ...examSessions.filter((s) => !data.sessions[s.id]),
   ].filter(s => included(s.id) && canResume(data, catalog, s.id)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const active = sessions[0];
-  const items = Object.values(data.items);
+  // Ignore old mistakes without a graded answer or a surviving attempt.
+  const items = Object.values(data.items).filter(i => !i.id.startsWith('exam:') || reviewable.has(i.id));
   const reviews = reviewItems(legacyReviews, items)
     .filter((i) => included(i.id) && canResume(data, catalog, i.lessonId) && needsReview(i) && (!i.id.startsWith('card:') || cardIds.includes(i.id)))
     .sort(
