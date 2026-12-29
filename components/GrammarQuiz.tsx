@@ -172,7 +172,7 @@ function Practice({id,title,questions,single,mixed,onFull,onDismiss}:Props&{sing
       <p>{ja} · {vi}</p><p>{q.usage}</p>
       {!typed&&<details><summary className="cursor-pointer py-2">Giải thích từng lựa chọn</summary>
         {q.options.map(o=><p className="mb-3" key={o.text}><b>{o.text}</b> · {o.reason}</p>)}</details>}
-      <a className="underline" href={pointUrl(q.unit,q.point)}>Xem lại mẫu {q.pattern}</a>
+      <a className="underline" onClick={onDismiss} href={pointUrl(q.unit,q.point)}>Xem lại mẫu {q.pattern}</a>
     </div>}
     <div className="flex flex-wrap gap-2">
       {!mark&&<button className="study-primary disabled:opacity-50" disabled={!s.value.trim()||!!q.order&&!arranged} onClick={submit}>Kiểm tra</button>}
