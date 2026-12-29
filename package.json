@@ -17,6 +17,7 @@
     "test:ui": "node scripts/check-learning-ui.cjs",
     "test:grammar": "node scripts/check-grammar-ui.cjs",
     "verify": "npm test && npm run build && npm run audit && npm run test:ui && npm run test:grammar",
+    "verify:release": "npm run audit:remote && node scripts/check-release-data.mjs && node scripts/check-release-pages.cjs && node scripts/check-learning-ui.cjs --production && node scripts/check-grammar-ui.cjs --production && node scripts/check-grammar-release.cjs",
     "exams:sync": "node scripts/sync-exams.mjs"
   },
   "dependencies": {

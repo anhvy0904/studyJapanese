@@ -19,7 +19,7 @@ Sao chép trường URL từ lệnh thứ hai và lưu kết quả lệnh cuối
 1. Vào [Vercel Dashboard](https://vercel.com/dashboard) và chọn dự án đang phục vụ tên miền của bạn. Dự án đang phục vụ trang này là `websitereviewjlpt`. Cấu hình đúng môi trường Production.
 2. Mở **Settings → Environment Variables**, chọn **Production**, thêm hai mục trong bảng. Khi dùng **Preview**, nên dùng cơ sở dữ liệu thử riêng.
 3. Lưu biến. Vào **Deployments**, chọn bản mới nhất của `main` rồi **Redeploy**. [Vercel áp dụng biến mới cho lần triển khai tiếp theo](https://vercel.com/docs/environment-variables/managing-environment-variables).
-4. Sau khi triển khai thành công, mở `/register` và tạo tài khoản. Ứng dụng tự khởi tạo ba bảng `learners`, `learner_sessions`, `account_limits` khi kết nối lần đầu. Không cần chạy tệp SQL của Supabase.
+4. Sau khi triển khai thành công, mở `/register` và tạo tài khoản. Ứng dụng tự khởi tạo bốn bảng `learners`, `learner_sessions`, `learner_progress`, `account_limits` khi kết nối lần đầu. Không cần chạy tệp SQL của Supabase.
 
 | Tên biến | Giá trị |
 | --- | --- |
@@ -27,6 +27,10 @@ Sao chép trường URL từ lệnh thứ hai và lưu kết quả lệnh cuối
 | `TURSO_AUTH_TOKEN` | Token của chính cơ sở dữ liệu đó |
 
 Để cả hai biến ở phía máy chủ. Không thêm tiền tố `NEXT_PUBLIC_`, không ghi token vào Git, không gửi token trong tin nhắn. Nếu thay token, cập nhật các môi trường dùng nó và triển khai lại trước khi thu hồi token cũ.
+
+### Gia hạn kết nối Production
+
+Cấp token đọc ghi có thời hạn cho đúng database của dự án. Trước khi hết hạn, tạo token mới rồi cập nhật `TURSO_AUTH_TOKEN` trong Environment Variables của dự án Vercel, loại Secret, môi trường Production. Phát hành lại và thử đăng nhập, lưu và tải tiến độ. Tránh thao tác hủy toàn bộ token vì có thể vô hiệu hóa cả token mới. Không đưa token vào nhật ký, ảnh chụp, mã nguồn hoặc bản sao tiến độ.
 
 ## 3. Kiểm tra bằng hai tài khoản
 
