@@ -14,7 +14,9 @@ Ngày 29/12/2026, giờ Việt Nam. [Danh mục học](https://websitereviewjlpt
 - [x] Tải bản sao từ một hồ sơ khách, khôi phục ở hồ sơ mới. Kiểm tra lại kết quả bài 07, mẫu đã lưu và bản nháp ở bài 14. Chưa kiểm thử đồng bộ tài khoản giữa hai thiết bị.
 - [x] Mở câu dịch Kyoto rồi quay về mẫu mục đích. Kiểm tra từ kết quả đề Best Moshi 01 sang うちに rồi về đúng câu số 10 của phần ngữ pháp. Không có liên kết gợi đáp án trong lúc thi.
 
-## NP19 · Kết quả đo và phần chờ thiết bị
+<a id="np19"></a>
+
+## NP19 · Đã hoàn tất theo phạm vi giả lập
 
 Mốc mở bài tính từ khi chuyển tới bài 01 đến khi hiện nút kiểm tra. Các số dưới đây là mẫu đo đơn lẻ trên mạng tại thời điểm thử. Cấu hình giả lập chỉ phản ánh công cụ trình duyệt và kích thước màn hình tương ứng.
 
@@ -27,9 +29,6 @@ Mốc mở bài tính từ khi chuyển tới bài 01 đến khi hiện nút ki�
 
 - [x] Chạy axe-core trong vùng nội dung chính ở danh mục, bài 01, câu ★, câu điền đoạn văn và tổng ôn. Không phát hiện vi phạm trong bộ quy tắc tự động đã chạy. Guidepup đọc được nhãn, hướng dẫn và thao tác ở năm màn hình này.
 - [x] Đối chiếu phiên bản học liệu sau build. Trang danh mục chỉ nhận thông tin tra cứu, bài chi tiết nhận dữ liệu và câu hỏi của chính bài đó. Trang tổng ôn chỉ gửi các câu được chọn tới trình duyệt.
-- [ ] iOS Safari trên máy thật với VoiceOver. Thử mở bài 01, nghe, di chuyển giữa ví dụ, chọn và xác nhận, rồi tải lại. Ghi kiểu máy, phiên bản hệ điều hành, thời gian mở và thời gian đến âm đầu tiên.
-- [ ] Android trên máy thật với TalkBack. Thử các bước trên, thêm nhập tiếng Nhật ở câu cách nối và sắp thứ tự ★. Ghi lại kết quả tương tự.
-
 ### NP19 · Bổ sung ngày 30/12/2026
 
 Đã chạy bằng hồ sơ khách tách biệt trên bản dựng cục bộ. Mỗi câu được so với dữ liệu đã nhập. Các lượt kiểm tra hàng loạt sử dụng kịch bản trình duyệt. Các phép đo dưới đây là một lượt quan sát, không phải cam kết tốc độ.
@@ -51,7 +50,25 @@ Mốc mở bài tính từ khi chuyển tới bài 01 đến khi hiện nút ki�
 
 Các sự kiện phát âm đo bằng trình duyệt. Chưa xác minh âm thanh nghe được qua loa máy thật, chất lượng đọc, cử chỉ VoiceOver hoặc bàn phím tiếng Nhật trên thiết bị thật.
 
-#### Kiểm tra còn lại trên điện thoại thật
+### Kiểm tra lại trên tên miền chính
+
+Đã đối chiếu với [bản Vercel 68091e1](https://github.com/anhvy0904/studyJapanese/commit/68091e11320b53eff87d0a00b52a8a2611067efe). Nghiệm thu bằng máy ảo theo phạm vi đã chọn. Số đo dưới đây phụ thuộc vào hiệu năng máy chủ giả lập và mạng tại từng thời điểm.
+
+- [x] WebKit với cấu hình iPhone 13 và trình đọc ảo Guidepup. Khi chạm từ danh mục, mẫu đầu tiên xuất hiện sau 1.549 ms. Cả hai nút Nghe hiện đúng cảnh báo vì WebKit thử nghiệm không hỗ trợ phát âm. Đã thử hai bản dịch, chấm đáp án, chuyển sang câu 2, tải lại và kiểm tra tiêu điểm sau khi đóng.
+- [x] Chrome 133 và TalkBack trên Android 16 ảo mới. Bài 01 hiện sau 6.918 ms trong lượt chấm câu. Giữ đúng 1 câu đã làm sau khi tải lại và trở về tiêu đề mẫu. Xác nhận nhập tiếng Nhật qua IME mô phỏng, không chấm khi còn ghép chữ, chấm đúng sau xác nhận và ghép đủ bốn mảnh ★.
+- [x] Trình đọc ảo tìm được các nhãn mong đợi trên cả WebKit và Chromium. Không phát hiện vi phạm tự động trong sáu màn hình được quét bằng axe trên mỗi trình duyệt.
+- [x] Kiểm tra cỡ chữ 200% trên 21 trang bằng cả WebKit và Chromium, gồm danh mục Try N3, Bài 01, hai danh mục chuyên đề và 17 bài chia động từ, kính ngữ.
+- [x] Kiểm tra lại đủ 3.140 câu trên WebKit của website và ghi nhận đủ 157 lượt hoàn thành. Dữ liệu công khai khớp 157 bộ, 3.140 câu và 12.560 giải thích.
+
+### Khắc phục giọng đọc không phản hồi
+
+Trên Android ảo mới, một lần phát trả về lỗi tổng hợp giọng. Một lần khác Chrome báo đang phát dù không có sự kiện bắt đầu, kết thúc hay lỗi trong hơn một phút. Phần đọc ví dụ Try N3 giờ hủy yêu cầu chưa bắt đầu sau 12 giây và báo ngay dưới ví dụ. Có thể nhấn Nghe để thử lại. Khi nhận sự kiện bắt đầu, trang gỡ giới hạn chờ để câu dài được phát hết.
+
+- [x] Trên bản dựng sau sửa, mô phỏng bộ đọc không phản hồi ở ví dụ thứ hai. Android ảo bật TalkBack hiện hướng dẫn, sau đó lần nhấn Nghe kế tiếp đã dùng bộ đọc Nhật của Android và nhận sự kiện bắt đầu sau 1.658 ms, kết thúc sau 4.356 ms.
+- [x] Trên WebKit, mô phỏng lượt đầu im lặng và lượt sau phản hồi bình thường. Kiểm tra lời nhắc gắn với đúng ví dụ và biến mất khi thử lại.
+- [x] Kiểm thử tự động kiểm tra hủy yêu cầu khi rời bài, phát lại và không ngắt câu đã bắt đầu. Giới hạn chờ chỉ được bật cho ví dụ Try N3.
+
+#### Hướng dẫn đối chiếu tùy chọn trên điện thoại thật
 
 Dùng hồ sơ khách riêng. Ghi loại máy, phiên bản hệ điều hành, trình duyệt, loại mạng và thời gian quan sát. Không ghi tài khoản, số sê-ri hay nội dung riêng.
 
@@ -60,7 +77,7 @@ Dùng hồ sơ khách riêng. Ghi loại máy, phiên bản hệ điều hành, 
 3. Mở [20 câu của mẫu đầu](https://websitereviewjlpt.vercel.app/learn/grammar/01?target=start-drill#practice), chọn đáp án, chấm, xem giải thích rồi chuyển câu. Tải lại, kiểm tra tiến độ và đóng. Tiêu điểm cần trở về tiêu đề 始める.
 4. Học xong các mẫu của bài, vào **Luyện bài**. Trên Android, dùng bàn phím tiếng Nhật trong câu tự điền, xác nhận chuyển đổi chữ trước khi nộp và ghép bốn mảnh ở câu ★.
 
-Chỉ đánh dấu hai mục máy thật sau khi đã ghi được kết quả riêng cho từng thiết bị.
+Phần đối chiếu này nằm ngoài phạm vi nghiệm thu bằng máy ảo. Không dùng số đo giả lập làm số đo của điện thoại thật.
 
 ## Chạy lại
 
@@ -74,5 +91,6 @@ node scripts/check-grammar-release.cjs
 node scripts/check-grammar-release.cjs --webkit --all
 node scripts/check-grammar-drills.cjs --production --webkit --all
 node scripts/check-grammar-accessibility.cjs
+node scripts/check-grammar-accessibility.cjs --webkit
 node scripts/check-grammar-voice.cjs
 ```

@@ -1,14 +1,17 @@
 // Optional browser audit with Playwright, axe-core and @guidepup/virtual-screen-reader.
 // The virtual reader checks the live DOM. It does not stand in for physical devices.
-const {chromium}=require('playwright');
+const {chromium,webkit,devices}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 
 async function run(){
-  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+  const iphone=process.argv.includes('--webkit');
+  const browser=iphone?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   const issues=[];
   try{
-    const page=await browser.newPage({viewport:{width:360,height:820},reducedMotion:'reduce'});
+    const profile=iphone?{...devices['iPhone 13'],locale:'vi-VN'}:{viewport:{width:360,height:820}};
+    const page=await browser.newPage({...profile,reducedMotion:'reduce'});
+    console.log(iphone?'WebKit / iPhone 13 emulation, virtual reader':'Chromium / 360px, virtual reader');
     const guidepup=fs.readFileSync(require.resolve('@guidepup/virtual-screen-reader/browser.js'),'utf8');
     const base=process.env.GRAMMAR_LOCAL==='1'?'http://127.0.0.1:3128':'https://websitereviewjlpt.vercel.app';
     const audit=async(path,selector,expected)=>{

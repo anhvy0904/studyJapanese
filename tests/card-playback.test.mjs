@@ -205,3 +205,40 @@ test('scroll frames include controls when possible and leave room for the exam h
   revealActivity(element, 60);
   assert.equal(window.top, 564);
 });
+
+test('mobile startup timeout releases a silent engine, allows retry and leaves started speech alone', async () => {
+  let timeout, spoken, cancelled = 0;
+  class Utterance {}
+  const { speakJapanese } = load('../lib/cardPlayback.ts', {
+    setTimeout(fn, ms) { assert.equal(ms, 12000); timeout = fn; return 1; },
+    clearTimeout() { timeout = undefined; },
+    SpeechSynthesisUtterance: Utterance,
+    window: { SpeechSynthesisUtterance: Utterance, speechSynthesis: {
+      getVoices: () => [{ lang: 'ja_JP' }],
+      speak(voice) { spoken = voice; },
+      cancel() { cancelled++; },
+    } },
+  });
+  const play = signal => speakJapanese('春が来た。', signal, 1, 12000);
+  const first = new AbortController();
+  const hung = play(first.signal);
+  const previous = spoken;
+  timeout();
+  await assert.rejects(hung, /Nhấn Nghe để thử lại/);
+  assert.equal(cancelled, 1);
+  assert.equal(previous.onend, null);
+  assert.equal(previous.onstart, null);
+  const retry = play(new AbortController().signal);
+  first.abort();
+  spoken.onstart();
+  assert.equal(timeout, undefined);
+  spoken.onend();
+  await retry;
+  assert.equal(cancelled, 1);
+  const last = new AbortController();
+  const pending = play(last.signal);
+  last.abort();
+  await assert.rejects(pending, { name: 'AbortError' });
+  assert.equal(timeout, undefined);
+  assert.equal(cancelled, 2);
+});

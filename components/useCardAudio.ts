@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { speakJapanese } from '@/lib/cardPlayback';
 import { spokenReading } from '@/lib/vocabulary';
 
-export function useCardAudio() {
+export function useCardAudio(startTimeoutMs = 0) {
   const active = useRef<AbortController | null>(null);
   const [error, setError] = useState('');
   const stop = useCallback(() => {
@@ -15,10 +15,10 @@ export function useCardAudio() {
     stop();
     const controller = new AbortController();
     active.current = controller;
-    void speakJapanese(spokenReading(text) || text, controller.signal, speed).catch(err => {
+    void speakJapanese(spokenReading(text) || text, controller.signal, speed, startTimeoutMs).catch(err => {
       if (!controller.signal.aborted) setError(err.message || 'Chưa phát được giọng Nhật.');
     });
-  }, [stop]);
+  }, [stop, startTimeoutMs]);
   useEffect(() => {
     const onHide = () => { if (document.hidden) stop(); };
     document.addEventListener('visibilitychange', onHide);
