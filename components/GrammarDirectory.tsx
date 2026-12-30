@@ -47,7 +47,7 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
   if(!ready)return <p className="study-page" role="status">Đang đọc tiến độ…</p>;
 
   return <div className="study-page space-y-5">
-    <Link className="study-back" href="/learn">← Học bài</Link>
+    <Link className="study-back" prefetch={false} href="/learn">← Học bài</Link>
     <header className="space-y-2">
       <p className="text-sm font-bold text-emerald-700">文法 · JLPT N3</p>
       <h1>Ngữ pháp Try N3</h1>
