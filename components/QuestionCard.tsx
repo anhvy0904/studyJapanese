@@ -173,10 +173,10 @@ export function QuestionCard({
       <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         {/* Meta Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold text-slate-900 text-lg">
               Câu {questionIndex + 1}
-              <span className="text-slate-400 font-normal text-sm"> / {totalQuestions}</span>
+              <span className="text-slate-600 font-normal text-sm"> / {totalQuestions}</span>
             </span>
 
             <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${secInfo.color}`}>
@@ -200,7 +200,7 @@ export function QuestionCard({
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {/* Difficulty stars */}
             <div className="flex items-center gap-0.5 text-amber-400" title={`Độ khó: ${question.difficulty}/5`}>
               {Array.from({ length: 5 }).map((_, i) => (
@@ -223,7 +223,7 @@ export function QuestionCard({
               }`}
               title="Phím tắt: F"
             >
-              <Flag className={`w-3.5 h-3.5 ${isFlagged ? "fill-amber-500 text-amber-500" : "text-slate-400"}`} />
+              <Flag className={`w-3.5 h-3.5 ${isFlagged ? "fill-amber-500 text-amber-500" : "text-slate-600"}`} />
               <span>{isFlagged ? "Đã ghim" : "Ghim câu"}</span>
             </button>
           </div>
@@ -278,7 +278,7 @@ export function QuestionCard({
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-sm">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-sm">
               (Chưa có nội dung văn bản hoặc ảnh câu hỏi)
             </div>
           )}
@@ -329,8 +329,8 @@ export function QuestionCard({
                   optionStyle = "border-rose-400 bg-rose-50 text-rose-950 ring-1 ring-rose-400";
                   badgeStyle = "bg-rose-500 text-white border-rose-500";
                 } else {
-                  optionStyle = "border-slate-200 opacity-60 bg-white text-slate-500";
-                  badgeStyle = "bg-slate-100 text-slate-400 border-slate-200";
+                  optionStyle = "border-slate-200 opacity-60 bg-white text-slate-600";
+                  badgeStyle = "bg-slate-100 text-slate-600 border-slate-200";
                 }
               } else {
                 // Draft with unverified answer: DO NOT SCORE OR REVEAL
@@ -339,7 +339,7 @@ export function QuestionCard({
                   badgeStyle = "bg-amber-600 text-white border-amber-600";
                 } else {
                   optionStyle = "border-slate-200 opacity-80 bg-white text-slate-600";
-                  badgeStyle = "bg-slate-100 text-slate-400 border-slate-200";
+                  badgeStyle = "bg-slate-100 text-slate-600 border-slate-200";
                 }
               }
             }
@@ -387,7 +387,7 @@ export function QuestionCard({
         )}
 
         {/* Bottom Actions Bar */}
-        <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-100 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <button
             onClick={onPrev}
             disabled={questionIndex === 0}
@@ -398,7 +398,7 @@ export function QuestionCard({
             <span className="inline sm:hidden">Trước</span>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Next Button or Submit Button */}
             {mode === "exam" && isLastQuestion ? (
               <button

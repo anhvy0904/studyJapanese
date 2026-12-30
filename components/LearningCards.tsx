@@ -64,7 +64,7 @@ export function LearningCards({
   const other = discovery.filter(c => c.id !== 'patterns');
   function cards(courses: Catalog) {
     return (
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {courses.map((c) => {
           const count = c.id==='patterns' ? path.done : Math.min(history[c.id] || 0, c.total);
           const session = sessions.find((s) =>

@@ -66,7 +66,7 @@ export default function VerbFormsHubPage() {
                   </span>
 
                   {isCompleted && (
-                    <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                    <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>Đã học</span>
                     </span>
@@ -78,7 +78,7 @@ export default function VerbFormsHubPage() {
                   <div className="text-3xl font-extrabold text-[#3a86ff] font-japanese tracking-wide group-hover:scale-105 transition-transform">
                     {card.titleJa}
                   </div>
-                  <div className="text-xs font-semibold text-slate-400 font-japanese">
+                  <div className="text-xs font-semibold text-slate-600 font-japanese">
                     {card.reading}
                   </div>
                   <h3 className="text-base font-extrabold text-slate-900 pt-1">
@@ -88,16 +88,16 @@ export default function VerbFormsHubPage() {
 
                 {/* Subtitle & Formula hint */}
                 <div className="space-y-2 border-t border-slate-100 pt-3 text-center">
-                  <p className="text-xs text-slate-500 leading-snug line-clamp-2">
+                  <p className="text-xs text-slate-600 leading-snug line-clamp-2">
                     {card.subtitle}
                   </p>
-                  <span className="inline-block text-[11px] font-bold text-emerald-600 bg-emerald-50/80 px-2.5 py-0.5 rounded-full">
+                  <span className="inline-block text-[11px] font-bold text-emerald-800 bg-emerald-50/80 px-2.5 py-0.5 rounded-full">
                     Dấu hiệu: {card.groupIllustration}
                   </span>
                 </div>
 
                 {/* Hover CTA */}
-                <div className="pt-2 flex items-center justify-center text-xs font-bold text-emerald-600 group-hover:text-emerald-800 transition-colors gap-1">
+                <div className="pt-2 flex items-center justify-center text-xs font-bold text-emerald-800 group-hover:text-emerald-800 transition-colors gap-1">
                   <span>Học chi tiết thể này</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -116,7 +116,7 @@ export default function VerbFormsHubPage() {
               <h2 className="text-2xl font-extrabold text-slate-900">
                 Thực Hành Trắc Nghiệm Chia Động Từ
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Luyện tập phân biệt các thể, ngoại lệ và bẫy chia động từ thường gặp trong đề thi JLPT N3.
               </p>
             </div>

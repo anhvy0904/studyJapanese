@@ -71,7 +71,7 @@ function SentenceCard({ index, lesson, direction, furigana, work, update, onStar
     }
   }
   return <article id={`sentence-${index}`} className="activity-surface rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby={`sentence-title-${index}`}>
-    <div className="flex items-center justify-between gap-4"><h3 id={`sentence-title-${index}`} className="font-bold text-emerald-900">Câu {index + 1} <span className="font-normal text-slate-500">/ {lesson.sentences.length}</span></h3><span className="text-sm font-semibold text-emerald-800">{work.grade ? `${gradeTotal(work.grade)}/10 điểm` : work.revealed ? "Đã xem mẫu · Chưa chấm" : "Chưa chấm"}</span></div>
+    <div className="flex items-center justify-between gap-4"><h3 id={`sentence-title-${index}`} className="font-bold text-emerald-900">Câu {index + 1} <span className="font-normal text-slate-600">/ {lesson.sentences.length}</span></h3><span className="text-sm font-semibold text-emerald-800">{work.grade ? `${gradeTotal(work.grade)}/10 điểm` : work.revealed ? "Đã xem mẫu · Chưa chấm" : "Chưa chấm"}</span></div>
     <div lang={toJapanese ? "vi" : "ja"} className={`mt-2 rounded-xl bg-emerald-50 p-3 text-lg leading-relaxed text-slate-800 ${toJapanese ? "" : "font-japanese"}`}>
       {toJapanese ? lesson.translation[index] : <JapaneseSentence text={lesson.sentences[index]} furigana={furigana} />}
     </div>
@@ -83,7 +83,7 @@ function SentenceCard({ index, lesson, direction, furigana, work, update, onStar
     <div className="mt-3 flex flex-wrap items-center gap-3">
       <button className={primaryButton} disabled={!ready || busy || !work.answer.trim()} onClick={grade}>{busy ? "Đang chấm…" : work.grade ? "Chấm lại câu này" : "Chấm câu này"}</button>
       <button className={button} disabled={!ready || busy} aria-expanded={!!work.revealed} aria-controls={`sentence-result-${index}`} onClick={() => { onPause(); update({ ...work, revealed: !work.revealed }); }}>{work.revealed ? "Ẩn đối chiếu" : "So sánh với đáp án"}</button>
-      <span className="text-sm text-slate-500">{work.answer.length}/1.500 ký tự</span>
+      <span className="text-sm text-slate-600">{work.answer.length}/1.500 ký tự</span>
     </div>
     {error && <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p>}
     <div id={`sentence-result-${index}`} hidden={!work.revealed} className="mt-5 space-y-4 border-t border-slate-200 pt-5">
@@ -218,7 +218,7 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
       <summary className="cursor-pointer text-lg font-bold text-emerald-950">Ghi chú cách ngắt câu & chọn từ của bài</summary>
       <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-slate-700">{lesson.explanations.map((explanation) => <li key={explanation}>{explanation}</li>)}</ul>
     </details>
-    <div className="flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-slate-500">{hasNext ? "Đổi bài vẫn giữ bản nháp và thời gian của bài hiện tại." : "Chủ đề này có một bài. Chọn “Tất cả” để luyện thêm."}</p><button className={primaryButton} disabled={!hasNext} onClick={() => { pause(); next(); }}>Bài tiếp theo</button></div>
+    <div className="flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-slate-600">{hasNext ? "Đổi bài vẫn giữ bản nháp và thời gian của bài hiện tại." : "Chủ đề này có một bài. Chọn “Tất cả” để luyện thêm."}</p><button className={primaryButton} disabled={!hasNext} onClick={() => { pause(); next(); }}>Bài tiếp theo</button></div>
   </>;
 }
 
@@ -265,7 +265,7 @@ export default function TranslationPractice() {
       <button className={direction === "vi-ja" ? primaryButton : button} aria-pressed={direction === "vi-ja"} onClick={() => { setDirection("vi-ja"); showSentence(0); }}>Việt → Nhật</button>
       <button className={direction === "ja-vi" ? primaryButton : button} aria-pressed={direction === "ja-vi"} onClick={() => { setDirection("ja-vi"); showSentence(0); }}>Nhật → Việt</button>
     </div>
-    <section className="grid sm:grid-cols-2 gap-2" aria-label="Chọn bài học">
+    <section className="mobile-selects grid grid-cols-1 sm:grid-cols-2 gap-2" aria-label="Chọn bài học">
       <select className="study-select" aria-label="Chủ đề" value={topic} onChange={e=>{
         setTopic(e.target.value);
         showSentence(0);
@@ -275,7 +275,7 @@ export default function TranslationPractice() {
         {filtered.map((l,i)=><option value={l.id} key={l.id}>{i+1}. {l.title}</option>)}
       </select>
     </section>
-    <div className="flex gap-5 text-sm">
+    <div className="flex flex-wrap gap-4 text-sm">
       <button className="study-back" aria-pressed={furigana} onClick={()=>setFurigana(!furigana)}>{furigana?"Tắt":"Bật"} Furigana</button>
       <button className="study-back" aria-expanded={hints} aria-controls="translation-hints" onClick={()=>{setHints(!hints);if(!hints) revealActivity('translation-hints')}}>{hints?"Ẩn":"Hiện"} gợi ý</button>
     </div>

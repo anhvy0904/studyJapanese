@@ -4,13 +4,14 @@ import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { ExamIndexItem, ExamAttempt } from "@/lib/types";
 import { getAllAttempts } from "@/lib/storage";
+import { useLessonFile } from '@/components/LessonResource';
 import { PondHeader } from '@/components/PondGreeting';
 import {Search,BookOpen,Clock,ArrowRight} from "lucide-react";
 
 export default function ExamsPage() {
-  const [exams, setExams] = useState<ExamIndexItem[]>([]);
+  const index = useLessonFile<ExamIndexItem[]>('/data/exams/index.json', 'danh sách đề thi');
+  const exams = index.data ?? [];
   const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
-  const [loading, setLoading] = useState(true);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState("");
@@ -19,12 +20,6 @@ export default function ExamsPage() {
   const [selectedSort, setSelectedSort] = useState<string>("default");
 
   useEffect(() => {
-    fetch("/data/exams/index.json")
-      .then((res) => res.json())
-      .then((data) => setExams(Array.isArray(data) ? data : []))
-      .catch((err) => console.error("Lỗi fetch kho đề:", err))
-      .finally(() => setLoading(false));
-
     setAttempts(getAllAttempts());
   }, []);
 
@@ -83,9 +78,9 @@ export default function ExamsPage() {
             {['Đã xuất bản','Bản nháp','Tất cả'][i]} ({exams.filter(e=>status==='all'||e.status===status).length})
           </button>)}
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-          <label className="relative col-span-2">
-            <Search size={18} className="absolute left-3 top-3.5 text-slate-500"/>
+        <div className="mobile-selects grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+          <label className="relative sm:col-span-2">
+            <Search size={18} className="absolute left-3 top-3.5 text-slate-600"/>
             <input type="search" value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} className="study-select !pl-10" aria-label="Tìm đề thi" placeholder="Tìm tên đề, năm hoặc chủ đề"/>
           </label>
           <select className="study-select" aria-label="Dạng đề" value={selectedSection} onChange={e=>setSelectedSection(e.target.value)}>
@@ -99,13 +94,13 @@ export default function ExamsPage() {
         </div>
       </section>
       {/* Exam Grid */}
-      {loading ? (
-        <div className="py-20 text-center text-slate-400 text-sm">Đang tải danh sách đề thi...</div>
+      {index.notice || (!index.data ? (
+        <div className="py-20 text-center text-slate-600 text-sm">Đang tải danh sách đề thi...</div>
       ) : filteredExams.length === 0 ? (
         <div className="py-16 text-center bg-white rounded-3xl border border-slate-200 p-8 space-y-3">
           <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-800">Không tìm thấy đề thi phù hợp</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <p className="text-xs text-slate-600 max-w-sm mx-auto">
             Thử thay đổi từ khóa tìm kiếm hoặc chọn bộ lọc kỹ năng khác.
           </p>
         </div>
@@ -146,7 +141,7 @@ export default function ExamsPage() {
                       {exam.questionCount} câu
                     </span>
                     <span className="px-2 py-0.5 rounded bg-slate-100 font-medium flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-400" />
+                      <Clock className="w-3 h-3 text-slate-600" />
                       {exam.timeLimitMinutes} phút
                     </span>
                     {exam.sectionCounts?.vocabulary > 0 && (
@@ -168,7 +163,7 @@ export default function ExamsPage() {
 
                 </div>
                 {/* Card actions */}
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                   <Link
                     href={`/practice/${exam.id}?mode=practice`}
                     className="flex-1 text-center py-3 px-3 rounded-xl bg-[#E8F5E9] text-[#1B5E20] hover:bg-[#A5D6A7]/50 text-xs font-bold transition-colors border border-[#A5D6A7]/60"
@@ -185,8 +180,8 @@ export default function ExamsPage() {
 
                   <Link
                     href={`/exams/${exam.id}`}
-                    className="p-2 rounded-xl text-slate-400 hover:text-[#1B5E20] hover:bg-[#E8F5E9] transition-colors"
-                    title="Xem chi tiết đề"
+                    className="p-2 rounded-xl text-slate-600 hover:text-[#1B5E20] hover:bg-[#E8F5E9] transition-colors"
+                    title="Xem chi tiết đề" aria-label={`Xem chi tiết ${exam.title}`}
                   >
                     <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -195,7 +190,7 @@ export default function ExamsPage() {
             );
           })}
         </div>
-      )}
+      ))}
     </div>
   );
 }

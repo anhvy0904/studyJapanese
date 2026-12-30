@@ -1,5 +1,6 @@
 "use client";
 
+import { useLessonAudio } from '@/components/useLessonAudio';
 import { useLessonFile, useLessonQuizzes } from '@/components/LessonResource';
 import React from "react";
 import Link from "next/link";
@@ -43,18 +44,12 @@ export default function KeigoHubPage() {
   const specialVerbs = verbs.data?.verbs ?? [];
   const { quizzes, notice: quizNotice } = useLessonQuizzes('keigo');
 
-  const speak = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP";
-    u.rate = 0.9;
-    window.speechSynthesis.speak(u);
-  };
+  const { speak, feedback } = useLessonAudio();
 
   return (
     <div className="study-page">
       {index.notice}{verbs.notice}{quizNotice}
+      {feedback}
       <div className="space-y-5">
         <Link prefetch={false} href="/learn" className="study-back"><ArrowLeft/>Học bài</Link>
         <header><h1>Kính ngữ</h1>
@@ -69,12 +64,12 @@ export default function KeigoHubPage() {
             className="group bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center">
                 <Crown className="w-6 h-6" />
               </div>
 
               <div>
-                <span className="text-xs font-bold text-emerald-600 font-japanese block">
+                <span className="text-xs font-bold text-emerald-800 font-japanese block">
                   そんけいご
                 </span>
                 <h2 className="text-2xl font-extrabold text-slate-900 font-japanese">
@@ -94,7 +89,7 @@ export default function KeigoHubPage() {
               </div>
             </div>
 
-            <div className="pt-2 flex items-center text-xs font-bold text-emerald-600 group-hover:text-emerald-800 gap-1">
+            <div className="pt-2 flex items-center text-xs font-bold text-emerald-800 group-hover:text-emerald-800 gap-1">
               <span>Xem chi tiết công thức</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -143,12 +138,12 @@ export default function KeigoHubPage() {
             className="group bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center">
                 <Sparkles className="w-6 h-6" />
               </div>
 
               <div>
-                <span className="text-xs font-bold text-emerald-600 font-japanese block">
+                <span className="text-xs font-bold text-emerald-800 font-japanese block">
                   ていねいご
                 </span>
                 <h2 className="text-2xl font-extrabold text-slate-900 font-japanese">
@@ -168,7 +163,7 @@ export default function KeigoHubPage() {
               </div>
             </div>
 
-            <div className="pt-2 flex items-center text-xs font-bold text-emerald-600 group-hover:text-emerald-800 gap-1">
+            <div className="pt-2 flex items-center text-xs font-bold text-emerald-800 group-hover:text-emerald-800 gap-1">
               <span>Xem chi tiết công thức</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -237,12 +232,12 @@ export default function KeigoHubPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <Table className="w-5 h-5 text-amber-600" />
+                <Table className="w-5 h-5 text-amber-800" />
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-japanese">
                   特別敬語動詞一覧表 — Bảng Động Từ Kính Ngữ Đặc Biệt
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Các cặp biến đổi bất quy tắc bắt buộc phải thuộc lòng khi ôn thi JLPT N3.
               </p>
             </div>
@@ -286,7 +281,7 @@ export default function KeigoHubPage() {
                       <button
                         type="button"
                         onClick={() => speak(`${v.base}. ${v.sonkeigo}. ${v.kenjougo}`)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 transition-colors"
+                        className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-800 transition-colors"
                         title="Nghe phát âm"
                       >
                         <Volume2 className="w-4 h-4" />
@@ -306,7 +301,7 @@ export default function KeigoHubPage() {
               <h2 className="text-2xl font-extrabold text-slate-900">
                 Thực Hành Kính Ngữ Công Sở & Hội Thoại
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Chọn mẫu câu kính ngữ chuẩn theo đúng chủ thể hành động và đối tượng tôn kính.
               </p>
             </div>

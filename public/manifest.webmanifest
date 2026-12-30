@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "Học cùng VuyAnh",
+  "short_name": "VuyAnh",
+  "lang": "vi",
+  "description": "Học tiếng Nhật, ôn flashcard và luyện đề JLPT.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#14513e",
+  "background_color": "#fbfdfb",
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLessonAudio } from '@/components/useLessonAudio';
 import { revealActivity } from '@/components/activityScroll';
 import { useLessonFile, useLessonQuizzes } from '@/components/LessonResource';
 import React, { useState, useEffect } from "react";
@@ -106,25 +107,18 @@ export default function VerbFormDetailPage() {
     setShowFurigana(p.furiganaVisible);
   }, [formId]);
 
+  const { speak, feedback } = useLessonAudio();
   if (notice) return <div className="study-page">{notice}
     <Link className="study-back" href="/learn/verb-forms">Quay lại danh mục</Link>
   </div>;
 
-  const speak = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP";
-    u.rate = 0.9;
-    window.speechSynthesis.speak(u);
-  };
 
   if (!lesson) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
           <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin mx-auto" />
-          <p className="text-xs text-slate-500">Đang tải nội dung bài học...</p>
+          <p className="text-xs text-slate-600">Đang tải nội dung bài học...</p>
         </div>
       </div>
     );
@@ -139,6 +133,7 @@ export default function VerbFormDetailPage() {
   return (
     <div className="study-page lesson-page">
       {quizNotice}
+      {feedback}
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link prefetch={false} href="/learn/verb-forms" className="study-back"><ArrowLeft/>Các thể động từ</Link>
@@ -183,7 +178,7 @@ export default function VerbFormDetailPage() {
         {/* SECTION 2: BẢNG CÔNG THỨC THEO NHÓM I, II, III */}
         <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-5">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-emerald-600" />
+            <BookOpen className="w-5 h-5 text-emerald-800" />
             <h2 className="text-lg font-bold text-slate-900">
               Quy Tắc Biến Đổi Theo 3 Nhóm Động Từ
             </h2>
@@ -246,9 +241,9 @@ export default function VerbFormDetailPage() {
                 {lesson.soundChanges.map((sc, i) => (
                   <div key={i} className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-col gap-2">
                     <span className="font-bold text-slate-800 font-japanese">
-                      {sc.ending} → <b className="text-emerald-600">{sc.result}</b>
+                      {sc.ending} → <b className="text-emerald-800">{sc.result}</b>
                     </span>
-                    <span className="text-[11px] text-slate-500 font-japanese min-w-0 whitespace-normal break-words">
+                    <span className="text-[11px] text-slate-600 font-japanese min-w-0 whitespace-normal break-words">
                       {sc.examples}
                     </span>
                   </div>
@@ -261,7 +256,7 @@ export default function VerbFormDetailPage() {
           {lesson.exceptions && lesson.exceptions.length > 0 && (
             <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs space-y-1 text-rose-900">
               <div className="flex items-center gap-1.5 font-bold">
-                <AlertTriangle className="w-4 h-4 text-rose-600" />
+                <AlertTriangle className="w-4 h-4 text-rose-700" />
                 <span>Ngoại lệ bắt buộc phải ghi nhớ:</span>
               </div>
               {lesson.exceptions.map((ex, i) => (
@@ -281,7 +276,7 @@ export default function VerbFormDetailPage() {
             <h2 className="text-lg font-bold text-slate-900">
               Bảng Động Từ Mẫu Minh Họa
             </h2>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-slate-600">
               Đầy đủ Nhóm I, Nhóm II và Bất quy tắc
             </span>
           </div>
@@ -293,7 +288,7 @@ export default function VerbFormDetailPage() {
                 className="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 flex flex-wrap items-center justify-between gap-3 hover:border-emerald-300 transition-all"
               >
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                     {ex.group}
                   </span>
                   <div className="flex flex-wrap items-baseline gap-2">
@@ -301,12 +296,12 @@ export default function VerbFormDetailPage() {
                       {ex.kanji}
                     </span>
                     {showFurigana && (
-                      <span className="text-xs text-slate-500 font-japanese">
+                      <span className="text-xs text-slate-600 font-japanese">
                         ({ex.reading})
                       </span>
                     )}
-                    <span className="text-slate-400">→</span>
-                    <span className="text-lg font-extrabold text-emerald-600 font-japanese">
+                    <span className="text-slate-600">→</span>
+                    <span className="text-lg font-extrabold text-emerald-800 font-japanese">
                       {ex.result}
                     </span>
                   </div>
@@ -317,7 +312,7 @@ export default function VerbFormDetailPage() {
                   type="button"
                   aria-label={"Nghe cách đọc " + ex.result}
                   onClick={() => speak(ex.resultReading || ex.result)}
-                  className="p-2.5 rounded-xl bg-white text-slate-500 hover:text-emerald-600 border border-slate-200 hover:border-emerald-300 shadow-sm transition-all"
+                  className="p-2.5 rounded-xl bg-white text-slate-600 hover:text-emerald-800 border border-slate-200 hover:border-emerald-300 shadow-sm transition-all"
                   title="Nghe phát âm"
                 >
                   <Volume2 className="w-4 h-4" />

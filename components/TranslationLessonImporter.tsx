@@ -35,11 +35,11 @@ export default function TranslationLessonImporter({ existingIds, customLessons, 
     <p className="mt-3 text-sm leading-6 text-slate-600">Dán một bài hoặc một mảng nhiều bài. Sau khi thêm, bạn luyện được cả Việt → Nhật và Nhật → Việt, so sánh và chấm từng câu như bài có sẵn.</p>
     <p className="mt-2 text-sm leading-6 text-amber-800">Bài tự thêm chỉ lưu trên trình duyệt này, không tự đăng cho mọi người hoặc lên GitHub. Tải JSON để sao lưu hoặc mang sang máy khác.</p>
     {storageWarning && <p role="alert" className="mt-3 text-sm text-rose-700">{storageWarning}</p>}
-    <div className="mt-5 grid gap-5 lg:grid-cols-2">
+    <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div>
         <h3 className="font-semibold text-emerald-900">JSON mẫu có thể dùng ngay</h3>
         <p className="mb-3 mt-2 text-sm leading-6 text-slate-600">Mẫu rút gọn có 3 câu. Bài tự thêm được phép có 1–50 câu; bài luyện N3 đầy đủ nên có 10–15 câu. Đổi ID khi tạo bài mới.</p>
-        <pre className="max-h-80 overflow-auto rounded-xl bg-slate-900 p-4 text-sm leading-6 text-slate-100" tabIndex={0} aria-label="Mẫu JSON bài dịch"><code>{sample}</code></pre>
+        <pre className="max-h-80 max-w-full overflow-auto rounded-xl bg-slate-900 p-4 text-sm leading-6 text-slate-100" tabIndex={0} aria-label="Mẫu JSON bài dịch"><code>{sample}</code></pre>
         <button className={`${button} mt-3`} onClick={async () => {
           try { await navigator.clipboard.writeText(sample); setMessage("Đã sao chép JSON mẫu."); }
           catch { setMessage("Trình duyệt chưa cho sao chép tự động. Hãy chọn nội dung trong khung mẫu và sao chép thủ công."); }

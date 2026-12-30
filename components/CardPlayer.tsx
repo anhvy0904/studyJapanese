@@ -107,7 +107,7 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
       { phrases, example: sentence });
     void playFace(seconds, lines, signal, async line => {
       setSpeaking(line);
-      await speakJapanese(line.text, signal, speed);
+      await speakJapanese(line.text, signal, speed, 12000);
       if (!signal.aborted) setSpeaking(null);
     }).then(() => {
       if (!signal.aborted) setFrame(f => advanceFrame(f, deck.length, repeat.current));

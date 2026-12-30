@@ -1,5 +1,6 @@
 "use client";
 
+import { useLessonAudio } from '@/components/useLessonAudio';
 import { revealActivity } from '@/components/activityScroll';
 import { useLessonFile, useLessonQuizzes } from '@/components/LessonResource';
 import React, { useState, useEffect } from "react";
@@ -35,18 +36,11 @@ export default function KeigoTopicDetailPage() {
     setIsCompleted(p.completedKeigoLessons.includes(topicId));
   }, [topicId]);
 
+  const { speak, feedback } = useLessonAudio();
   if (notice) return <div className="study-page">{notice}
     <Link className="study-back" href="/learn/keigo">Quay lại danh mục</Link>
   </div>;
 
-  const speak = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP";
-    u.rate = 0.9;
-    window.speechSynthesis.speak(u);
-  };
 
   if (!topicData) {
     return (
@@ -68,6 +62,7 @@ export default function KeigoTopicDetailPage() {
   return (
     <div className="study-page lesson-page">
       {quizNotice}
+      {feedback}
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link prefetch={false} href="/learn/keigo" className="study-back"><ArrowLeft/>Kính ngữ</Link>
@@ -146,7 +141,7 @@ export default function KeigoTopicDetailPage() {
                           <button
                             type="button"
                             aria-label={"Nghe cách đọc " + (ex.result)} onClick={() => speak(ex.result)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-600 transition-colors"
                           >
                             <Volume2 className="w-3.5 h-3.5" />
                           </button>
@@ -220,7 +215,7 @@ export default function KeigoTopicDetailPage() {
                         <button
                           type="button"
                           aria-label={"Nghe cách đọc " + (v.sonkeigo || v.kenjougo || v.base)} onClick={() => speak(v.sonkeigo || v.kenjougo || v.base)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-600 transition-colors"
                         >
                           <Volume2 className="w-4 h-4" />
                         </button>
