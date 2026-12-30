@@ -86,6 +86,12 @@ function Practice({id,title,questions,single,mixed,onFull,onDismiss}:Props&{sing
   },[s.at,ready]);
   const q=questions[s.at];
   const mark=q&&s.marks[q.id];
+  const feedback=useRef<HTMLParagraphElement>(null);
+  useEffect(()=>{
+    if(!mark||!lock.current)return;
+    feedback.current?.focus({preventScroll:true});
+    feedback.current?.scrollIntoView({block:'nearest',behavior:'instant'});
+  },[mark]);
   const touch=useStudySession({id:sessionId,title,topic:'Ngữ pháp',mode:'quiz',
     href:single?quizUrl(id,questions[0].id):mixed?base+'/review?'+mixed+'#practice':base+'/'+id+'#practice',
     position:s.at,total,finished:done,engaged:true},ready);
@@ -155,8 +161,8 @@ function Practice({id,title,questions,single,mixed,onFull,onDismiss}:Props&{sing
         className={'rounded-xl border p-3 text-left '+((q.order?pieces.includes(o.text):s.value===o.text)?'border-emerald-800 bg-emerald-50 font-bold':'border-slate-300')}
         aria-pressed={q.order?pieces.includes(o.text):s.value===o.text} onClick={()=>update({value:q.order?[...pieces,o.text].join('／'):o.text})}>{o.text}</button>)}</div>}
     {mark&&<div className="space-y-2 border-t pt-4">
-      <p role="status" className="font-bold">{mark.correct?'Chính xác':typed?'Chưa khớp câu mẫu':'Chưa đúng'}{mark.help?' · Có trợ giúp':''} · {q.order?'★ ':''}{typed?answer:q.answer}</p>
-      <p>{ja} · {vi}</p><p>{q.usage}</p>
+      <p ref={feedback} tabIndex={-1} role="status" className="font-bold">{mark.correct?'Chính xác':typed?'Chưa khớp câu mẫu':'Chưa đúng'}{mark.help?' · Có trợ giúp':''} · {q.order?'★ ':''}<span lang={typed||q.order||q.kind==='passage'?'ja':'vi'}>{typed?answer:q.answer}</span></p>
+      <p><span lang="ja">{ja}</span> · {vi}</p><p>{q.usage}</p>
       {!typed&&<details><summary className="cursor-pointer py-2">Giải thích từng lựa chọn</summary>
         {q.options.map(o=><p className="mb-3" key={o.text}><b>{o.text}</b> · {o.reason}</p>)}</details>}
       <a className="underline" onClick={onDismiss} href={pointUrl(q.unit,q.point)}>Xem lại mẫu {q.pattern}</a>

@@ -79,7 +79,7 @@ export default function KeigoHubPage() {
   return (
     <div className="study-page">
       <div className="space-y-5">
-        <Link href="/learn" className="study-back"><ArrowLeft/>Học bài</Link>
+        <Link prefetch={false} href="/learn" className="study-back"><ArrowLeft/>Học bài</Link>
         <header><h1>Kính ngữ</h1>
           <p className="text-slate-600 mt-1">Chọn cách nói theo vai trò người nói, người nghe và người thực hiện hành động.</p>
         </header>
@@ -87,7 +87,7 @@ export default function KeigoHubPage() {
         {/* 3 MAIN CATEGORIES CARDS + 2 SPECIAL TOPICS */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card 1: Sonkeigo */}
-          <Link
+          <Link prefetch={false}
             href="/learn/keigo/sonkeigo"
             className="group bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
           >
@@ -124,7 +124,7 @@ export default function KeigoHubPage() {
           </Link>
 
           {/* Card 2: Kenjougo */}
-          <Link
+          <Link prefetch={false}
             href="/learn/keigo/kenjougo"
             className="group bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-indigo-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
           >
@@ -161,7 +161,7 @@ export default function KeigoHubPage() {
           </Link>
 
           {/* Card 3: Teineigo */}
-          <Link
+          <Link prefetch={false}
             href="/learn/keigo/teineigo"
             className="group bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
           >
@@ -213,7 +213,7 @@ export default function KeigoHubPage() {
               </p>
             </div>
 
-            <Link
+            <Link prefetch={false}
               href="/learn/keigo/uchisoto"
               className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
             >
@@ -270,7 +270,7 @@ export default function KeigoHubPage() {
               </p>
             </div>
 
-            <Link
+            <Link prefetch={false}
               href="/learn/keigo/special-verbs"
               className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1"
             >

@@ -108,8 +108,15 @@ Các mã NP tách riêng khỏi 27 mục sửa lỗi cũ. Ô hoàn thành cần 
 - [ ] **NP19 · Rà soát thiết bị và tốc độ.** Thử iOS Safari, Android, trình đọc màn hình và mạng chậm. Chỉ tải danh mục và bài đang mở. Đo riêng lúc mở bài và lúc phát âm, ghi lại kết quả theo thiết bị.
   - [x] Kiểm tra đủ 21 mục bằng Chromium và WebKit giả lập cảm ứng, bốn chiều rộng và mạng chậm.
   - [x] Đo thời gian mở bài, giọng Nhật trên Chrome Windows và cảnh báo khi không có giọng. Xem [bảng số đo](docs/ngu-phap-n3/kiem-tra-vercel.md).
-  - [x] Kiểm tra trợ năng tự động và trình đọc màn hình ảo trên năm màn hình.
-  - [ ] Kiểm tra VoiceOver trên iOS Safari và TalkBack trên Android thật, đo tốc độ mở và phát âm trên từng máy.
+  - [x] Kiểm tra trợ năng tự động và trình đọc màn hình ảo trên sáu màn hình, gồm cả trắc nghiệm 20 câu.
+  - [x] Kiểm tra đủ 330 câu luyện theo bài trên WebKit, Chromium và Chrome Android ảo.
+  - [x] Sửa tải trước ngoài ý muốn và đo lại trên 5 màn hình. Kiểm tra WebKit và Chrome Android ảo đạt 12 bài chia động từ và 5 bài kính ngữ.
+  - [x] Chấm đủ 3.140 câu và lưu 157 lượt hoàn thành trên cả WebKit và Chromium, kể cả chiều rộng 320 px.
+  - [x] Thử đóng cửa sổ bằng cảm ứng, mở bài tập từ liên kết và tải lại. Kiểm tra tiêu điểm, vị trí đọc và vùng chạm ở 5 kích thước dọc, ngang.
+  - [x] Chạy Chrome và TalkBack trên Android 16 ảo. Kiểm tra chấm đáp án, tiếp tục sau tải lại, phát âm, nhập tiếng Nhật bằng IME mô phỏng và ghép bốn mảnh ★.
+  - [x] Kiểm tra vùng chạm của nút Đóng và khôi phục tiêu điểm khi tăng cỡ chữ từ 100% đến 200%. Đã thử 32 tổ hợp trên WebKit và Chromium.
+  - [ ] Thử Safari trên iPhone thật, bật VoiceOver, đo thời gian mở và nghe âm đầu tiên.
+  - [ ] Thử Chrome trên Android thật, bật TalkBack, đo thời gian mở và nghe âm đầu tiên.
 
 ## 4. Quy tắc để dữ liệu và giao diện không lệch nhau
 

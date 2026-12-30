@@ -30,6 +30,38 @@ Mốc mở bài tính từ khi chuyển tới bài 01 đến khi hiện nút ki�
 - [ ] iOS Safari trên máy thật với VoiceOver. Thử mở bài 01, nghe, di chuyển giữa ví dụ, chọn và xác nhận, rồi tải lại. Ghi kiểu máy, phiên bản hệ điều hành, thời gian mở và thời gian đến âm đầu tiên.
 - [ ] Android trên máy thật với TalkBack. Thử các bước trên, thêm nhập tiếng Nhật ở câu cách nối và sắp thứ tự ★. Ghi lại kết quả tương tự.
 
+### NP19 · Bổ sung ngày 30/12/2026
+
+Đã chạy bằng hồ sơ khách tách biệt trên bản dựng cục bộ. Mỗi câu được so với dữ liệu đã nhập. Các lượt kiểm tra hàng loạt sử dụng kịch bản trình duyệt. Các phép đo dưới đây là một lượt quan sát, không phải cam kết tốc độ.
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| Chrome 133 trên Android 16 ảo, bật TalkBack, vùng hiển thị 412 × 811 | Từ danh mục đến khi thấy mẫu đầu của Bài 01 mất 1.173 ms. Sau lệnh phát, trình duyệt báo bắt đầu tiếng Nhật sau 803 ms và báo kết thúc ở 4.139 ms. |
+| Trắc nghiệm theo mẫu | Cả Chrome trên Android ảo, Chromium và WebKit đều chấm đúng 3.140 đáp án và ghi đủ 157 lượt hoàn thành. Hai trình duyệt trên máy tính còn thử ở chiều rộng 320 px. |
+| Luyện theo bài | Kiểm tra 21 mục, 157 mẫu, 314 ví dụ và 330 câu. Đã chấm đủ 330 câu trên WebKit giả lập iPhone, Chromium giả lập Pixel và Chrome trên Android ảo. |
+| Chia động từ và kính ngữ | Trên WebKit và Chrome Android ảo, đã làm 24 câu thuộc 12 bài chia động từ và 10 câu thuộc 5 bài kính ngữ. Kiểm tra lại điểm sau khi tải lại. |
+| Tiêu điểm và vùng chạm | Thử 320 × 568, 375 × 667, 390 × 844, 667 × 320 và 844 × 390 trên WebKit và Chromium. Các mục mở rộng có chiều cao tối thiểu 44 px. |
+| Tải trước trên WebKit | 5 màn hình gồm Bài 01, hai danh mục chia động từ và kính ngữ cùng bài đầu mỗi danh mục. Số lần tự tải trang học khác giảm từ 9 xuống 0 sau sửa. |
+| Trợ năng | axe không phát hiện vi phạm trong phạm vi đã quét. Trình đọc ảo kiểm tra 6 màn hình, gồm cả bộ 20 câu mới. |
+
+- [x] Trở về đúng nút sau khi đóng hộp thoại bằng cảm ứng. Nếu mở từ đường dẫn trực tiếp hoặc tải lại, tiêu điểm trở về tiêu đề mẫu tương ứng.
+- [x] Sửa tình trạng chữ lớn làm rộng thanh điều hướng và đẩy nút Đóng ra ngoài màn hình. Kiểm tra 4 khung nhìn ở các mức 100%, 125%, 150% và 200% trên WebKit và Chromium. Trên Android ảo, đã thử 6 trang với chữ 200%.
+- [x] Thêm ngôn ngữ cho phần tiếng Nhật trong đề, lựa chọn và lời giải. Kiểm tra tiêu điểm chuyển đến phản hồi khi chấm.
+- [x] Trên Android ảo bật TalkBack, mở câu hỏi, chấm đáp án rồi tải lại tại câu 2. Vẫn giữ đúng 1 câu đã làm và trở về mẫu 1 sau khi đóng. Đã thử nhập tiếng Nhật bằng sự kiện IME mô phỏng và ghép đúng bốn mảnh ★.
+
+Các sự kiện phát âm đo bằng trình duyệt. Chưa xác minh âm thanh nghe được qua loa máy thật, chất lượng đọc, cử chỉ VoiceOver hoặc bàn phím tiếng Nhật trên thiết bị thật.
+
+#### Kiểm tra còn lại trên điện thoại thật
+
+Dùng hồ sơ khách riêng. Ghi loại máy, phiên bản hệ điều hành, trình duyệt, loại mạng và thời gian quan sát. Không ghi tài khoản, số sê-ri hay nội dung riêng.
+
+1. Bật VoiceOver trên Safari hoặc TalkBack trên Chrome. Từ [danh mục](https://websitereviewjlpt.vercel.app/learn/grammar), mở Bài 01 và ghi thời gian đến khi đọc được mẫu đầu.
+2. Vuốt qua hai ví dụ, nghe từng câu và mở bản dịch. Đo từ khi kích hoạt **Nghe** đến âm tiếng Nhật đầu tiên. Thử lại sau khi xoay ngang.
+3. Mở [20 câu của mẫu đầu](https://websitereviewjlpt.vercel.app/learn/grammar/01?target=start-drill#practice), chọn đáp án, chấm, xem giải thích rồi chuyển câu. Tải lại, kiểm tra tiến độ và đóng. Tiêu điểm cần trở về tiêu đề 始める.
+4. Học xong các mẫu của bài, vào **Luyện bài**. Trên Android, dùng bàn phím tiếng Nhật trong câu tự điền, xác nhận chuyển đổi chữ trước khi nộp và ghép bốn mảnh ở câu ★.
+
+Chỉ đánh dấu hai mục máy thật sau khi đã ghi được kết quả riêng cho từng thiết bị.
+
 ## Chạy lại
 
 Chạy từ thư mục gốc với Playwright và các trình duyệt tương ứng đã cài. Biến `CHROMIUM_PATH` cho phép chọn Chromium có sẵn. Lệnh kiểm giọng dùng Chrome cài trên máy. Lệnh kiểm trợ năng cần `axe-core` và `@guidepup/virtual-screen-reader` trong đường dẫn module kiểm thử.
@@ -39,7 +71,8 @@ node scripts/check-grammar.mjs
 node tests/grammar-course.test.mjs
 node scripts/check-grammar-ui.cjs --production
 node scripts/check-grammar-release.cjs
-node scripts/check-grammar-release.cjs --webkit
+node scripts/check-grammar-release.cjs --webkit --all
+node scripts/check-grammar-drills.cjs --production --webkit --all
 node scripts/check-grammar-accessibility.cjs
 node scripts/check-grammar-voice.cjs
 ```

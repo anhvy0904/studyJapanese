@@ -160,7 +160,7 @@ export default function VerbFormDetailPage() {
     <div className="study-page lesson-page">
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Link href="/learn/verb-forms" className="study-back"><ArrowLeft/>Các thể động từ</Link>
+          <Link prefetch={false} href="/learn/verb-forms" className="study-back"><ArrowLeft/>Các thể động từ</Link>
           <FuriganaToggle visible={showFurigana} onToggle={setShowFurigana} />
           {quizzes.length>0&&<a href="#practice" className="study-back" onClick={event => {
             event.preventDefault();
@@ -309,13 +309,13 @@ export default function VerbFormDetailPage() {
             {lesson.verbExamples.map((ex, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 flex items-center justify-between gap-3 hover:border-emerald-300 transition-all"
+                className="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 flex flex-wrap items-center justify-between gap-3 hover:border-emerald-300 transition-all"
               >
                 <div className="space-y-0.5">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                     {ex.group}
                   </span>
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex flex-wrap items-baseline gap-2">
                     <span className="text-lg font-extrabold text-slate-900 font-japanese">
                       {ex.kanji}
                     </span>
@@ -334,6 +334,7 @@ export default function VerbFormDetailPage() {
 
                 <button
                   type="button"
+                  aria-label={"Nghe cách đọc " + ex.result}
                   onClick={() => speak(ex.resultReading || ex.result)}
                   className="p-2.5 rounded-xl bg-white text-slate-500 hover:text-emerald-600 border border-slate-200 hover:border-emerald-300 shadow-sm transition-all"
                   title="Nghe phát âm"
@@ -347,7 +348,7 @@ export default function VerbFormDetailPage() {
 
         {/* SECTION 4: VÍ DỤ CÂU VĂN NHẬT - VIỆT */}
         <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold text-slate-900">
               Ví Dụ Câu Văn Thực Tế Có Furigana
             </h2>
@@ -360,13 +361,14 @@ export default function VerbFormDetailPage() {
                 key={idx}
                 className="p-4 rounded-2xl bg-indigo-50/40 border border-indigo-100/80 space-y-2"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="text-base sm:text-lg font-semibold text-slate-900 font-japanese leading-relaxed">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0 flex-[1_1_10em] [overflow-wrap:anywhere] text-base sm:text-lg font-semibold text-slate-900 font-japanese leading-relaxed">
                     {renderSentenceWithRuby(sent.ja, sent.furigana, showFurigana)}
                   </div>
 
                   <button
                     type="button"
+                    aria-label={"Nghe câu ví dụ " + sent.ja}
                     onClick={() => speak(sent.ja)}
                     className="p-2 rounded-xl text-indigo-600 hover:bg-indigo-100 shrink-0 transition-colors"
                     title="Nghe câu ví dụ"

@@ -57,7 +57,7 @@ export default function VerbFormsHubPage() {
   return (
     <div className="study-page">
       <div className="space-y-5">
-        <Link href="/learn" className="study-back"><ArrowLeft/>Học bài</Link>
+        <Link prefetch={false} href="/learn" className="study-back"><ArrowLeft/>Học bài</Link>
         <header><h1>Các thể động từ</h1>
           <p className="text-slate-600 mt-1">Chọn một thể để xem cách chia, ví dụ và bài luyện tập.</p>
         </header>
@@ -68,7 +68,7 @@ export default function VerbFormsHubPage() {
             const isCompleted = completedLessons.includes(card.id);
 
             return (
-              <Link
+              <Link prefetch={false}
                 key={card.id}
                 href={`/learn/verb-forms/${card.id}`}
                 className="group relative bg-white p-6 rounded-3xl border border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4"

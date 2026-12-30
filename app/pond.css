@@ -483,6 +483,7 @@ html:has(.grammar-reader, #grammar-query) { scrollbar-gutter: stable; }
 html:has(.grammar-dialog[open]) { overflow: hidden; }
 .grammar-dialog #practice { scroll-behavior: auto; }
 .grammar-dialog #practice button { min-height: 44px; }
+.grammar-reader summary, .grammar-dialog #practice summary { min-height: 44px; }
 
 /* Try N3 uses the same sequence in the catalog, lesson and progress pages. */
 .try-continue, .try-selection, .try-tick {
@@ -580,3 +581,23 @@ a.try-step:hover { background: #e1f4dc; }
   .grammar-dialog #grammar-dialog-title { font-size: 1rem; }
 }
 @media (max-height: 400px) { .drill-actions { position: static; } }
+
+/* Leave room for the close control when the reader enlarges the system font. */
+@media (max-width: 600px) {
+  .app-frame > header { flex-wrap: wrap; }
+  .app-frame > header a { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+  .grammar-reader, .study-page:has(#grammar-query) { padding-inline: min(1rem, 16px); overflow-wrap: anywhere; }
+  .grammar-reader :is(.study-surface,.try-tick), .study-page:has(#grammar-query) :is(.try-continue,.study-surface) { padding-inline: min(1rem, 16px); }
+  .grammar-reader :is(.study-primary,.study-secondary,progress), .try-continue > * { max-width: 100%; }
+  .study-page > dialog.grammar-dialog { width: calc(100vw - 20px); border-radius: min(1.4rem,22px); }
+  .grammar-dialog header, .grammar-dialog #practice { padding-inline: min(1rem, 16px); }
+  .grammar-dialog header { gap: 8px; }
+  .grammar-dialog header button { padding: 8px 12px; }
+  .grammar-dialog #grammar-dialog-title { min-width: 0; max-height: 36dvh; overflow-y: auto; }
+  .grammar-dialog #practice { container-type: inline-size; }
+  .drill-actions button { min-width: 0; }
+  .drill-question { padding: 12px; }
+}
+@container (max-width: 15em) {
+  .drill-actions { position: static; }
+}

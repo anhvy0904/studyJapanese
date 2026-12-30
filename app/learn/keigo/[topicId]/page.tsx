@@ -81,7 +81,7 @@ export default function KeigoTopicDetailPage() {
     return (
       <div className="max-w-4xl mx-auto py-12 px-4 text-center space-y-4">
         <h2 className="text-xl font-bold text-slate-800">Không tìm thấy nội dung</h2>
-        <Link href="/learn/keigo" className="text-xs text-emerald-600 font-bold underline">
+        <Link prefetch={false} href="/learn/keigo" className="text-xs text-emerald-600 font-bold underline">
           Quay lại danh mục Kính ngữ
         </Link>
       </div>
@@ -98,7 +98,7 @@ export default function KeigoTopicDetailPage() {
     <div className="study-page lesson-page">
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Link href="/learn/keigo" className="study-back"><ArrowLeft/>Kính ngữ</Link>
+          <Link prefetch={false} href="/learn/keigo" className="study-back"><ArrowLeft/>Kính ngữ</Link>
 
           {quizzes.length>0&&<a href="#practice" className="study-back" onClick={event => {
             event.preventDefault();

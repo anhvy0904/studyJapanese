@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 export function GrammarPopup({heading,onDismiss,children}:{
-  heading:string;onDismiss:()=>void;children:ReactNode;
+  heading:ReactNode;onDismiss:()=>void;children:ReactNode;
 }){
   const ref=useRef<HTMLDialogElement>(null);
   useEffect(()=>{

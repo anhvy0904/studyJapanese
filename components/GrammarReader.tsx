@@ -34,9 +34,14 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
   // null is reading mode. An empty target is the whole lesson.
   const [target,setTarget]=useState<string|null>(null);
   const readingUrl=useRef('');
+  const fromLink=useRef(false);
+  const returnTo=useRef('');
   function practice(question=''){
     const url=new URL(location.href);
-    if(target===null)readingUrl.current=url.href;
+    if(target===null){
+      readingUrl.current=url.href;
+      fromLink.current=false;
+    }
     if(question)url.searchParams.set('target',question);
     else url.searchParams.delete('target');
     url.hash='practice';
@@ -44,9 +49,26 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
     setTarget(question);
   }
   function dismiss(){
-    if(readingUrl.current)history.replaceState(history.state,'',readingUrl.current);
+    if(readingUrl.current){
+      const url=new URL(readingUrl.current);
+      // A drill opened from a report or a reload has no button to restore.
+      if(fromLink.current&&!blockedTarget){
+        const point=drill?.id??questions.find(q=>q.id===target)?.point;
+        returnTo.current=point?'m-'+point:'contents';
+        url.hash=returnTo.current;
+        setAnchor(point??'');
+      }
+      history.replaceState(history.state,'',url);
+    }
     setTarget(null);
   }
+  useEffect(()=>{
+    if(target!==null||!returnTo.current)return;
+    const section=document.getElementById(returnTo.current);
+    returnTo.current='';
+    section?.scrollIntoView({block:'start',behavior:'instant'});
+    section?.querySelector<HTMLElement>('h2,button')?.focus({preventScroll:true});
+  },[target]);
 
   const title=titleOf(l.id)+' · '+l.title;
   useEffect(()=>{
@@ -62,6 +84,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
       setAnchor(id.startsWith('m-')?id.slice(2):'');
       const url=new URL(location.href);
       if(id==='practice'||(!id&&url.searchParams.has('target'))){
+        fromLink.current=true;
         setTarget(url.searchParams.get('target')||'');
         url.searchParams.delete('target');
         url.hash='';
@@ -81,7 +104,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
     return ()=>window.removeEventListener('hashchange',jump);
   },[l.id,progressReady]);
   if(!progressReady)return <p className="study-page" role="status">Đang đọc tiến độ…</p>;
-  const backLink=<Link className="study-back" href={base}>← Ngữ pháp Try N3</Link>;
+  const backLink=<Link prefetch={false} className="study-back" href={base}>← Ngữ pháp Try N3</Link>;
   const returnToExam=back.href&&<a className="study-secondary" href={back.href}>← Về câu trong kết quả thi</a>;
   if(!unit?.open)return <div className="study-page !max-w-3xl space-y-4">
     {backLink}
@@ -96,7 +119,10 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
   const count=unit.count;
   const current=l.points[count];
   const message=unit.complete?'Đã học xong bài':count?'Đang học':'Chưa học';
-  const practiceButton=<button className="study-primary" aria-haspopup="dialog" onClick={()=>practice()}>Luyện bài</button>;
+  const practiceButton=<button className="study-primary" aria-haspopup="dialog" onClick={e=>{
+    e.currentTarget.focus({preventScroll:true});
+    practice();
+  }}>Luyện bài</button>;
   return <div className="study-page grammar-reader !max-w-4xl space-y-5 [&_section]:scroll-mt-24 [&_article]:scroll-mt-24">
     {backLink}
     <header className="space-y-2">
@@ -130,7 +156,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
         </div>)}
       <p className="mt-3 text-sm text-slate-600">V là động từ, N là danh từ, Aい và Aな là hai nhóm tính từ. “Bỏ ます” nghĩa là lấy phần trước ます của động từ đã chia lịch sự.</p>
       <div className="mt-3 flex flex-wrap gap-4 text-emerald-800 underline">
-        <Link href="/learn/verb-forms">Ôn thể động từ</Link><Link href="/learn/keigo">Ôn kính ngữ</Link>
+        <Link prefetch={false} href="/learn/verb-forms">Ôn thể động từ</Link><Link prefetch={false} href="/learn/keigo">Ôn kính ngữ</Link>
       </div>
     </nav>
     {error&&<p role="alert">{error}</p>}
@@ -139,7 +165,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
         {titleOf(l.id)} · Mẫu {i+1}/{l.points.length} · {i<count?'✓ Đã học':'Đang học'}
       </p>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={'heading-'+p.id}><span className="text-emerald-700" lang="ja">{p.pattern}</span> · {p.meaning}</h2>
+        <h2 tabIndex={-1} id={'heading-'+p.id}><span className="text-emerald-700" lang="ja">{p.pattern}</span> · {p.meaning}</h2>
         <button className="study-secondary" aria-describedby={'heading-'+p.id} aria-pressed={!!notes[p.id]?.saved} disabled={!ready} onClick={()=>change(p.id,{saved:!notes[p.id]?.saved})}>{notes[p.id]?.saved?'Bỏ lưu':'Lưu mẫu'}</button>
       </div>
       <p className="rounded-xl bg-emerald-50 px-4 py-3 font-bold text-emerald-900">{p.form}</p>
@@ -190,7 +216,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
       <div className="flex flex-wrap gap-3">
         {practiceButton}
         {next?<Link prefetch={false} className="study-secondary" href={base+'/'+next}>Tiếp theo · {titleOf(next)} →</Link>:
-          <Link className="study-secondary" href={base}>Về tổng ôn Try N3</Link>}
+          <Link prefetch={false} className="study-secondary" href={base}>Về tổng ôn Try N3</Link>}
       </div>
     </section>}
     {target!==null&&!blockedTarget&&(drill?

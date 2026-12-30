@@ -145,7 +145,7 @@ export function VerbConjugatorTool({ initialVerb = "書く", className = "" }: P
             </span>
           </div>
 
-          <div className="flex items-baseline gap-3 pt-1">
+          <div className="flex flex-wrap items-baseline gap-3 pt-1">
             <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-japanese">
               {currentVerb.kanji}
             </h3>

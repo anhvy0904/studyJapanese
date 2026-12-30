@@ -48,6 +48,8 @@ async function run(){
     await button('Kiểm tra').waitFor();
     assert.ok(await button('Kiểm tra').isDisabled());
     assert.deepEqual(loaded,[drillFile('start'),drillFile('start')]);
+    await dialog.locator('#drill-question [lang=ja]').first().waitFor();
+    await dialog.locator('.drill-choice [lang=ja]').first().waitFor();
     await shot('question');
     const bad=answer(0)==='A'?'B':'A';
     await click(choose(bad));
@@ -58,8 +60,21 @@ async function run(){
     assert.equal(await dialog.locator('.drill-feedback details p').count(),4);
     await click(button('Câu tiếp'));
     await click(choose(answer(1)));
+    // At double text size the top navigation used to widen the entire viewport,
+    // placing the dialog close control beyond the right edge on mobile.
+    await page.setViewportSize({width:320,height:568});
+    await page.evaluate(()=>{document.documentElement.style.fontSize='32px'});
+    await page.evaluate(()=>document.fonts.ready.then(()=>true));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=321),'text zoom at 320px');
+    assert.ok(await button('Đóng').evaluate(b=>{
+      const r=b.getBoundingClientRect();
+      return r.left>=0&&r.right<=320&&r.top>=0&&r.bottom<=568;
+    }),'visible close button at 200%');
     await click(button('Đóng'));
     await dialog.waitFor({state:'detached'});
+    await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await trigger('start').evaluate(b=>document.activeElement===b),'restore the tapped button');
     await click(trigger('start'));
     await dialog.getByText(/Câu 2\/20/).waitFor();
     await page.reload();
@@ -84,6 +99,12 @@ async function run(){
     await button('Kiểm tra').waitFor();
     assert.ok(await button('Kiểm tra').isDisabled());
     await click(button('Đóng'));
+    await page.waitForFunction(()=>document.activeElement?.id==='heading-start');
+    assert.ok(page.url().endsWith('/01#m-start'));
+    assert.ok(await page.locator('#heading-start').evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return r.top>=0&&r.bottom<=innerHeight;
+    }),'a reloaded drill should return to the visible grammar heading');
     assert.equal(await page.locator('article[id^=m-]').count(),1);
     assert.ok(!await page.locator('#m-start .try-tick input').isChecked());
     await page.goto(root+'/learn/grammar');
