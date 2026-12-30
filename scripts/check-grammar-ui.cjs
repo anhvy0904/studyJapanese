@@ -39,19 +39,28 @@ async function run() {
     await contains('Ngữ pháp Try N3');
     const dialog=page.getByRole('dialog');
     const exercise=async(trigger,title)=>{
-      await trigger.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-      const layout=()=>page.evaluate(()=>[scrollY,document.querySelector('main .study-page').clientWidth]);
-      const at=await layout();
+      // Anchor navigation and Playwright may both scroll the page before the
+      // pointer reaches the button. Capture the actual pre-activation position.
+      const measure=()=>[scrollY, document.querySelector('main .study-page').clientWidth];
+      await trigger.evaluate(el=>{
+        el.scrollIntoView({block:'center',behavior:'instant'});
+        el.addEventListener('pointerdown',()=>{
+          window.beforeGrammarPopup=[scrollY, document.querySelector('main .study-page').clientWidth];
+        },{once:true,capture:true});
+        window.beforeGrammarPopup=null;
+      });
       await trigger.click();
+      const at=await page.evaluate(()=>window.beforeGrammarPopup);
+      assert.ok(at,'The exercise button must receive the pointer event');
       await page.getByRole('dialog',{name:title}).waitFor();
       await dialog.getByRole('button',{name:'Kiểm tra',exact:true}).waitFor();
       assert.ok(await dialog.evaluate(d=>d.contains(document.activeElement)&&d.scrollWidth<=d.clientWidth+1));
-      assert.deepEqual(await layout(),at);
+      assert.deepEqual(await page.evaluate(measure),at);
       return async escape=>{
         if(escape)await page.keyboard.press('Escape');
         else await dialog.getByRole('button',{name:'Đóng',exact:true}).click();
         await dialog.waitFor({state:'detached'});
-        assert.deepEqual(await layout(),at);
+        assert.deepEqual(await page.evaluate(measure),at);
         assert.ok(await trigger.evaluate(el=>document.activeElement===el));
       };
     };
@@ -120,6 +129,9 @@ async function run() {
     await contains('Chưa mở bài luyện này');
     await page.getByRole('link',{name:'Học tiếp mẫu 2'}).click();
     await page.waitForURL('**/01#m-finish');
+    // The URL changes before hashchange removes the locked-practice notice
+    // and scrolls to the reading anchor. Do not measure that navigation as a popup jump.
+    await page.getByText('Chưa mở bài luyện này',{exact:false}).waitFor({state:'detached'});
     const partial=await exercise(page.locator('#m-finish').getByRole('button',{name:'Trắc nghiệm 20 câu'}),'Trắc nghiệm 20 câu · 終わる');
     assert.equal(await dialog.getByRole('button',{name:'Về bài đầy đủ'}).count(),0);
     await partial(true);
