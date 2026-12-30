@@ -1,10 +1,11 @@
 // End-to-end verification against the public site, with isolated guest storage.
-// Run with the same Playwright runtime as check-grammar-ui.cjs. Add --webkit for touch coverage.
+// Add --webkit for touch coverage, and --all to tap through all 330 questions.
 const assert = require('node:assert/strict');
 const {chromium, webkit, devices} = require('playwright');
 const {finishReading}=require('./grammar-path-steps.cjs');
 const origin = process.env.GRAMMAR_LOCAL==='1'?'http://127.0.0.1:3128':'https://websitereviewjlpt.vercel.app';
 const useWebKit = process.argv.includes('--webkit');
+const sample = useWebKit && !process.argv.includes('--all');
 const mode = useWebKit ? 'WebKit / iPhone emulation' : 'Chromium / Android emulation';
 
 async function run() {
@@ -38,6 +39,22 @@ async function run() {
     assert.equal(await page.locator('a[href$="#m-chance"]').count(),0);
     page.off('request',track);
     assert.deepEqual(prefetchedLessons,[],'Directory should not fetch lessons before selection');
+    const unexpected=[];
+    const trackPreload=req=>{
+      const url=new URL(req.url());
+      if(url.searchParams.has('_rsc')&&/^\/learn(?:$|\/(?:grammar|verb-forms|keigo)(?:\/|$))/.test(url.pathname)){
+        unexpected.push(url.pathname);
+      }
+    };
+    // Navigation by a guest should not download other courses in the background.
+    page.on('request',trackPreload);
+    for(const path of ['grammar/01','verb-forms','verb-forms/te','keigo','keigo/sonkeigo']){
+      await open('/learn/'+path);
+      await page.locator('main h1').first().waitFor();
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    }
+    page.off('request',trackPreload);
+    assert.deepEqual(unexpected,[],'Unexpected course preload');
     const quiz=page.locator('#practice');
     const button=name=>quiz.getByRole('button',{name,exact:true});
     let total=0, points=0;
@@ -66,9 +83,9 @@ async function run() {
       }
       points+=rows.length;
       const bank=lessonBank(unit);
-      // Exercise every released prompt in Chromium, the first item per unit by touch in WebKit.
+      // --webkit --all also taps through every option and result in the full lesson set.
       for(const [i,q] of bank.entries()){
-        if(useWebKit && i>0)break;
+        if(sample && i>0)break;
         await quiz.getByText('Câu '+(i+1)+'/'+bank.length+' ·',{exact:false}).first().waitFor();
         const choices=await quiz.locator('button[aria-pressed]').allTextContents();
         assert.deepEqual(choices,q.options.map(o=>o.text),q.id);
@@ -87,7 +104,7 @@ async function run() {
         await pick(i===bank.length-1?'Xem kết quả':'Câu tiếp');
         total++;
       }
-      if(!useWebKit){
+      if(!sample){
         await quiz.getByRole('status').filter({hasText:bank.length+'/'+bank.length+' tự làm đúng'}).waitFor();
         const lesson=await page.evaluate(id=>JSON.parse(localStorage.getItem('jlptn3:v2:study')).lessons['grammar:patterns:'+id],unit.id);
         assert.ok(lesson.passed&&lesson.accuracy===1&&lesson.questions===bank.length,unit.id);
@@ -102,7 +119,7 @@ async function run() {
     await page.waitForURL('**/14#m-chance');
     await page.locator('#m-chance button').filter({hasText:'Lưu mẫu'}).tap();
     await page.locator('#m-chance button').filter({hasText:'Bỏ lưu'}).waitFor();
-    assert.equal(total,useWebKit?21:330);
+    assert.equal(total,sample?21:330);
     assert.equal(points,157);
     assert.deepEqual(errors,[]);
     console.log('PASS',mode,points,'senses',total,'answers');

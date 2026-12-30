@@ -14,7 +14,11 @@ import { useSessionSnapshot, useStudySession } from './useStudy';
 export function DrillButton({point,session,open}:{point:string;session?:StudySession;open:()=>void}) {
   const progress=session?.drill;
   return <div className="flex flex-wrap items-center gap-3">
-    <button className="study-primary" aria-haspopup="dialog" aria-describedby={'heading-'+point} onClick={open}>
+    <button className="study-primary" aria-haspopup="dialog" aria-describedby={'heading-'+point} onClick={e=>{
+      // Safari does not always focus a button tapped before showModal().
+      e.currentTarget.focus({preventScroll:true});
+      open();
+    }}>
       <ClipboardList aria-hidden size={18}/> Trắc nghiệm {drillSize} câu
     </button>
     {session&&progress&&<span className="text-sm font-bold text-emerald-800">
@@ -40,7 +44,7 @@ export function DrillDialog({lesson,point,onDismiss}:Props) {
     return ()=>controller.abort();
   },[attempt,lesson,point.id,point.pattern]);
 
-  return <GrammarPopup heading={'Trắc nghiệm '+drillSize+' câu · '+point.pattern} onDismiss={onDismiss}>
+  return <GrammarPopup heading={<>Trắc nghiệm {drillSize} câu · <span lang="ja">{point.pattern}</span></>} onDismiss={onDismiss}>
     {failed?<p role="alert">Chưa tải được bài tập. <button className="study-secondary" onClick={()=>{
       setFailed(false);setAttempt(n=>n+1);
     }}>Thử lại</button></p>:bank?<DrillPlayer bank={bank} onDismiss={onDismiss}/>:<p role="status">Đang mở bài tập…</p>}
@@ -49,8 +53,11 @@ export function DrillDialog({lesson,point,onDismiss}:Props) {
 
 // Keep the source's line breaks and mark only Japanese text enclosed in brackets.
 function Text({value}:{value:string}) {
-  return <>{value.split(/(【[^】\s][^】]*】)/g).map((part,i)=>
-    part.startsWith('【')&&part.endsWith('】')?<mark lang="ja" key={i}>{part.slice(1,-1)}</mark>:part)}</>;
+  // Prompts and explanations often alternate between Vietnamese and Japanese.
+  return <>{value.split(/(【[^】\s][^】]*】|[ぁ-ヿ㐀-鿿々〆〇。、！？「」『』（）　～]+)/g).map((part,i)=>{
+    if(i%2===0)return part;
+    return part.startsWith('【')?<mark lang="ja" key={i}>{part.slice(1,-1)}</mark>:<span lang="ja" key={i}>{part}</span>;
+  })}</>;
 }
 
 function Feedback({q,picked}:{q:DrillQuestion;picked:Letter}) {
@@ -63,7 +70,7 @@ function Feedback({q,picked}:{q:DrillQuestion;picked:Letter}) {
     <div className="space-y-1">
       <p lang="ja" className="text-lg font-bold">{q.solution_ja}</p>
       {q.translation_vi&&<p>{q.translation_vi}</p>}
-      <p>{q.note_vi}</p>
+      <p><Text value={q.note_vi}/></p>
     </div>
     {!correct&&<p><b>Bạn chọn {picked}. </b><Text value={q.explanations[picked]}/></p>}
     <details>

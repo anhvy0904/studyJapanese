@@ -185,6 +185,7 @@ async function run() {
     await check.focus();
     await page.keyboard.press('Enter');
     await contains('Chính xác');
+    await page.waitForFunction(()=>document.activeElement?.matches('#practice [role=status]'));
     await page.reload();
     await contains('Chính xác');
     assert.equal((await record()).items['grammar:patterns:start-meaning'].streak,1);

@@ -207,7 +207,7 @@ function QuizSession({
     <div id="practice" className={`bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6 ${className}`}>
       {persisted.error && <p role="alert">{persisted.error}</p>}
       {/* Top Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-emerald-600" />
           <h3 className="text-sm font-bold text-slate-900">{title}</h3>
