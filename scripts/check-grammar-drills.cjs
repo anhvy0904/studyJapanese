@@ -1,4 +1,4 @@
-// Run after npm run build. Uses an isolated guest browser and the local production build.
+// Isolated guest browser. Runs locally after build, or against the live site with --production.
 const assert=require('node:assert/strict');
 const http=require('node:http');
 const next=require('next');
@@ -13,14 +13,19 @@ async function run(){
   const read=point=>require('../public'+drillFile(point));
   const useTouch=process.argv.includes('--webkit');
   const browser=useTouch?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
-  const app=next({dev:false,hostname:'127.0.0.1'});
-  await app.prepare();
-  const server=http.createServer(app.getRequestHandler());
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  const root='http://127.0.0.1:'+server.address().port;
+  const live=process.argv.includes('--production');
+  let app,server;
+  let root='https://websitereviewjlpt.vercel.app';
   try{
+    if(!live){
+      app=next({dev:false,hostname:'127.0.0.1'});
+      await app.prepare();
+      server=http.createServer(app.getRequestHandler());
+      await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+      root='http://127.0.0.1:'+server.address().port;
+    }
     const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:useTouch});
-    page.setDefaultTimeout(18000);
+    page.setDefaultTimeout(live?35000:18000);
     const errors=[],loaded=[];
     page.on('pageerror',err=>errors.push(err.message));
     page.on('request',r=>{if(r.url().includes('/data/grammar-practice/'))loaded.push(new URL(r.url()).pathname)});
@@ -131,11 +136,16 @@ async function run(){
       console.log('PASS',unit.id,total);
     }
     assert.equal(total,3140);
+    assert.equal(new Set(loaded).size,157);
+    const sessions=await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('jlptn3:v2:study')).sessions)
+      .filter(s=>s.drill&&s.finished&&s.drill.checked===20&&s.drill.correct===20).length);
+    assert.equal(sessions,157);
+    console.log('PASS 157 unique question banks, 3140 correct answers and 157 finished sessions');
     assert.deepEqual(errors,[]);
   }finally{
     await browser.close();
-    server.close();
-    await app.close();
+    server?.close();
+    await app?.close();
   }
 }
 run().then(()=>process.exit(0)).catch(e=>{console.error(e);process.exit(1)});
