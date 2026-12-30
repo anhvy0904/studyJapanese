@@ -31,6 +31,7 @@ Các ô trống là việc còn mở. Dấu [x] xác nhận đã sửa và kiể
   - [x] [Kiểm tra trực tiếp trên Vercel](docs/doi-chieu-07.md#kiểm-tra-trực-tiếp-ngày-30122026) đạt 219/219 câu trên mỗi cấu hình máy tính, Android mô phỏng và iOS mô phỏng. Đã kiểm tra lưu, khôi phục và nộp đề bằng các phiên khách riêng.
   - [x] Rà đáp án, giải thích và đoạn văn của từng câu. Bổ sung 48 dẫn chứng cho phần đọc hiểu.
   - [x] Tạo riêng phiên bản luyện r1. Kiểm thử đủ 876 phương án, kết quả toàn đúng 120/120, bỏ trống và lượt nháp cũ. Xác nhận 9 bộ đề có 611 câu chấm được.
+  - [x] [Kiểm tra bản có điểm trên Vercel](docs/doi-chieu-07.md#kiểm-tra-bản-r1-trên-vercel) đạt 219/219 câu trên mỗi cấu hình. Kiểm tra riêng ba lượt cũ và ba lượt mới trong cùng một hồ sơ thử nghiệm.
   - [x] Thử 219 câu trên mỗi cấu hình WebKit iPhone 13 và Chromium Pixel 5 mô phỏng ở máy cục bộ. So khớp từng lời giải, điểm, câu sai và lượt làm sau khi tải lại.
 - [x] **08. Bổ sung ví dụ trước khi xuất bản.** Dữ liệu tra cứu thẻ hiện thiếu 9 từ được gợi ý từ đề nháp, gồm 予習, チャレンジ, このあいだ, おつかれさま, 厳しい, 引き受けて, そろそろ, 古い, 楽しい. Chạy lại sau mục 06 vì danh sách có thể tăng. Kiểm tra câu Nhật, dịch Việt, cụm từ và cách đọc theo nghĩa.
 - [x] **09. Đồng nhất bản biên tập và bản học viên xem.** `lib/examCorrections.ts` điều chỉnh 42 câu của 4 đề đã xuất bản khi đọc. `lib/grammarPractice.ts` cũng sửa và thêm bài tập. Cung cấp bản xem trước dùng cùng hàm xử lý với trang học. Thử `kr_15`, `kw_05`, `n3-best-moshi-02-gr-001` và `q-keigo-001` để bảo đảm chỉnh sửa không bị ghi đè hoặc áp dụng hai lần.

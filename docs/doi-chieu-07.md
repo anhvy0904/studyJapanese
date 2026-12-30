@@ -18,6 +18,21 @@ Hai trang là nguồn ôn thi do cộng đồng biên soạn. Chưa có bảng �
 - [x] [Kiểm thử chấm điểm](../tests/graded-editions.test.mjs) thử riêng từng phương án, lượt đúng hết và bỏ trống. Mỗi lượt mới ghi `gradingRevision`. Lượt cũ thiếu trường này tiếp tục dùng bản nháp không chấm khi mở lại ở trang luyện, kết quả, tiến độ và ôn tập.
 - [x] Bản nhập lưu trữ và trình quản trị tiếp tục áp dụng điều kiện duyệt PDF. Trường `reviewedByHuman` giữ giá trị `false` trên cả hai bản.
 
+## Kiểm tra bản r1 trên Vercel
+
+Kết quả trên [kho đề đang chạy](https://websitereviewjlpt.vercel.app/exams) ngày 30/12/2026, phiên bản `e37a39c482df`. Kiểm thử dùng các phiên khách tách biệt.
+
+| Bộ đề | Thi thử trên máy tính | Luyện trên WebKit mô phỏng iPhone 13 | Luyện trên Chromium mô phỏng Pixel 5 |
+|---|---|---|---|
+| 12/2021 | 73 đúng | 16 đúng, 57 sai | 16 đúng, 57 sai |
+| 07/2025 | 73 đúng | 10 đúng, 63 sai | 10 đúng, 63 sai |
+| 12/2025 | 73 đúng | 13 đúng, 60 sai | 13 đúng, 60 sai |
+
+- [x] Chọn toàn bộ đáp án đúng trên máy tính. Trên hai cấu hình di động chọn luân phiên các phương án 3, 4, 1, 2 để thử phản hồi đúng và sai. Cả 9 lượt đều khớp kết quả dự tính và số câu cần ôn.
+- [x] Kiểm tra 219 câu và 876 lựa chọn trên từng cấu hình. Đối chiếu bản dịch, lý do của cả bốn phương án, các đoạn trích khi chấm từng câu trên hai cấu hình di động. Tải lại rồi nộp, giữ đủ 73 lựa chọn của từng đề.
+- [x] Thử đồng thời ba lượt cũ và ba lượt mới. Trang tiến độ chỉ hiển thị điểm cho ba lượt mới. Xem lại cùng đề mở đúng kết quả của từng lượt.
+- [x] So khớp 199/199 tệp JSON công khai, bỏ qua ngày tạo danh mục đề. Không đưa tệp tải về hoặc lịch sử người học vào kho mã.
+
 ## Năm đáp án thay đổi
 
 | Đã rà | Kỳ và câu | Trước → sau | Căn cứ |
