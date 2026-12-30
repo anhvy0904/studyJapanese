@@ -19,6 +19,7 @@ async function run() {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
   try {
     await require('./check-release-bell.cjs')(browser, base);
+    await require('./check-lesson-tools.cjs')(browser, base);
     const page = await browser.newPage({viewport:{width:360,height:800}});
     page.setDefaultTimeout(live?30000:16000);
     const errors = [];

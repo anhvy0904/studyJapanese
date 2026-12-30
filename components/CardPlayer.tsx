@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play, Repeat, RotateCcw, Settings2, X } from 'lucide-react';
+import { shuffleRemaining } from '@/lib/lessonOrder';
+import { ChevronLeft, ChevronRight, Shuffle, Pause, Play, Repeat, RotateCcw, Settings2, X } from 'lucide-react';
 import { learnerStorage } from '@/lib/learnerStorage';
 import { advanceFrame, faceDurations, playbackOptions, playCounts, playFace, speakJapanese, speechLines, speechRates, startFrame, type Frame, type PlaybackOptions, type SpeechLine } from '@/lib/cardPlayback';
 import { spokenReading } from '@/lib/vocabulary';
@@ -38,7 +39,8 @@ export default function CardPlayer<T>({ cards, current, slide, showHanViet, onOp
   </>;
 }
 
-function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: boolean; close: () => void }) {
+function Player({ deck: initialDeck, showHanViet, close }: { deck: Slide[]; showHanViet: boolean; close: () => void }) {
+  const [deck, setDeck] = useState(initialDeck);
   const [options, setOptions] = useState(() => {
     try { return playbackOptions(JSON.parse(learnerStorage.getItem(preference) || 'null')); }
     catch { return playbackOptions(); }
@@ -118,9 +120,9 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
       setFrame(f => ({ ...f, status: 'paused' }));
     });
     return () => { controller.abort(); };
-  }, [back, index, playing, seconds, loading, missing, deck.length, reading, speed, word, readPhrases, readExample, phrases, sentence]);
+  }, [back, index, playing, seconds, loading, missing, deck, reading, speed, word, readPhrases, readExample, phrases, sentence]);
 
-  useEffect(() => { viewport.current?.scrollTo(0, 0); }, [index, back]);
+  useEffect(() => { viewport.current?.scrollTo(0, 0); }, [index, back, deck]);
   useEffect(() => {
     if (speaking) viewport.current?.querySelector('[data-speaking="true"]')?.scrollIntoView({ block: 'nearest' });
   }, [speaking]);
@@ -143,6 +145,14 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
       <button type="button" aria-label="Đóng trình phát" className="player-icon" onClick={close}><X size={20}/></button>
     </header>
     <div className="flex flex-wrap items-center gap-2 px-3 pb-2 text-sm font-bold">
+      <button type="button" className="player-option" aria-label="Xáo thẻ tự động" title="Xáo các thẻ còn lại trong lượt phát"
+        disabled={deck.length - (done ? 0 : index) < 2} onClick={() => {
+          const start = done ? 0 : index;
+          setDeck(shuffleRemaining(deck, start));
+          change({ index: start, back: false, status: playing ? 'playing' : 'paused' });
+        }}>
+        <Shuffle size={16} aria-hidden /> Xáo
+      </button>
       <button type="button" className="player-option" aria-label="Lặp liên tục" aria-pressed={options.loop}
         onClick={() => configure({ ...options, loop: !options.loop })}>
         <Repeat size={16}/> <span>Lặp<span className="hidden sm:inline"> liên tục</span></span>
@@ -158,7 +168,7 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
       <span className="ml-auto text-xs text-emerald-900">{speaking ? `Lượt ${speaking.pass}/${speaking.total} · ${rateLabel(speed)}` : `${back ? 'Mặt sau' : 'Mặt trước'} · ${seconds} giây`}</span>
     </div>
     <div className="player-time" aria-hidden="true">
-      {playing && !loading && <span key={index + '-' + back + '-' + seconds} style={{ animationDuration: seconds + 's' }} />}
+      {playing && !loading && <span key={slide.sense + '-' + index + '-' + back + '-' + seconds} style={{ animationDuration: seconds + 's' }} />}
     </div>
     <div className="player-stage" ref={viewport}>
       <StudyCard {...slide} flipped={back} showHanViet={showHanViet} contents={contents} speaking={speaking?.key}

@@ -5,7 +5,8 @@ import { spokenReading } from '@/lib/vocabulary';
 import { learnerStorage } from '@/lib/learnerStorage';
 
 import { useEffect, useState } from 'react';
-import { BookOpen, Check, Volume2 } from 'lucide-react';
+import { LessonSearch } from './LessonSearch';
+import { BookOpen, Check, SlidersHorizontal, Volume2 } from 'lucide-react';
 import { useSessionSnapshot } from './useStudy';
 
 type Entry = {
@@ -70,6 +71,7 @@ export default function OnomatopoeiaList({
 }) {
   const course = lessonId.split(':')[0];
   const storageKey = 'jlptn3:v1:' + (course === 'ono' ? 'onomatopoeia' : course) + '-learned';
+  const [settings, setSettings] = useState(false);
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
@@ -118,9 +120,15 @@ export default function OnomatopoeiaList({
     }
   }
   const { speak, feedback } = useLessonAudio(0.8);
+  function search(value: string) {
+    setQuery(value);
+    setPage(0);
+    if (value.trim()) setFilter('all');
+  }
+  const term = normalize(query.trim());
   const entries = source.filter(
     (entry) =>
-      (normalize(`${entry.word} ${entry.reading} ${entry.meaning}`).includes(normalize(query.trim())) ||
+      (normalize(`${entry.word} ${entry.reading} ${entry.meaning}`).includes(term) ||
         (course === 'mimikara' && entry.id === query.trim())) &&
       (filter === 'all' ||
         (filter === 'due'
@@ -132,28 +140,27 @@ export default function OnomatopoeiaList({
   const group = Math.max(0, Math.min(page, Math.ceil(entries.length / 10) - 1));
   return (
     <section className="space-y-3">
-      <p className="text-sm font-semibold text-emerald-800">
-        Tự đánh giá đã nhớ · {progressPercent(source.filter(e => learned.includes(e.id)).length, source.length)}
-      </p>
+      <div className="flex items-center gap-2">
+        <LessonSearch label="Tìm từ trong bài" placeholder="Từ, cách đọc, nghĩa…" value={query} onChange={search} />
+        <button type="button" className="study-secondary !px-3 gap-2" aria-label="Tùy chọn danh sách"
+          title="Trạng thái, furigana và nghĩa" aria-expanded={settings} aria-controls="word-display"
+          onClick={() => setSettings(show => !show)}>
+          <SlidersHorizontal size={18} aria-hidden /><span className="hidden sm:inline">Hiển thị</span>
+        </button>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm">
+        <span role="status" className="font-bold text-emerald-800">
+          {term || filter !== 'all' ? entries.length + '/' + source.length + ' từ phù hợp' : source.length + ' từ trong bài'}
+        </span>
+        <span className="text-slate-600">Đã nhớ {progressPercent(source.filter(e => learned.includes(e.id)).length, source.length)}</span>
+        {filter !== 'all' && <button type="button" className="inline-flex items-center gap-1 font-bold text-emerald-800"
+          aria-label="Bỏ lọc trạng thái" onClick={() => {setFilter('all'); setPage(0);}}>
+          {filter === 'new' ? 'Chưa đánh dấu nhớ' : filter === 'due' ? 'Cần ôn' : 'Đã nhớ'} ×
+        </button>}
+      </div>
       {persisted.error && <p role="alert">{persisted.error}</p>}
-      <details className="rounded-xl border bg-white px-4 pb-2 space-y-3">
-        <summary className="text-sm py-2 cursor-pointer font-semibold">
-          Tìm và lọc · {entries.length}/{source.length} từ {query && '· ' + query}
-        </summary>
-        <div className="grid sm:grid-cols-[1fr_220px] gap-4">
-          <label className="text-sm font-semibold text-slate-700">
-            Tìm từ hoặc nghĩa tiếng Việt
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPage(0);
-              }}
-              placeholder="Từ, cách đọc hoặc nghĩa tiếng Việt…"
-              className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal"
-            />
-          </label>
+      <div hidden={!settings} id="word-display" className="rounded-xl border bg-white p-4 space-y-3">
+        <div>
           <label className="text-sm font-semibold text-slate-700">
             Trạng thái
             <select
@@ -184,16 +191,11 @@ export default function OnomatopoeiaList({
             />
             Hiện nghĩa và bản dịch
           </label>
-          <span aria-live="polite">{entries.length} kết quả</span>
-          <span>
-            Tự đánh giá đã nhớ {source.filter((entry) => learned.includes(entry.id)).length}/{source.length}{' '}
-            từ trong phần này
-          </span>
         </div>
         <p className="text-sm text-slate-500">
-          Tiến độ được lưu trên trình duyệt này. Tự đánh giá không thay đổi điểm trắc nghiệm.
+          Tự đánh giá đã nhớ không thay đổi điểm trắc nghiệm.
         </p>
-      </details>
+      </div>
       {feedback}
       {notice && (
         <p role="status" className="text-sm text-amber-800">
@@ -216,7 +218,7 @@ export default function OnomatopoeiaList({
       )}
       {entries.length === 0 ? (
         <div className="rounded-2xl border border-dashed p-10 text-center">
-          <p>Không có từ phù hợp với bộ lọc.</p>
+          <p>{term && filter === 'all' ? 'Không tìm thấy từ này trong bài.' : 'Không có từ phù hợp với trạng thái đã chọn.'}</p>
           <button
             onClick={() => {
               setQuery('');
