@@ -1,6 +1,7 @@
 "use client";
 import ProgressBackup from '@/components/ProgressBackup';
-import { reviewExam } from '@/lib/examCorrections';
+import { loadAttemptExams } from '@/lib/learnerExams';
+import { attemptPath } from '@/lib/examEditions';
 import { revealActivity } from '@/components/activityScroll';
 import StudyOverview from "@/components/StudyOverview";
 import { Frog } from '@/components/Frog';
@@ -26,22 +27,8 @@ export default function DashboardPage() {
     setAttempts(loadedAttempts);
     setSurveys(getAllSurveys());
 
-    // Fetch exam details for all attempts to compute detailed section and subtype stats
-    const uniqueExamIds = Array.from(new Set(loadedAttempts.map((a) => a.examId)));
-    Promise.all(
-      uniqueExamIds.map((id) =>
-        fetch(`/data/exams/${id}.json`)
-          .then((res) => (res.ok ? res.json().then(reviewExam) : null))
-          .catch(() => null)
-      )
-    )
-      .then((examsList) => {
-        const map: Record<string, ExamDetail> = {};
-        examsList.forEach((e) => {
-          if (e && e.id) map[e.id] = e;
-        });
-        setExamMap(map);
-      })
+    loadAttemptExams(loadedAttempts)
+      .then(setExamMap)
       .finally(() => setLoading(false));
   }, []);
 
@@ -64,7 +51,7 @@ export default function DashboardPage() {
 
     completedAttempts.forEach((attempt) => {
       totalSeconds += attempt.elapsedSeconds || 0;
-      const exam = examMap[attempt.examId];
+      const exam = examMap[attemptPath(attempt)];
       if (!exam) return;
 
       exam.questions.forEach((q) => {
@@ -116,12 +103,12 @@ export default function DashboardPage() {
   const historyChartData = useMemo(() => {
     return completedAttempts
       .filter(a => {
-        const exam = examMap[a.examId];
+        const exam = examMap[attemptPath(a)];
         return exam?.status === 'published' && exam.questions.every(canGrade);
       })
       .reverse()
       .map((att, idx) => {
-        const exam = examMap[att.examId];
+        const exam = examMap[attemptPath(att)];
         let percent = 0;
         let scaledScore: number | undefined;
         let maxScaledScore: number | undefined;
@@ -358,7 +345,7 @@ export default function DashboardPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {attempts.map((att) => {
-                  const exam = examMap[att.examId];
+                  const exam = examMap[attemptPath(att)];
                   const res = exam && att.status === "completed" ? scoreAttempt(exam, att) : null;
                   const answeredCount = Object.keys(att.answers || {}).length;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { canGrade } from '@/lib/scoring';
-import { reviewExam } from '@/lib/examCorrections';
+import { loadExam } from '@/lib/learnerExams';
 import React, { useEffect, useState, useMemo, useRef, useCallback, Suspense } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -84,16 +84,11 @@ function PracticeContent() {
   useEffect(() => {
     if (!examId) return;
 
-    fetch(`/data/exams/${examId}.json`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error("Không thể tải dữ liệu đề thi");
-        return reviewExam(await res.json());
-      })
+    const active = getActiveAttempt(examId, initialMode);
+    loadExam(examId, active)
       .then((data: ExamDetail) => {
         setExam(data);
 
-        // Check if an in_progress attempt already exists in localStorage
-        const active = getActiveAttempt(examId, initialMode);
         if (active && active.mode === initialMode) {
           setAttemptId(active.attemptId);
           setMode(active.mode);
@@ -127,6 +122,7 @@ function PracticeContent() {
           const newAttempt: ExamAttempt = {
             attemptId: newId,
             examId: data.id,
+            gradingRevision: data.gradingRevision,
             examTitle: data.title,
             mode: initialMode,
             startedAt: nowIso,
@@ -160,6 +156,7 @@ function PracticeContent() {
     const attempt: ExamAttempt = {
       attemptId,
       examId: exam.id,
+      gradingRevision: exam.gradingRevision,
       examTitle: exam.title,
       mode,
       startedAt,
@@ -194,6 +191,7 @@ function PracticeContent() {
     const completedAttempt: ExamAttempt = {
       attemptId,
       examId: exam.id,
+      gradingRevision: exam.gradingRevision,
       examTitle: exam.title,
       mode,
       startedAt,

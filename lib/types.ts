@@ -107,6 +107,7 @@ export interface ExamSettings {
 }
 
 export interface ExamDetail {
+  gradingRevision?: string;
   schemaVersion: "1.0.0";
   id: string;
   title: string;
@@ -148,6 +149,7 @@ export interface ExamIndexItem {
 }
 
 export interface ExamAttempt {
+  gradingRevision?: string;
   attemptId: string;
   examId: string;
   examTitle?: string;

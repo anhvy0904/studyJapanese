@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "data:restore": "node scripts/restore-content.mjs && node scripts/flashcard-context.mjs",
+    "data:restore": "node scripts/restore-content.mjs && node scripts/flashcard-context.mjs && node scripts/graded-editions.mjs",
     "prebuild": "npm run data:restore",
     "predev": "npm run data:restore",
     "pretest": "npm run data:restore",

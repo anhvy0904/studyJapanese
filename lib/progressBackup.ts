@@ -14,7 +14,7 @@ const record = z.record(z.string(),z.unknown());
 const strings = z.array(z.string());
 const shapes: Record<string,z.ZodType> = {
   'jlptn3:v1:attempts': z.array(z.object({
-    attemptId:z.string(), examId:z.string().regex(/^[a-z0-9-]+$/), answers:z.record(z.string(),z.string()),
+    attemptId:z.string(), gradingRevision:z.literal('r1').optional(), examId:z.string().regex(/^[a-z0-9-]+$/), answers:z.record(z.string(),z.string()),
     startedAt:z.string(), mode:z.enum(['exam','practice']), status:z.enum(['completed','in_progress']),
     elapsedSeconds:z.number().nonnegative(), flaggedQuestionIds:strings.optional(), checkedQuestionIds:strings.optional(),
   })),

@@ -1,7 +1,7 @@
 "use client";
 
 import { examLesson } from '@/lib/grammarLinks';
-import { reviewExam } from '@/lib/examCorrections';
+import { loadExam } from '@/lib/learnerExams';
 import React, { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -59,11 +59,7 @@ export default function ResultsPage() {
     setAttempt(loadedAttempt);
 
     // Fetch exam data
-    fetch(`/data/exams/${loadedAttempt.examId}.json`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error("Không thể tải thông tin đề");
-        return reviewExam(await res.json());
-      })
+    loadExam(loadedAttempt.examId, loadedAttempt)
       .then((data: ExamDetail) => {
         setExam(data);
 
@@ -192,6 +188,7 @@ export default function ResultsPage() {
         {/* Decorative corner accent */}
         <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-emerald-100/60 to-transparent rounded-bl-full pointer-events-none" />
 
+        {exam.gradingRevision && <p className="relative text-sm text-slate-700">{exam.description}</p>}
         {scoring.hasUnverifiedAnswers ? (
           <section className="relative space-y-2" role="status">
             <h2 className="text-xl font-bold">{scoring.gradedCount ? "Kết quả các câu đã duyệt" : "Chưa đủ dữ liệu để chấm"}</h2>

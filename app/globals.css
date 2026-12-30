@@ -119,7 +119,7 @@ body:has(.sidebar-drawer[open]) { overflow: hidden; }
   .app-frame > aside { position: fixed; inset: 0 auto 0 0; z-index: 35; width: var(--sidebar); }
   .compact aside .sidebar-item, .compact aside .sidebar-brand { justify-content: center; padding-inline: 0; }
   .compact aside .sidebar-brand { width: 100%; }
-  .compact aside .sidebar-item > span:not(.learner-avatar), .compact aside .sidebar-brand span,
+  .compact aside .sidebar-item > span:not(.learner-avatar):not(.learner-bell), .compact aside .sidebar-brand span,
   .compact aside .sidebar-account a[href="/profile"] svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
