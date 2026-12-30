@@ -1,20 +1,11 @@
 // Build offline. Only explicitly marked words are indexed. Matching arbitrary
 // substrings can turn だっこする into an example for こする.
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
-import ts from 'typescript';
+import { loadLocalModule } from './project-module.mjs';
 
-fs.mkdirSync('.jlpt-data/context', { recursive: true });
-for (const name of ['hanviet', 'cardGlossary', 'kanji-dict', 'vocabulary', 'legacyExam', 'examCorrections', 'onomatopoeia', 'lessonPractice', 'grammarPractice']) {
-  const { outputText } = ts.transpileModule(fs.readFileSync('lib/' + name + '.ts', 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
-  });
-  fs.writeFileSync('.jlpt-data/context/' + name + '.js', outputText);
-}
-const require = createRequire(import.meta.url);
-const { getEnrichedQuestionVocabulary } = require('../.jlpt-data/context/kanji-dict.js');
-const { fromTango, fromMimikara, studyForms, hiragana } = require('../.jlpt-data/context/vocabulary.js');
-const { reviewExam } = require('../.jlpt-data/context/examCorrections.js');
+const { getEnrichedQuestionVocabulary } = loadLocalModule('kanji-dict');
+const { fromTango, fromMimikara, studyForms, hiragana } = loadLocalModule('vocabulary');
+const { reviewExam } = loadLocalModule('examCorrections');
 const root = 'public/data/';
 const read = name => JSON.parse(fs.readFileSync(root + name + '.json', 'utf8'));
 const [notes, soundNotes] = fs.readFileSync('docs/flashcard-examples.md', 'utf8').split('## Âm thanh và sắc thái');

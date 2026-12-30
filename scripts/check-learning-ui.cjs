@@ -37,6 +37,15 @@ async function run() {
       const path='/practice/'+id+'?mode=exam';
       await go(path);
       await button('Nộp bài').waitFor();
+      await page.evaluate(({attempts,id})=>{
+        const rows=JSON.parse(localStorage.getItem(attempts));
+        rows[0].currentQuestionId=id+'-q031';
+        localStorage.setItem(attempts,JSON.stringify(rows));
+      },{attempts,id});
+      await go(path);
+      const usage = page.locator('main u').filter({hasText:/集合|減少|にぎっ/});
+      await usage.nth(3).waitFor();
+      assert.equal(await usage.count(),4);
       await page.evaluate(({attempts,question})=>{
         const rows=JSON.parse(localStorage.getItem(attempts));
         rows[0].answers={[question]:'2'};
@@ -45,6 +54,16 @@ async function run() {
         localStorage.setItem(attempts,JSON.stringify(rows));
       },{attempts,question});
       await go(path);
+      await button('Nộp bài').waitFor();
+      if (qid === 'q001') {
+        await page.locator('main .underline').filter({hasText:'自然'}).first().waitFor();
+      } else {
+        const expected = qid === 'q072'
+          ? ['木曜日に1時間','二人とも無料','石田さん 150円・妹 無料','石田さん 150円・妹 100円','石田さん 190円・妹 130円']
+          : ['ピクニック当日に入会','事前にメールで','年会費に加え','年会費と参加費の両方','年会費を払い、飲み物を持参する。'];
+        for (const text of expected) await contains(text);
+        assert.doesNotMatch(await page.locator('main').innerText(), /原稿判読不可|原本PDF/);
+      }
       await button('Nộp bài').click();
       await button('Nộp bài ngay').click();
       await page.waitForURL('**/results/*');

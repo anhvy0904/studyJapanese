@@ -11,7 +11,7 @@ import { ExamDetail, ExamQuestion } from "@/lib/types";
 import { getAllAttempts, getBookmarkedQuestions, unpinExamQuestion } from "@/lib/storage";
 import { AnswerExplanation } from "@/components/AnswerExplanation";
 import { PassageViewer } from "@/components/PassageViewer";
-import { FormattedQuestionText } from "@/components/FormattedQuestionText";
+import { FormattedOptionText, FormattedQuestionText } from "@/components/FormattedQuestionText";
 import {
   RotateCcw,
   BookOpen,
@@ -276,7 +276,7 @@ export default function ReviewPage() {
                           <span className="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold flex items-center justify-center shrink-0">
                             {opt.id}
                           </span>
-                          <span className="font-japanese text-base">{opt.text}</span>
+                          <span className="font-japanese text-base"><FormattedOptionText option={opt} /></span>
                         </button>
                       );
                     })}

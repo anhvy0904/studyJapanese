@@ -2,6 +2,16 @@
 
 import React, { useMemo } from "react";
 
+import type { ExamOption } from '@/lib/types';
+
+export function FormattedOptionText({ option }: { option: ExamOption }) {
+  const { text, highlight } = option;
+  if (!highlight) return <>{text}</>;
+  const i = text.indexOf(highlight);
+  if (i < 0) return <>{text}</>;
+  return <>{text.slice(0, i)}<u className="decoration-indigo-600 underline-offset-4">{highlight}</u>{text.slice(i + highlight.length)}</>;
+}
+
 export interface FormattedQuestionTextProps {
   text: string;
   className?: string;

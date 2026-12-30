@@ -25,6 +25,7 @@ export type Subtype =
   | "info_retrieval";        // Alias cho information_retrieval
 
 export interface ExamOption {
+  highlight?: string;
   id: string; // "1", "2", "3", "4"
   text: string;
 }
@@ -82,6 +83,7 @@ export interface ExamQuestion {
 }
 
 export interface ExamPassage {
+  highlights?: string[];
   id: string;
   title?: string;
   text: string;

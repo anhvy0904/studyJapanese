@@ -2444,6 +2444,16 @@ Dấu 《 》 ghi âm đọc trong ngữ cảnh, chỉ dùng khi phát tiếng N
 - 駅前《えきまえ》の【*古い*映画館《えいがかん》】が閉館《へいかん》した。 — Rạp chiếu phim lâu đời trước ga đã đóng cửa. — rạp chiếu phim lâu đời
 - 友達《ともだち》と【*楽しい*時間《じかん》を過《す》ごした】。 — Tôi đã có khoảng thời gian vui vẻ bên bạn bè. — trải qua khoảng thời gian vui vẻ
 
+- 雨《あめ》の後《あと》、庭《にわ》に【新《あたら》しい草《くさ》が*生えた*】。 — Sau cơn mưa, cỏ mới mọc trong vườn. — cỏ mới mọc
+- 寒《さむ》い夜《よる》は《わ》【母《はは》のスープが*恋しく*なる】。 — Vào những đêm lạnh tôi lại nhớ món súp mẹ nấu. — thấy nhớ món súp của mẹ
+- 雨《あめ》で【*地面*がぬれている】ので、ゆっくり歩《ある》こう。 — Mưa làm mặt đất ướt nên mình đi chậm thôi. — mặt đất đang ướt
+- 歌《うた》い始《はじ》める前《まえ》に【*呼吸*を整《ととの》える】。 — Tôi điều hòa nhịp thở trước khi bắt đầu hát. — điều hòa nhịp thở
+- 駅《えき》で【*困って*いる人《ひと》】に声《こえ》をかけた。 — Tôi đã hỏi thăm một người đang gặp khó khăn ở ga. — người đang gặp khó khăn
+- 駅前《えきまえ》の【*薬局*で薬《くすり》を買《か》った】。 — Tôi đã mua thuốc ở hiệu thuốc trước ga. — mua thuốc ở hiệu thuốc
+- 【*他人*の物《もの》】を勝手《かって》に使《つか》っては《わ》いけない。 — Không được tự tiện dùng đồ của người khác. — đồ của người khác
+- 【*泣いて*いる子《こ》】にハンカチを渡《わた》した。 — Tôi đưa khăn tay cho đứa trẻ đang khóc. — đứa trẻ đang khóc
+- 祖母《そぼ》が【着物《きもの》の*帯*を結《むす》んでくれた】。 — Bà đã thắt đai kimono giúp tôi. — thắt đai kimono cho tôi
+
 ## Âm thanh và sắc thái
 
 - 朝《あさ》から【頭《あたま》が*がんがん*する】。 — Từ sáng tôi đã đau đầu như búa bổ. — đầu đau như búa bổ

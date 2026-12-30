@@ -1,6 +1,6 @@
 "use client";
 import { reviewQuestion } from '@/lib/examCorrections';
-import { FormattedQuestionText } from './FormattedQuestionText';
+import { FormattedOptionText, FormattedQuestionText } from './FormattedQuestionText';
 import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState } from "react";
@@ -822,9 +822,15 @@ export function AdminReviewEditor({
                 <details className="mb-4 rounded-xl bg-emerald-50 p-4 text-sm">
                   <summary className="cursor-pointer font-bold">Xem trước nội dung học viên thấy</summary>
                   <p lang="ja" className="my-3 text-lg"><FormattedQuestionText text={preview.questionText}/></p>
-                  {preview.options.map(o=><p key={o.id}>{o.id}. {o.text} {preview.review.status==='verified' && preview.correctOptionId ? ' · '+(preview.explanation.optionReasonsVi[o.id] || '') : ''}</p>)}
+                  {preview.options.map(o=><p key={o.id}>{o.id}. <FormattedOptionText option={o}/> {preview.review.status==='verified' && preview.correctOptionId ? ' · '+(preview.explanation.optionReasonsVi[o.id] || '') : ''}</p>)}
                   {preview.review.status==='verified' && preview.correctOptionId ? <p>{preview.explanation.correctReasonVi}</p> : <p>Câu đang chờ duyệt, chưa tính điểm.</p>}
                 </details>
+                {currentQ.review.notes && (
+                  <details className="rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+                    <summary className="cursor-pointer font-semibold">Nguồn và ghi chú đối chiếu</summary>
+                    <p className="mt-2 whitespace-pre-line break-words">{currentQ.review.notes}</p>
+                  </details>
+                )}
                 <textarea
                   value={currentQ.questionText}
                   onChange={(e) => updateQuestion({ ...currentQ, questionText: e.target.value })}
