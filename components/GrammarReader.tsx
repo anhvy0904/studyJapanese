@@ -27,7 +27,7 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
   const unit=path.lookup.get(l.id);
   const [anchor,setAnchor]=useState('');
   const [ruby,setRuby]=useState(true);
-  const audio=useCardAudio();
+  const audio=useCardAudio(12000);
   const [playing,setPlaying]=useState('');
   const {notes,change,ready,error}=useNotebook();
   const [back,setBack]=useState({point:'',href:''});
@@ -180,11 +180,11 @@ export function GrammarReader({lesson:l,questions,next}:{lesson:GrammarLesson;qu
       {p.examples.map((e,j)=><div key={e.ja} className="border-l-4 border-emerald-100 pl-3">
         <span id={'example-'+p.id+'-'+j}><Sentence text={e.ruby} show={ruby}/></span>
         <div className="flex items-start gap-4">
-          <button aria-describedby={'example-'+p.id+'-'+j} className="font-semibold text-emerald-800" onClick={()=>{setPlaying(p.id);audio.speak(e.ja)}}><span aria-hidden="true">▷</span> Nghe</button>
+          <button aria-describedby={'example-'+p.id+'-'+j} className="font-semibold text-emerald-800" onClick={()=>{setPlaying(p.id+'-'+j);audio.speak(e.ja)}}><span aria-hidden="true">▷</span> Nghe</button>
           <details className="min-w-0"><summary aria-describedby={'example-'+p.id+'-'+j} className="cursor-pointer py-2.5">Bản dịch</summary>{e.vi}</details>
         </div>
+        {audio.error&&playing===p.id+'-'+j&&<p role="status" className="text-sm text-amber-900">{audio.error}</p>}
       </div>)}
-      {audio.error&&playing===p.id&&<p role="status" className="text-sm text-amber-900">{audio.error}</p>}
       <details>
         <summary className="cursor-pointer font-semibold text-emerald-800">Tự đặt câu hoặc luyện dịch</summary>
         <p className="py-2">Hãy tự viết một câu dùng {p.pattern}, hoặc dịch câu “{p.examples[1].vi}” sang tiếng Nhật.</p>

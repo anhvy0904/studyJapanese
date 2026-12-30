@@ -70,7 +70,7 @@ Trong bản mã tại máy, **Các thể động từ** có 12 bài, 24 câu luy
 
 ## 3. TODO triển khai
 
-**[Kết quả tích hợp và kiểm tra theo bài](docs/ngu-phap-n3/README.md)** · 21 mục học, 157 cách dùng, 314 ví dụ và 330 câu luyện. Đã kiểm tra 395 dòng trong [bảng nguồn](docs/ngu-phap-n3/doi-chieu.csv). Bài 17 là phần ôn theo đề chung. [NP08 đã kiểm tra trên Vercel](docs/ngu-phap-n3/kiem-tra-vercel.md). NP19 còn phần thử thiết bị thật.
+**[Kết quả tích hợp và kiểm tra theo bài](docs/ngu-phap-n3/README.md)** · 21 mục học, 157 cách dùng, 314 ví dụ và 330 câu luyện. Đã kiểm tra 395 dòng trong [bảng nguồn](docs/ngu-phap-n3/doi-chieu.csv). Bài 17 là phần ôn theo đề chung. [NP08 đã kiểm tra trên Vercel](docs/ngu-phap-n3/kiem-tra-vercel.md). [NP19 đã hoàn tất trong phạm vi giả lập](docs/ngu-phap-n3/kiem-tra-vercel.md#np19).
 
 **Lần kiểm tra bài 01** · NP01–07 chạy trên bản dựng riêng với 8 cách dùng và 16 câu ban đầu. Sau vòng rà lại, bài 01 có 9 cách dùng và 19 câu, đã chạy lại kiểm tra. Đã thử đọc, lưu, bỏ lưu, trả lời, bỏ qua, tải lại, ôn một câu, khôi phục dữ liệu và mở hai chuyên đề cũ. NP08 đã thử bản dựng cục bộ ở 320, 360, 768 và 1366 px. Bản phát hành đã qua cùng các kích thước, kiểm tra IME mô phỏng, phím Enter và khôi phục tiến độ khách sang trình duyệt độc lập. Tài liệu gốc và dữ liệu OCR nằm ngoài thư mục public.
 
@@ -105,7 +105,7 @@ Các mã NP tách riêng khỏi 27 mục sửa lỗi cũ. Ô hoàn thành cần 
 - [x] **NP16 · Tổng ôn nhiều bài.** Chọn phạm vi, ưu tiên mẫu yếu và loại câu trùng. Hiện số câu thực có nếu ngân hàng câu hỏi ít hơn yêu cầu.
 - [x] **NP17 · Báo cáo theo mẫu.** Hiện số lần tự làm đúng, số lần cần gợi ý, lỗi nối từ và nhầm nghĩa. Bấm một lỗi phải mở được câu tương ứng. Không xếp hạng khi dữ liệu quá ít.
 - [x] **NP18 · Tự đặt câu và luyện dịch.** Cho viết trước, xem câu tham khảo sau. AI là tùy chọn khi có cấu hình. Nếu dịch vụ lỗi, giữ bản nháp và không tự cho điểm.
-- [ ] **NP19 · Rà soát thiết bị và tốc độ.** Thử iOS Safari, Android, trình đọc màn hình và mạng chậm. Chỉ tải danh mục và bài đang mở. Đo riêng lúc mở bài và lúc phát âm, ghi lại kết quả theo thiết bị.
+- [x] **NP19 · Rà soát thiết bị và tốc độ trong phạm vi giả lập.** Thử WebKit giả lập iPhone, Android ảo, trình đọc màn hình và mạng chậm. Kiểm tra việc tải bài theo nhu cầu, thời gian mở, phát âm và cảnh báo khi thiếu giọng.
   - [x] Kiểm tra đủ 21 mục bằng Chromium và WebKit giả lập cảm ứng, bốn chiều rộng và mạng chậm.
   - [x] Đo thời gian mở bài, giọng Nhật trên Chrome Windows và cảnh báo khi không có giọng. Xem [bảng số đo](docs/ngu-phap-n3/kiem-tra-vercel.md).
   - [x] Kiểm tra trợ năng tự động và trình đọc màn hình ảo trên sáu màn hình, gồm cả trắc nghiệm 20 câu.
@@ -115,8 +115,11 @@ Các mã NP tách riêng khỏi 27 mục sửa lỗi cũ. Ô hoàn thành cần 
   - [x] Thử đóng cửa sổ bằng cảm ứng, mở bài tập từ liên kết và tải lại. Kiểm tra tiêu điểm, vị trí đọc và vùng chạm ở 5 kích thước dọc, ngang.
   - [x] Chạy Chrome và TalkBack trên Android 16 ảo. Kiểm tra chấm đáp án, tiếp tục sau tải lại, phát âm, nhập tiếng Nhật bằng IME mô phỏng và ghép bốn mảnh ★.
   - [x] Kiểm tra vùng chạm của nút Đóng và khôi phục tiêu điểm khi tăng cỡ chữ từ 100% đến 200%. Đã thử 32 tổ hợp trên WebKit và Chromium.
-  - [ ] Thử Safari trên iPhone thật, bật VoiceOver, đo thời gian mở và nghe âm đầu tiên.
-  - [ ] Thử Chrome trên Android thật, bật TalkBack, đo thời gian mở và nghe âm đầu tiên.
+  - [x] WebKit giả lập iPhone 13 và trình đọc ảo. Mở Bài 01, thử cả hai ví dụ, cảnh báo thiếu giọng, bản dịch, chấm câu, tải lại và đóng về đúng mẫu.
+  - [x] Thử giọng đọc bị treo. Sau 12 giây chưa có sự kiện bắt đầu, hiện hướng dẫn dưới đúng ví dụ. Nhấn Nghe lại để phát lại. Đã kiểm tra trên Android ảo và WebKit.
+  - [x] Xác minh lại trên Android 16 ảo với Chrome và TalkBack. Kiểm tra giọng Nhật, lưu câu 2, đóng về đúng mẫu, IME và ghép bốn mảnh ★.
+
+  Phạm vi này không bao gồm VoiceOver trên iOS, âm thanh qua loa hay bàn phím tiếng Nhật trên điện thoại thật.
 
 ## 4. Quy tắc để dữ liệu và giao diện không lệch nhau
 

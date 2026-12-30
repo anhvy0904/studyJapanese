@@ -90,7 +90,7 @@ export async function playFace(seconds: number, lines: SpeechLine[], signal: Abo
   }
 }
 
-export function speakJapanese(text: string, signal: AbortSignal, speed = 1) {
+export function speakJapanese(text: string, signal: AbortSignal, speed = 1, startTimeoutMs = 0) {
   return new Promise<void>((resolve, reject) => {
     signal.throwIfAborted();
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
@@ -108,7 +108,14 @@ export function speakJapanese(text: string, signal: AbortSignal, speed = 1) {
     voice.lang = 'ja-JP';
     voice.rate = speed;
     if (japanese) voice.voice = japanese;
+    let startup: ReturnType<typeof setTimeout> | undefined;
+    function clearStartup() {
+      if (startup !== undefined) clearTimeout(startup);
+      startup = undefined;
+      voice.onstart = null;
+    }
     function cleanup() {
+      clearStartup();
       signal.removeEventListener('abort', abort);
       voice.onend = null;
       voice.onerror = null;
@@ -121,6 +128,16 @@ export function speakJapanese(text: string, signal: AbortSignal, speed = 1) {
     signal.addEventListener('abort', abort, { once: true });
     voice.onend = () => { cleanup(); resolve(); };
     voice.onerror = () => { cleanup(); reject(new Error('Chưa phát được giọng Nhật.')); };
+    // A mobile engine can report speaking without emitting start, end or error.
+    // Only bound the startup delay. Never cut off an utterance after it starts.
+    if (startTimeoutMs > 0) {
+      voice.onstart = clearStartup;
+      startup = setTimeout(() => {
+        cleanup();
+        reject(new Error('Giọng Nhật chưa phản hồi. Nhấn Nghe để thử lại.'));
+        synth.cancel();
+      }, startTimeoutMs);
+    }
     try { synth.speak(voice); }
     catch (error) { cleanup(); reject(error); }
   });

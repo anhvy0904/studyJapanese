@@ -341,6 +341,27 @@ async function run() {
     const tree=await mobile.send('Accessibility.getFullAXTree');
     assert.ok(tree.nodes.some(n=>n.role?.value==='heading'&&n.name?.value.includes('Bắt đầu')));
     console.log('Chromium 390x844, 120 ms latency, 450 kB/s, load and audio fallback (ms)',opened,warning);
+    // Reproduce an Android engine that accepts a phrase but emits no events.
+    await sample.evaluate(()=>{
+      window.audioProbe={played:0,cancelled:0};
+      Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+        getVoices:()=>[{lang:'ja-JP'}],
+        cancel(){window.audioProbe.cancelled++},
+        speak(voice){
+          if(++window.audioProbe.played===2){voice.onstart();voice.onend()}
+        },
+      }});
+      Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class {}});
+    });
+    const secondAudio=sample.locator('#m-start button[aria-describedby="example-start-1"]');
+    await secondAudio.tap();
+    const warningText=sample.getByText('Giọng Nhật chưa phản hồi. Nhấn Nghe để thử lại.',{exact:true});
+    await warningText.waitFor({timeout:20000});
+    assert.ok(await secondAudio.evaluate(el=>el.parentElement.parentElement.querySelector('[role=status]')!==null));
+    await secondAudio.tap();
+    await warningText.waitFor({state:'detached'});
+    assert.deepEqual(await sample.evaluate(()=>window.audioProbe),{played:2,cancelled:1});
+    console.log('OK silent mobile speech timeout and retry on the same example');
     await sample.close();
     assert.deepEqual(errors,[]);
   } finally {
