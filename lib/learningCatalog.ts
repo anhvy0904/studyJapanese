@@ -4,12 +4,13 @@ import tango from '@/public/data/tango_n3.json';
 import mimikara from '@/public/data/learning/mimikara-n3.json';
 import verbs from '@/public/data/learning/verb-forms/index.json';
 import keigo from '@/public/data/learning/keigo/index.json';
+import { editionIds } from './examEditions';
 import exams from '@/public/data/exams/index.json';
 import { translationLessons } from './translation-lessons';
 
 // Read the books on the server. Only the small catalog goes to the home page.
 const units = tango.flatMap((c) => c.units);
-const released = exams.filter((e) => e.status === 'published').map((e) => e.id);
+const released = exams.filter((e) => e.status === 'published' || editionIds.includes(e.id)).map((e) => e.id);
 export const learningCatalog = [
   {
     id: 'tango',

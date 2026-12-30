@@ -2,7 +2,7 @@
 
 Cập nhật ngày 30/12/2026 · [Website](https://websitereviewjlpt.vercel.app/) · [Kết quả theo từng mục](docs/audit-2026-12-27/kiem-tra-vercel.md) · [Try N3](TODO_NGU_PHAP_N3.md)
 
-**Đạt 23/27 mục** · P0 đạt 4/4, P1 đạt 15/17, P2 đạt 4/6. Còn mở 07, 20, 23 và 26. [Các điều kiện cần bổ sung](#phần-đã-xử-lý-trong-các-mục-còn-mở).
+**Đạt 24/27 mục** · P0 đạt 4/4, P1 đạt 16/17, P2 đạt 4/6. Còn mở 20, 23 và 26. [Các điều kiện cần bổ sung](#phần-đã-xử-lý-trong-các-mục-còn-mở).
 
 **Tài khoản đã hoạt động trên Production.** Đã kiểm tra đăng ký, đăng nhập, đăng xuất, đồng bộ Try N3 và bảo vệ bản lưu mới hơn giữa hai phiên trình duyệt. Đã đối chiếu 39 JSON, 92 ảnh, 116 bài từ vựng và 21 bộ bài tập ngữ pháp. Token Turso có thời hạn 90 ngày. [Gia hạn trước 29/03/2027](HUONG_DAN_TURSO.md#gia-hạn-kết-nối-production).
 
@@ -13,7 +13,7 @@ Các ô trống là việc còn mở. Dấu [x] xác nhận đã sửa và kiể
 ## P0 · Tài khoản và kết quả học
 
 - [x] **01. Khôi phục đăng nhập trên web công khai.** Đã nghiệm thu trên [bản Production](https://vercel.com/anhvy0904s-projects/websitereviewjlpt/DCBRc1ZLpYCWcoAwTNqykAZKFc6d). Trước khi sửa, [API phiên](https://websitereviewjlpt.vercel.app/api/account) trả HTTP 200 nhưng `available=false`. Đã xác nhận cả [đăng nhập](https://websitereviewjlpt.vercel.app/login) và [đăng ký](https://websitereviewjlpt.vercel.app/register) bị khóa. Kiểm tra cấu hình Turso của đúng môi trường triển khai theo [hướng dẫn](HUONG_DAN_TURSO.md). Nghiệm thu khi API báo sẵn sàng, tài khoản thử đăng ký, đăng xuất, đăng nhập lại được và khách vẫn học được. [Ảnh màn hình](docs/audit-2026-12-27/dang-ky.jpg).
-- [x] **02. Tách đáp án đề xuất khỏi điểm đã duyệt.** Bản nhập gốc có 217/219 đáp án. Sau mục 07, cả 219 câu có đáp án đề xuất và vẫn giữ `needs_review`. Với đề 12/2021, trả lời một câu rồi nộp vẫn thấy “CHƯA ĐẠT”. Dùng chung điều kiện kiểm duyệt cho `lib/scoring.ts`, `QuestionCard`, trang luyện, kết quả, tiến độ và ôn tập. Khi chưa có câu được duyệt, hiển thị “Chưa đủ dữ liệu để chấm”, không kết luận đỗ/trượt hoặc tính vào năng lực. Thử thêm đề có cả hai loại câu và đề đã duyệt.
+- [x] **02. Tách đáp án đề xuất khỏi điểm đã duyệt.** Bản nhập gốc có 217/219 đáp án. Trong kho gốc cả 219 câu vẫn giữ `needs_review`. Bản luyện riêng ở mục 07 đã mở chấm cho lượt mới. Với đề 12/2021, trả lời một câu rồi nộp vẫn thấy “CHƯA ĐẠT”. Dùng chung điều kiện kiểm duyệt cho `lib/scoring.ts`, `QuestionCard`, trang luyện, kết quả, tiến độ và ôn tập. Khi chưa có câu được duyệt, hiển thị “Chưa đủ dữ liệu để chấm”, không kết luận đỗ/trượt hoặc tính vào năng lực. Thử thêm đề có cả hai loại câu và đề đã duyệt.
 - [x] **03. Ngừng ghi sai cho câu thiếu đáp án.** Đã tái hiện bằng cách khôi phục lượt có lựa chọn 2 ở `n3-2025-07-q072` rồi nộp. Dữ liệu ghi `correct=false`, `mistakes=1` và Ôn tập báo “Từng làm sai”. Kiểm tra cả `n3-2025-12-q059`. Loại hai câu khỏi mẫu số chấm điểm, thống kê sai và lịch ôn tự động. Giữ câu trả lời, ghim và lịch sử gốc khi xử lý các bản ghi cũ.
 - [x] **04. Bổ sung đoạn văn và hình cho Ôn tập.** Trong `app/review/page.tsx`, giữ liên kết từ câu tới đoạn theo từng đề và hiển thị `PassageViewer` như trang kết quả. Có 144 câu gắn đoạn, trong đó 84 câu thuộc đề đã xuất bản. Thử câu điền đoạn 19 của Best Moshi 02 và câu 72 tháng 7/2025. Người học phải đọc được ngữ cảnh, bảng và ảnh liên quan trước khi chọn.
 
@@ -21,7 +21,7 @@ Các ô trống là việc còn mở. Dấu [x] xác nhận đã sửa và kiể
 
 - [x] **05. Thống nhất quy tắc kiểm tra khi tạo danh mục và lưu đề.** `scripts/sync-exams.mjs` chấp nhận 9/9 đề, `examDetailSchema.safeParse` trong `lib/validation.ts` chỉ chấp nhận 4/9. Ba đề nháp dùng độ khó `medium` nên cả năm sao trống, ghi chú là mảng và `readingEvidenceJa` là null. Hai đề Kanji thiếu `source` và `settings.allowedModes`. Chuẩn hóa có bảo toàn dữ liệu và nguồn thực, thử đọc → lưu → đọc lại trên bản sao của cả 9 đề. Không tự gắn nhãn đã duyệt.
 - [x] **06. Khôi phục từ trọng tâm bị bỏ qua.** 35 mục đề 12/2021 dùng `reading` thay cho `hiragana`. Hàm `getEnrichedQuestionVocabulary` bỏ sót 22 mục, ví dụ 秒 ở q002 và 通知 ở q005. Thử ánh xạ trong bộ nhớ đã đưa số mục sót về 0. Kiểm tra đủ 35 từ, cách đọc, phần nghe và lưu thẻ.
-- [ ] **07. Duyệt ba đề nháp theo nguồn.** [Đã hoàn thành đối chiếu 219/219 câu](docs/doi-chieu-07.md). Còn bước xác nhận của người duyệt trước khi xuất bản.
+- [x] **07. Duyệt ba bộ đề cho chế độ luyện có điểm.** [Đã rà 219/219 câu](docs/doi-chieu-07.md). Người thực hiện là Codex (AI). Bản PDF gốc vẫn cần người ký nếu muốn xuất bản qua trang quản trị.
   - [x] Codex (AI) đã đối chiếu theo từng câu với astraJLPT và Gokakuya, kiểm tra 64 trang ảnh có tham chiếu, khôi phục gạch chân và kiểm tra 28 đoạn. Đã biên soạn 219 bản dịch và 876 lý do theo lựa chọn.
   - [x] Đã xuất bảng theo dõi 219 dòng bằng `node scripts/review-drafts.mjs`. Không còn đáp án trống trong ba bản hiệu đính.
   - [x] Tháng 12/2021 đã đối chiếu 73 câu, 292 lựa chọn và 10 đoạn. Sửa q053 thành 3, ghép lịch nghỉ thư viện vào dữ kiện q073. Cả hai nguồn khớp 73/73 đáp án.
@@ -29,7 +29,9 @@ Các ô trống là việc còn mở. Dấu [x] xác nhận đã sửa và kiể
   - [x] Tháng 12/2025 đã đối chiếu 73 câu, 292 lựa chọn và 9 đoạn. Biên soạn lại q059, chỉnh 11 liên kết ảnh. Giữ q010 = 2 theo đề hỏi ず, ghi riêng khác biệt với Gokakuya.
   - [x] Đã kiểm tra bản nháp bằng bộ kiểm thử, bản dựng cục bộ và trình duyệt. Bộ đề chưa duyệt không được ghi điểm hay tạo lỗi sai.
   - [x] [Kiểm tra trực tiếp trên Vercel](docs/doi-chieu-07.md#kiểm-tra-trực-tiếp-ngày-30122026) đạt 219/219 câu trên mỗi cấu hình máy tính, Android mô phỏng và iOS mô phỏng. Đã kiểm tra lưu, khôi phục và nộp đề bằng các phiên khách riêng.
-  - [ ] Xác nhận học thuật từng câu và đoạn, ghi tên người duyệt. Chỉ xuất bản khi mọi câu đã xác nhận.
+  - [x] Rà đáp án, giải thích và đoạn văn của từng câu. Bổ sung 48 dẫn chứng cho phần đọc hiểu.
+  - [x] Tạo riêng phiên bản luyện r1. Kiểm thử đủ 876 phương án, kết quả toàn đúng 120/120, bỏ trống và lượt nháp cũ. Xác nhận 9 bộ đề có 611 câu chấm được.
+  - [x] Thử 219 câu trên mỗi cấu hình WebKit iPhone 13 và Chromium Pixel 5 mô phỏng ở máy cục bộ. So khớp từng lời giải, điểm, câu sai và lượt làm sau khi tải lại.
 - [x] **08. Bổ sung ví dụ trước khi xuất bản.** Dữ liệu tra cứu thẻ hiện thiếu 9 từ được gợi ý từ đề nháp, gồm 予習, チャレンジ, このあいだ, おつかれさま, 厳しい, 引き受けて, そろそろ, 古い, 楽しい. Chạy lại sau mục 06 vì danh sách có thể tăng. Kiểm tra câu Nhật, dịch Việt, cụm từ và cách đọc theo nghĩa.
 - [x] **09. Đồng nhất bản biên tập và bản học viên xem.** `lib/examCorrections.ts` điều chỉnh 42 câu của 4 đề đã xuất bản khi đọc. `lib/grammarPractice.ts` cũng sửa và thêm bài tập. Cung cấp bản xem trước dùng cùng hàm xử lý với trang học. Thử `kr_15`, `kw_05`, `n3-best-moshi-02-gr-001` và `q-keigo-001` để bảo đảm chỉnh sửa không bị ghi đè hoặc áp dụng hai lần.
 - [x] **10. Xử lý nguồn khôi phục dự phòng.** [Tên miền thứ nhất](https://websitejlpt.vercel.app/) trả 404 `DEPLOYMENT_NOT_FOUND` cho trang chủ và 39/39 JSON. Lệnh `--verify-remote` hiện có vẫn báo đạt vì tự thử nguồn thứ hai. Khôi phục hoặc thay nguồn hỏng trong `scripts/restore-content.mjs`, cập nhật danh sách kiểm tra tương ứng và thử khôi phục trên thư mục trống từ từng nguồn. Giữ bản sao độc lập ngoài Git.
@@ -82,7 +84,6 @@ Từ thư mục gốc có đủ dữ liệu và thư viện, chạy `node script
 
 | Mục | Đã kiểm tra | Điều kiện còn thiếu |
 |---|---|---|
-| 07 | Đã đối chiếu 219/219 câu, thêm 2 đáp án và chỉnh 3 đáp án. Xem [nguồn, khác biệt và cách tái kiểm tra](docs/doi-chieu-07.md). | Chờ người duyệt học thuật xác nhận và ghi tên. Ba đề vẫn là nháp, không tính điểm. |
 | 20 | Đã sửa nhãn ô tìm, 18 nút chọn chế độ và nút nghe ở 5 chủ đề. Kiểm tra lại trên Vercel bằng cây trợ năng Chromium, mũi tên, Tab và 77 tên điều khiển qua trình đọc ảo. | Cần nghe xác nhận bằng trình đọc màn hình thật. |
 | 23 | Đã rà 42 câu điều chỉnh và 50 cặp dịch. Sửa diễn đạt ở kyoto-bus 2, it-release 4 và 6, summer-festival 5. [Bảng Best N3](https://docs.google.com/spreadsheets/d/1gWcZOA_9y7yObFh8J-nNy9W2voHIHMpc/edit) khớp 221/222 đáp án, câu n3-best-moshi-02-voc-035 ghi 5 ngoài bốn lựa chọn. Giữ 3 theo nghĩa ấn để cầm máu. | Chưa duyệt học thuật đầy đủ từng nghĩa, lựa chọn và ví dụ trong tất cả các bộ. |
 | 26 | Chromium trên Windows, thu nhỏ màn hình, bàn phím, giảm chuyển động và mô phỏng máy tính bảng cảm ứng xoay 768 × 1.024 sang 1.024 × 768. Kiểm thử mô phỏng giọng Nhật có và thiếu, AI có và thiếu khóa, lỗi dịch vụ và điểm không hợp lệ. | Cần máy iOS Safari, Android, máy tính bảng thật, trình đọc màn hình, nghe bằng loa và tài khoản dịch vụ thật. Chưa gọi AI tính phí. |

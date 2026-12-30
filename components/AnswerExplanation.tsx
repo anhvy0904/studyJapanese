@@ -369,9 +369,11 @@ export function AnswerExplanation({
             </div>
           )}
 
-          <div className="text-slate-800 font-medium text-sm leading-relaxed">
-            <AnnotatedTextWithHanViet text={explanation.summaryVi} />
-          </div>
+          {explanation.summaryVi !== explanation.correctReasonVi && (
+            <div className="text-slate-800 font-medium text-sm leading-relaxed">
+              <AnnotatedTextWithHanViet text={explanation.summaryVi} />
+            </div>
+          )}
           <div className="text-slate-700 text-sm leading-relaxed bg-white/70 p-3.5 rounded-xl border border-slate-200/70">
             <AnnotatedTextWithHanViet text={explanation.correctReasonVi} />
           </div>
@@ -483,9 +485,9 @@ export function AnswerExplanation({
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700">
               <Quote className="w-4 h-4" />
-              <span>Câu văn bằng chứng trong bài đọc (Evidence)</span>
+              <span>Dẫn chứng trong bài đọc</span>
             </div>
-            <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 font-japanese text-indigo-950 text-sm leading-relaxed">
+            <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 font-japanese text-indigo-950 text-sm leading-relaxed whitespace-pre-line">
               {explanation.readingEvidenceJa}
             </div>
           </div>

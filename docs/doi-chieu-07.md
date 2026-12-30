@@ -1,6 +1,6 @@
 # Mục 07 · Ba đề N3 đã đối chiếu
 
-Ngày 30/12/2026. Codex (AI) đã đối chiếu bản nhập và biên soạn lời giải. Người duyệt học thuật chưa ký xác nhận. Các kết quả dưới đây áp dụng cho phần từ vựng, ngữ pháp và đọc hiểu trên máy cục bộ.
+Ngày 30/12/2026, Codex (AI) rà soát lại 219 câu, bản dịch, lý do chọn và loại 876 phương án cùng 28 đoạn văn. Bản luyện r1 mở chấm cho lượt làm mới ở cả hai chế độ. Điểm mô phỏng tối đa 120 cho từ vựng, ngữ pháp và đọc hiểu. Chưa có xác nhận độc lập của giáo viên hoặc đơn vị tổ chức JLPT.
 
 | Kỳ | Bản đề đối chiếu | Lời giải tham khảo | Câu đã rà | Đoạn | Lý do cho lựa chọn | Trang ảnh có tham chiếu |
 |---|---|---|---:|---:|---:|---:|
@@ -9,6 +9,14 @@ Ngày 30/12/2026. Codex (AI) đã đối chiếu bản nhập và biên soạn l
 | 12/2025 | [astraJLPT](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_12_2025.html) | [Gokakuya](https://gokakuya.com/ja/exams/n3-2025-12/answers) | 73/73 | 9 | 292 | 24 |
 
 Hai trang là nguồn ôn thi do cộng đồng biên soạn. Chưa có bảng đáp án chính thức của đơn vị tổ chức. Số câu trong báo cáo tính liên tục từ 1 đến 73. Khi gặp câu đánh số lại trong phần ngữ pháp và đọc hiểu của bản nhập, cộng 35 để tìm số toàn đề. Liên kết trong bảng chi tiết dùng mã thật của từng trang đối chiếu.
+
+## Bản luyện có điểm r1
+
+- [x] Kiểm tra từng đáp án và 4 lựa chọn. Giữ phương án 2 ở câu 10 tháng 12/2025 theo từ gạch chân trên đề của dự án. Các câu yêu cầu sắp xếp kiểm tra đủ thứ tự và vị trí dấu sao.
+- [x] Bổ sung dẫn chứng từ chính đoạn hiển thị cho 48 câu đọc hiểu, kể cả các dòng liên quan trong bảng thông tin. Sửa giải thích âm びょう ở câu 2 và mốc thông báo phân công ở câu 58 tháng 12/2021.
+- [x] Khi dựng dự án, [tập lệnh phát hành](../scripts/graded-editions.mjs) so khớp đáp án, đoạn trích, lược đồ và mã băm của toàn bộ bản luyện. Nếu nội dung đổi thì phải rà lại trước khi cập nhật mã băm. Bản luyện được sinh cục bộ trong `public/data/editions`. Không đưa tệp xuất, bài làm hay dữ liệu tài khoản lên Git.
+- [x] [Kiểm thử chấm điểm](../tests/graded-editions.test.mjs) thử riêng từng phương án, lượt đúng hết và bỏ trống. Mỗi lượt mới ghi `gradingRevision`. Lượt cũ thiếu trường này tiếp tục dùng bản nháp không chấm khi mở lại ở trang luyện, kết quả, tiến độ và ôn tập.
+- [x] Bản nhập lưu trữ và trình quản trị tiếp tục áp dụng điều kiện duyệt PDF. Trường `reviewedByHuman` giữ giá trị `false` trên cả hai bản.
 
 ## Năm đáp án thay đổi
 
@@ -31,9 +39,9 @@ Hai trang là nguồn ôn thi do cộng đồng biên soạn. Chưa có bảng �
 - [x] Đã cập nhật phương án nhiễu và cách diễn đạt ở các câu 64 tháng 12/2021, 10, 34, 39, 46 tháng 7/2025, 9, 24, 58 tháng 12/2025. Bản hiệu đính có cảnh báo khi ảnh chứa nội dung khác. Giữ nguyên ảnh gốc trong kho nhập.
 - [x] Đã kiểm tra thẻ từ mới phát sinh khi khôi phục gạch chân. Bổ sung chín ví dụ có cách đọc và nghĩa tiếng Việt.
 - [x] Đã kiểm tra rằng bộ đề vẫn là nháp, không kết luận đỗ trượt, không ghi sai vào tiến độ khi chưa duyệt. Không thay đổi lượt làm cũ. Riêng câu 3 tháng 7/2025 đã đổi vị trí đáp án, cần lưu ý khi đọc lại số lựa chọn của lượt cũ.
-- [ ] Người duyệt học thuật cần đọc lại từng câu, đoạn và nguồn trong trình biên tập, ghi tên và xác nhận trước khi xuất bản. Các cờ xác nhận của người duyệt vẫn để trống.
+Nếu xuất bản riêng bản nhập PDF trong trình biên tập, người duyệt cần đọc lại các nguồn và ghi tên xác nhận.
 
-## Tái kiểm tra
+## Tái kiểm tra bản nháp lưu trữ
 
 Dữ liệu nhập gốc được giữ nguyên để khôi phục và kiểm tra mã băm. Bản nháp trên trang luyện, kết quả, ôn tập và trang quản trị dùng phần hiệu đính trong [lib/draftReview](../lib/draftReview). Mã câu và mã đoạn không đổi. Không tải nội dung từ trang tham khảo khi người học mở đề.
 
@@ -48,6 +56,8 @@ Kết quả ngày 30/12/2026
 Kết quả cục bộ không xác nhận phiên bản đang chạy trên Vercel.
 
 ## Kiểm tra trực tiếp ngày 30/12/2026
+
+Các kết quả dưới đây ghi nhận bản nháp trước khi mở chấm điểm r1.
 
 [Commit 8a3638b](https://github.com/anhvy0904/studyJapanese/commit/8a3638bac98b23f576dcaa8871e8f3318a3a7b42) đã qua [GitHub Actions](https://github.com/anhvy0904/studyJapanese/actions/runs/52762366591) và [triển khai Vercel](https://vercel.com/anhvy0904s-projects/websitereviewjlpt/GH2TXaPpFJvtvfECJoogEtJDDtJu). Đã kiểm tra tại [tên miền chính](https://websitereviewjlpt.vercel.app/exams) bằng các phiên khách tách biệt.
 

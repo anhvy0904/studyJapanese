@@ -1,6 +1,7 @@
 "use client";
 import { canGrade } from '@/lib/scoring';
-import { reviewExam } from '@/lib/examCorrections';
+import { loadAttemptExams } from '@/lib/learnerExams';
+import { attemptPath } from '@/lib/examEditions';
 import StudyOverview from "@/components/StudyOverview";
 import { PondHeader } from '@/components/PondGreeting';
 import { readStudy, needsReview, recordStudyItem } from '@/lib/study';
@@ -47,29 +48,15 @@ export default function ReviewPage() {
     const attempts = getAllAttempts();
     const bookmarks = new Set(getBookmarkedQuestions());
 
-    // Gather unique exams
-    const examIds = Array.from(new Set(attempts.map((a) => a.examId)));
-
-    Promise.all(
-      examIds.map((id) =>
-        fetch(`/data/exams/${id}.json`)
-          .then((res) => (res.ok ? res.json().then(reviewExam) : null))
-          .catch(() => null)
-      )
-    )
-      .then((examsList: (ExamDetail | null)[]) => {
-        const examMap: Record<string, ExamDetail> = {};
-        examsList.forEach((e) => {
-          if (e && e.id) examMap[e.id] = e;
-        });
-
+    loadAttemptExams(attempts)
+      .then((examMap) => {
         const itemsMap: Record<string, ReviewItem> = {};
 
         const study=readStudy();
         const latest=new Set<string>();
         for (const att of attempts.filter(a=>a.status==='completed').sort((a,b)=>
           (b.submittedAt||b.startedAt).localeCompare(a.submittedAt||a.startedAt))) {
-          const exam=examMap[att.examId];
+          const exam=examMap[attemptPath(att)];
           if (!exam) continue;
           for (const q of exam.questions) {
             const key='exam:'+exam.id+':'+q.id;

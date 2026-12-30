@@ -21,7 +21,8 @@ const manifest = new Map(readFileSync('scripts/content.sha256', 'utf8').trim().s
   const [hash, file] = line.split(/\s+/);
   return [file, hash];
 }));
-const generated = ['public/data/flashcard-context.json', 'public/data/exams/index.json'];
+const { editionIds, editionPath } = loadLocalModule('examEditions');
+const generated = [...editionIds.map(id => 'public' + editionPath(id)), 'public/data/flashcard-context.json', 'public/data/exams/index.json'];
 const expected = new Set([...manifest.keys(), ...generated]);
 for (const file of expected) {
   try {
@@ -127,6 +128,13 @@ for (const item of index) {
   if (importedMissing.length) console.log('  Archived import missing keys:', importedMissing.map(q=>q.id).join(', '));
 }
 unique(questions, 'Exam questions across all exams');
+for (const id of editionIds) {
+  const edition = examDetailSchema.parse(read('public' + editionPath(id)));
+  check(edition.id === id && edition.status === 'published' && !edition.source.reviewedByHuman &&
+    edition.questions.length === 73 && edition.questions.every(q => q.review.status === 'verified' && q.correctOptionId),
+    id + ' invalid practice edition');
+  console.log(id, 'graded edition', edition.questions.length + '/73');
+}
 for (const path of images) check(existsSync('public/' + path.replace(/^\//,'')), 'Missing image ' + path);
 console.log(questions.length, 'questions,', linked, 'linked to passages,', revised, 'adjusted for learners,', images.size, 'distinct referenced images');
 

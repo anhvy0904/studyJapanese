@@ -1,5 +1,6 @@
 "use client";
 
+import { learnerIndex, editionIds } from '@/lib/examEditions';
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { ExamIndexItem, ExamAttempt } from "@/lib/types";
@@ -10,7 +11,7 @@ import {Search,BookOpen,Clock,ArrowRight} from "lucide-react";
 
 export default function ExamsPage() {
   const index = useLessonFile<ExamIndexItem[]>('/data/exams/index.json', 'danh sách đề thi');
-  const exams = index.data ?? [];
+  const exams = useMemo(() => index.data?.map(learnerIndex) ?? [], [index.data]);
   const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
 
   // Filters
@@ -131,7 +132,7 @@ export default function ExamsPage() {
                       {exam.title.replace(/\s*\([^)]*\)\s*$/,'')}
                     </h3>
                     <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
-                      {exam.status==='draft'?'Đáp án và lời giải đang được rà soát.':exam.id.includes('kanji')?'Luyện đọc hoặc viết chữ Hán.':'Từ vựng, ngữ pháp và đọc hiểu.'}
+                      {exam.status==='draft'?'Đáp án và lời giải đang được rà soát.':editionIds.includes(exam.id)?'Có chấm điểm · 73 câu kèm lời giải':exam.id.includes('kanji')?'Luyện đọc hoặc viết chữ Hán.':'Từ vựng, ngữ pháp và đọc hiểu.'}
                     </p>
                   </div>
 

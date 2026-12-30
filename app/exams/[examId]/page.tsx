@@ -1,6 +1,6 @@
 "use client";
 
-import { reviewExam } from '@/lib/examCorrections';
+import { loadExam } from '@/lib/learnerExams';
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -33,11 +33,7 @@ export default function ExamDetailPage() {
   useEffect(() => {
     if (!examId) return;
 
-    fetch(`/data/exams/${examId}.json`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error("Không tìm thấy đề thi này");
-        return reviewExam(await res.json());
-      })
+    loadExam(examId)
       .then((data: ExamDetail) => {
         setExam(data);
       })
@@ -122,6 +118,12 @@ export default function ExamDetailPage() {
           </p>
         </div>
 
+        {exam.gradingRevision && (
+          <div className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-950">
+            <p>{exam.description}</p>
+            {activeAttempt && !activeAttempt.gradingRevision && <p className="mt-2 font-semibold">Bạn còn lượt làm trên bản nháp. Hoàn tất lượt đó để bắt đầu lượt mới có điểm trong cùng chế độ.</p>}
+          </div>
+        )}
         {exam.status==='draft'&&<p className="rounded-xl bg-amber-50 p-3 text-amber-900">Bản nháp chưa kiểm duyệt. Đáp án và giải thích có thể thay đổi.</p>}
       </div>
 

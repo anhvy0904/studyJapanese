@@ -1,6 +1,7 @@
 'use client';
 import { canGrade } from '@/lib/scoring';
-import { reviewExam } from '@/lib/examCorrections';
+import { loadAttemptExams } from '@/lib/learnerExams';
+import { attemptPath } from '@/lib/examEditions';
 import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -172,23 +173,12 @@ export default function StudyOverview({
                 }
               }
         }
-        const exams = await Promise.all(
-          Array.from(new Set(attempts.filter((a) => a.status === 'completed').map((a) => a.examId))).map(
-            async (id) => {
-              try {
-                const r = await fetch(`/data/exams/${id}.json`);
-                return r.ok ? reviewExam(await r.json()) : null;
-              } catch {
-                return null;
-              }
-            },
-          ),
-        );
+        const examMap = await loadAttemptExams(attempts.filter(a => a.status === 'completed'));
         const seen = new Set<string>();
         for (const attempt of [...attempts]
           .filter((a) => a.status === 'completed')
           .sort((a, b) => (b.submittedAt || b.startedAt).localeCompare(a.submittedAt || a.startedAt))) {
-          const exam = exams.find((e) => e?.id === attempt.examId);
+          const exam = examMap[attemptPath(attempt)];
           if (!exam) continue;
           for (const q of exam.questions) {
             const key = 'exam:' + attempt.examId + ':' + q.id;
