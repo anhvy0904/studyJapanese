@@ -325,6 +325,7 @@ async function run() {
     },qid);
     console.log('OK result to grammar point and back to exam question');
     const sample=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    await sample.clock.install();
     const mobile=await sample.context().newCDPSession(sample);
     await mobile.send('Network.enable');
     await mobile.send('Network.emulateNetworkConditions',{offline:false,latency:120,downloadThroughput:450000,uploadThroughput:150000});
@@ -356,7 +357,11 @@ async function run() {
     const secondAudio=sample.locator('#m-start button[aria-describedby="example-start-1"]');
     await secondAudio.tap();
     const warningText=sample.getByText('Giọng Nhật chưa phản hồi. Nhấn Nghe để thử lại.',{exact:true});
-    await warningText.waitFor({timeout:20000});
+    // Advance browser time only. Verify both sides of the startup deadline.
+    await sample.clock.fastForward(9000);
+    assert.equal(await warningText.count(),0);
+    await sample.clock.fastForward(3100);
+    await warningText.waitFor();
     assert.ok(await secondAudio.evaluate(el=>el.parentElement.parentElement.querySelector('[role=status]')!==null));
     await secondAudio.tap();
     await warningText.waitFor({state:'detached'});
