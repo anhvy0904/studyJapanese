@@ -5,7 +5,7 @@ import React, { useEffect, useCallback, useState } from "react";
 import { ExamQuestion } from "@/lib/types";
 import { Flag, Star, Check, ArrowRight, ArrowLeft, CheckCircle2, Image as ImageIcon, AlertTriangle } from "lucide-react";
 import { AnswerExplanation } from "./AnswerExplanation";
-import { FormattedQuestionText, getStarSlotInfo } from "./FormattedQuestionText";
+import { FormattedOptionText, FormattedQuestionText, getStarSlotInfo } from "./FormattedQuestionText";
 
 interface QuestionCardProps {
   question: ExamQuestion;
@@ -249,6 +249,11 @@ export function QuestionCard({
                   </button>
                   {showSourceImage && (
                     <div className="mt-3 p-2 rounded-2xl border border-slate-200 bg-slate-50">
+                      {question.tags?.includes('revised_scan') && (
+                        <p className="mb-2 text-sm text-amber-900">
+                          Ảnh gốc có chỗ khác với bản đã hiệu đính. Hãy làm theo câu hỏi và lựa chọn trên trang.
+                        </p>
+                      )}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={question.questionImagePath}
@@ -361,7 +366,7 @@ export function QuestionCard({
                     {opt.id}
                   </span>
                   <span className="font-japanese text-[16px] sm:text-[17px] tracking-wide font-normal break-words">
-                    {opt.text}
+                    <FormattedOptionText option={opt} />
                   </span>
                 </div>
 

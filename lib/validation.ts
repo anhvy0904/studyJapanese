@@ -31,6 +31,7 @@ export const questionExplanationSchema = z.looseObject({
 
 // Schema for Option
 export const examOptionSchema = z.looseObject({
+  highlight: z.string().min(1).optional(),
   id: z.string().min(1, "ID lựa chọn không được để trống"),
   text: z.string().min(1, "Nội dung lựa chọn không được để trống"),
 });
@@ -66,6 +67,7 @@ export const examQuestionSchema = z.looseObject({
 
 // Schema for Passage
 export const examPassageSchema = z.looseObject({
+  highlights: z.array(z.string().min(1)).optional(),
   id: z.string().min(1, "ID bài đọc không được để trống"),
   title: z.string().optional(),
   text: z.string().default(""),

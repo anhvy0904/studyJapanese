@@ -1,15 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
+import { loadLocalModule } from '../scripts/project-module.mjs';
 
 const read = file => JSON.parse(readFileSync(new URL('../public/data/' + file + '.json', import.meta.url), 'utf8'));
-const require = createRequire(import.meta.url);
-const { getHanViet } = require('../.jlpt-data/context/hanviet.js');
-const { getEnrichedQuestionVocabulary } = require('../.jlpt-data/context/kanji-dict.js');
-const { correctedTerm, lessonCardMeaning } = require('../.jlpt-data/context/cardGlossary.js');
-const { fromTango, fromMimikara, hiragana, studyForms, spokenReading } = require('../.jlpt-data/context/vocabulary.js');
-const { reviewExam } = require('../.jlpt-data/context/examCorrections.js');
+const { getHanViet } = loadLocalModule('hanviet');
+const { getEnrichedQuestionVocabulary } = loadLocalModule('kanji-dict');
+const { correctedTerm, lessonCardMeaning } = loadLocalModule('cardGlossary');
+const { fromTango, fromMimikara, hiragana, studyForms, spokenReading } = loadLocalModule('vocabulary');
+const { reviewExam } = loadLocalModule('examCorrections');
 const lookup = read('flashcard-context');
 // Marked multi-word entries include particles whose pronunciation differs from their spelling.
 const particleReadings = new Map([

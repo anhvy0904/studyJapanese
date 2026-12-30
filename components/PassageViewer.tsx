@@ -10,6 +10,21 @@ export interface PassageViewerProps {
   isMobileCollapsible?: boolean;
 }
 
+// Match literal phrases only. A study passage can contain several referenced lines.
+function passageWithUnderlines(passage: ExamPassage) {
+  const { text, highlights } = passage;
+  if (!highlights?.length) return text;
+  const parts: React.ReactNode[] = [];
+  let start = 0;
+  for (const phrase of highlights) {
+    const at = text.indexOf(phrase, start);
+    if (at < 0 || !phrase) continue;
+    parts.push(text.slice(start, at), <u key={at} className="decoration-indigo-600 underline-offset-4">{phrase}</u>);
+    start = at + phrase.length;
+  }
+  return [...parts, text.slice(start)];
+}
+
 export function PassageViewer({
   passage,
   className = "",
@@ -194,7 +209,7 @@ export function PassageViewer({
               fontSizeClasses[fontSize] || fontSizeClasses[18]
             }`}
           >
-            {passage.text}
+            {passageWithUnderlines(passage)}
           </article>
         ) : null}
 

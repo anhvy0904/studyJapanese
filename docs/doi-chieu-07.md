@@ -1,0 +1,48 @@
+# Mục 07 · Ba đề N3 đã đối chiếu
+
+Ngày 30/12/2026. Codex (AI) đã đối chiếu bản nhập và biên soạn lời giải. Người duyệt học thuật chưa ký xác nhận. Các kết quả dưới đây áp dụng cho phần từ vựng, ngữ pháp và đọc hiểu trên máy cục bộ.
+
+| Kỳ | Bản đề đối chiếu | Lời giải tham khảo | Câu đã rà | Đoạn | Lý do cho lựa chọn | Trang ảnh có tham chiếu |
+|---|---|---|---:|---:|---:|---:|
+| 12/2021 | [astraJLPT](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_12_2021.html) | [Gokakuya](https://gokakuya.com/en/exams/n3-2021-12/answers) | 73/73 | 10 | 292 | 15 |
+| 07/2025 | [astraJLPT](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_07_2025.html) | [Gokakuya](https://gokakuya.com/ja/exams/n3-2025-07/answers) | 73/73 | 9 | 292 | 25 |
+| 12/2025 | [astraJLPT](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_12_2025.html) | [Gokakuya](https://gokakuya.com/ja/exams/n3-2025-12/answers) | 73/73 | 9 | 292 | 24 |
+
+Hai trang là nguồn ôn thi do cộng đồng biên soạn. Chưa có bảng đáp án chính thức của đơn vị tổ chức. Số câu trong báo cáo tính liên tục từ 1 đến 73. Khi gặp câu đánh số lại trong phần ngữ pháp và đọc hiểu của bản nhập, cộng 35 để tìm số toàn đề. Liên kết trong bảng chi tiết dùng mã thật của từng trang đối chiếu.
+
+## Năm đáp án thay đổi
+
+| Đã rà | Kỳ và câu | Trước → sau | Căn cứ |
+|---|---|---|---|
+| [x] | [12/2021 · 53](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_12_2021.html#reading-q018) | 4 → **3** | Thứ tự 4 → 1 → 3 → 2. Mốc ngày mai đứng trước điều kiện đã hạ sốt. Dấu ★ ở ô thứ ba. |
+| [x] | [07/2025 · 03](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_07_2025.html#vocab-q003) | 3 → **4** | Bản quét in trùng cách đọc. Hai nguồn đều đặt じめい ở 3, じめん ở 4. Giữ nguyên nghĩa của 地面. |
+| [x] | [07/2025 · 56](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_07_2025.html#reading-q021) | 1 → **4** | Quảng cáo gợi tác giả nhớ chuyến đi đã kể nên dùng あの. |
+| [x] | [07/2025 · 72](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_07_2025.html#reading-q037) | thiếu → **2** | Trang 24 trong dự án chỉ có số lựa chọn. Đối chiếu bản có đủ mức giá và bảng ở trang 25. Thứ Năm, phòng bóng bàn thu 150 yên của học sinh THPT, miễn phí cho em tiểu học. Tổng 150 yên. |
+| [x] | [12/2025 · 59](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_12_2025.html#reading-q002) | thiếu → **4** | Trang 16 của bản nhập mất chữ. Biên soạn lại thông báo, câu hỏi và bốn lựa chọn theo thứ tự hai nguồn. Gia nhập ngay hôm dã ngoại cần 2.000 yên hội phí năm cùng đồ uống, được miễn phí tham dự 300 yên. Không cần báo trước hay mang bánh. |
+
+**Khác biệt đã giữ lại.** Ở [câu 10 tháng 12/2025](https://astrajlpt.github.io/astraJLPT-Editorial/papers/N3_12_2025.html#vocab-q010), ảnh trang 3 hỏi ず nên chọn 2, 図. [Gokakuya](https://gokakuya.com/ja/exams/n3-2025-12/answers) hỏi ひょう nên chọn 3, 表. Sau khi xử lý dị bản, đáp án của 219 câu khớp bản astraJLPT và 218 câu trùng số với Gokakuya.
+
+## Kiểm tra nội dung và liên kết
+
+- [x] Đã so sánh thân câu, cụm gạch chân và từng phương án theo số câu. Đã kiểm tra 15 câu xếp từ ở cả bốn vị trí, soát lý do của 876 lựa chọn, thay 219 dòng giữ chỗ bằng bản dịch tiếng Việt.
+- [x] Đã kiểm tra khả năng đọc tệp của 64 trang ảnh được tham chiếu, phóng xem các trang có chênh lệch, sửa 23 liên kết nhầm trang. Tháng 7 gồm 47–48, 54–57, 66–71. Tháng 12/2025 gồm 52–57, 64, 67 và 69–71.
+- [x] Đã khôi phục dấu gạch chân ở 75 câu hỏi, 60 lựa chọn của bài cách dùng từ và 18 vị trí trong đoạn đọc. Đã kiểm tra riêng các dạng chia khác với từ trong tiêu đề.
+- [x] Đã kiểm tra 28 đoạn. Câu 73 tháng 12/2021 cần ngày nghỉ ở tài liệu A lẫn hạn đăng ký ở B. Hai dữ kiện đã được đặt cùng chỗ. Đã sửa lỗi nhận dạng chữ trong các đoạn về cơn đau, bài tập hè và đàn quạ.
+- [x] Đã cập nhật phương án nhiễu và cách diễn đạt ở các câu 64 tháng 12/2021, 10, 34, 39, 46 tháng 7/2025, 9, 24, 58 tháng 12/2025. Bản hiệu đính có cảnh báo khi ảnh chứa nội dung khác. Giữ nguyên ảnh gốc trong kho nhập.
+- [x] Đã kiểm tra thẻ từ mới phát sinh khi khôi phục gạch chân. Bổ sung chín ví dụ có cách đọc và nghĩa tiếng Việt.
+- [x] Đã kiểm tra rằng bộ đề vẫn là nháp, không kết luận đỗ trượt, không ghi sai vào tiến độ khi chưa duyệt. Không thay đổi lượt làm cũ. Riêng câu 3 tháng 7/2025 đã đổi vị trí đáp án, cần lưu ý khi đọc lại số lựa chọn của lượt cũ.
+- [ ] Người duyệt học thuật cần đọc lại từng câu, đoạn và nguồn trong trình biên tập, ghi tên và xác nhận trước khi xuất bản. Các cờ xác nhận của người duyệt vẫn để trống.
+
+## Tái kiểm tra
+
+Dữ liệu nhập gốc được giữ nguyên để khôi phục và kiểm tra mã băm. Bản nháp trên trang luyện, kết quả, ôn tập và trang quản trị dùng phần hiệu đính trong [lib/draftReview](../lib/draftReview). Mã câu và mã đoạn không đổi. Không tải nội dung từ trang tham khảo khi người học mở đề.
+
+Chạy `node scripts/review-drafts.mjs` để xuất ba bản JSON đã hiệu đính và bảng `.jlpt-data/doi-chieu-07/doi-chieu-219.csv`. Mỗi dòng bảng ghi đáp án cũ, hai đáp án tham khảo, đáp án đề xuất, bản dịch, bốn lời giải, ghi chú, đường dẫn và trạng thái duyệt. Dữ liệu đối chiếu dùng [hai dãy đáp án đã trích theo kỳ](../scripts/draft-keys.mjs). Lệnh chạy ngoại tuyến, dừng nếu gặp sai khác chưa giải thích. Thư mục xuất được Git bỏ qua.
+
+Kết quả ngày 30/12/2026
+
+- [x] `npm test` đạt 213/213 kiểm thử, gồm 5 kiểm thử riêng cho ba bản nháp.
+- [x] `npm run build` dựng thành công. `npm run audit` kiểm tra 194 mục, không báo lỗi. Nhật ký tách riêng hai đáp án thiếu trong bản nhập lưu trữ với trạng thái đủ đáp án ở bản đã hiệu đính.
+- [x] `npm run test:ui` đạt trên Chromium cục bộ. Kiểm tra gạch chân, lựa chọn ở hai câu đã phục hồi, nộp đề, xem lại, tải lại và bỏ ghim. Không ghi đáp án của đề chờ duyệt thành lỗi sai.
+
+Kết quả cục bộ không xác nhận phiên bản đang chạy trên Vercel.

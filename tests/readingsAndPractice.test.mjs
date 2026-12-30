@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 
+import { loadLocalModule as lib } from '../scripts/project-module.mjs';
+
 const require = createRequire(import.meta.url);
-const lib = name => require('../.jlpt-data/context/' + name + '.js');
 const read = path => require('../public/data/' + path + '.json');
 const { getHanViet, getKanjiBreakdown, extractTestedTarget } = lib('hanviet');
 const { fromTango, fromMimikara, spokenReading, readingNote } = lib('vocabulary');

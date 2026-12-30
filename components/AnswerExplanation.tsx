@@ -9,7 +9,7 @@ import { FuriganaRuby } from "./FuriganaRuby";
 import { AITutorChat } from "./AITutorChat";
 import { Frog } from './Frog';
 import { AnnotatedTextWithHanViet } from "./AnnotatedTextWithHanViet";
-import { FormattedQuestionText, getStarSlotInfo } from "./FormattedQuestionText";
+import { FormattedOptionText, FormattedQuestionText, getStarSlotInfo } from "./FormattedQuestionText";
 import { getHanViet, getQuestionKanjiTarget } from "@/lib/hanviet";
 import { resolveOptionKanji, getEnrichedQuestionVocabulary, EnrichedVocabularyItem } from "@/lib/kanji-dict";
 import {
@@ -206,7 +206,7 @@ export function AnswerExplanation({
     <section className="study-surface space-y-3">
       <p className="font-semibold text-amber-900">Câu đang chờ duyệt, chưa tính điểm.</p>
       <ul className="space-y-2">{question.options.map(o => (
-        <li key={o.id} lang="ja" className="font-japanese">{o.id}. {o.text}
+        <li key={o.id} lang="ja" className="font-japanese">{o.id}. <FormattedOptionText option={o} />
           {selectedOptionId === o.id && <span lang="vi" className="ml-2 text-emerald-900">Bạn đã chọn</span>}
         </li>
       ))}</ul>
@@ -258,7 +258,7 @@ export function AnswerExplanation({
             <div className="text-sm text-slate-700">
               <span>Đáp án đúng: </span>
               <span className="font-bold text-emerald-700 px-2 py-0.5 rounded bg-emerald-100/80">
-                [{correctOption.id}] {correctOption.text}
+                [{correctOption.id}] <FormattedOptionText option={correctOption} />
               </span>
             </div>
           )}
@@ -268,7 +268,7 @@ export function AnswerExplanation({
           <div className="text-sm text-slate-600">
             <span>Bạn đã chọn: </span>
             <span className="font-semibold text-rose-700 px-2 py-0.5 rounded bg-rose-100/80">
-              [{selectedOption.id}] {selectedOption.text}
+              [{selectedOption.id}] <FormattedOptionText option={selectedOption} />
             </span>
           </div>
         )}
@@ -277,7 +277,7 @@ export function AnswerExplanation({
           <div className="text-sm text-slate-600">
             <span>Lựa chọn của bạn: </span>
             <span className="font-semibold text-amber-800 px-2 py-0.5 rounded bg-amber-100/80">
-              [{selectedOption.id}] {selectedOption.text}
+              [{selectedOption.id}] <FormattedOptionText option={selectedOption} />
             </span>
           </div>
         )}
@@ -415,7 +415,7 @@ export function AnswerExplanation({
                       </span>
                       <div className="space-y-1.5 flex-1">
                         <div className="font-japanese font-semibold flex flex-wrap items-center gap-1.5">
-                          <span className="text-base text-slate-900">{opt.text}</span>
+                          <span className="text-base text-slate-900"><FormattedOptionText option={opt} /></span>
                           
                           {/* Chữ Hán, Âm Hán Việt & Nghĩa tương ứng của đáp án này */}
                           {kanjiInfo && (

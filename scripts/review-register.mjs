@@ -25,11 +25,10 @@ for(const {id} of read('exams/index')){
     const details=[
       q.review.status,
       !q.correctOptionId && 'Thiếu đáp án',
-      q.id==='n3-2025-07-q072' && 'Thiếu số tiền ở các lựa chọn',
-      q.id==='n3-2025-12-q059' && 'Cần trang 16 đọc được',
+      exam.status==='draft' && q.review.notes,
       q.id==='n3-best-moshi-02-voc-035' && 'Bảng ghi 5 ngoài phạm vi. Lời giải chọn 3',
     ].filter(Boolean).join(' · ');
-    add(id,q.id,source,exam.status==='draft'?'Chờ nguồn và duyệt':patched?'Ưu tiên đối chiếu bản hiển thị':'Đã kiểm tra cấu trúc',details);
+    add(id,q.id,source,exam.status==='draft'?(exam.source.answerKeySource?'Đã đối chiếu · chờ duyệt':'Chờ nguồn và duyệt'):patched?'Ưu tiên đối chiếu bản hiển thị':'Đã kiểm tra cấu trúc',details);
   }
 }
 for(const [name,book] of [

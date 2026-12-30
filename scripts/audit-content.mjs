@@ -93,7 +93,9 @@ for (const item of index) {
     if (e.status === 'published') broken.push(message);
     else broken.push('Draft: ' + message);
   }
-  const missing = qs.filter(q => !q.correctOptionId);
+  const importedMissing = qs.filter(q => !q.correctOptionId);
+  const missing = reviewed.questions.filter(q => !q.correctOptionId);
+  check(!reviewed.source?.answerKeySource || missing.length === 0, e.id + ' reviewed key incomplete');
   const verified = qs.filter(q => q.review?.status === 'verified' && q.correctOptionId);
   const sections = {vocabulary:0, grammar:0, reading:0};
   unique(ps, e.id + ' passages');
@@ -121,7 +123,8 @@ for (const item of index) {
     same(item.tags, [...new Set(qs.flatMap(q => q.tags ?? []))]) &&
     same(item.subtypes, [...new Set(qs.map(q => q.subtype).filter(Boolean))]) &&
     item.hasUnverifiedAnswers === unverified, e.id + ' stale catalog');
-  console.log(e.id, e.status, verified.length + '/' + qs.length, 'verified. Missing keys:', missing.map(q=>q.id).join(', ') || 'none');
+  console.log(e.id, e.status, verified.length + '/' + qs.length, 'verified. Missing keys in learner view:', missing.map(q=>q.id).join(', ') || 'none');
+  if (importedMissing.length) console.log('  Archived import missing keys:', importedMissing.map(q=>q.id).join(', '));
 }
 unique(questions, 'Exam questions across all exams');
 for (const path of images) check(existsSync('public/' + path.replace(/^\//,'')), 'Missing image ' + path);

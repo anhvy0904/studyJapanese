@@ -1,3 +1,4 @@
+import { reviewDraft } from './draftReview/apply';
 import { normalizeExam } from './legacyExam';
 import type { ExamDetail, ExamQuestion } from './types';
 import { getHanViet } from './hanviet';
@@ -99,6 +100,6 @@ export function reviewQuestion(q: ExamQuestion): ExamQuestion {
 
 export function reviewExam(exam: ExamDetail): ExamDetail {
   exam = normalizeExam(exam);
-  if (exam.status !== 'published') return exam;
+  if (exam.status !== 'published') return reviewDraft(exam);
   return { ...exam, questions: exam.questions.map(reviewQuestion) };
 }
