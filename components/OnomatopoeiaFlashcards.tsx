@@ -166,12 +166,12 @@ export default function OnomatopoeiaFlashcards({
 
   return (
     <section className="deck-panel space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+      <div className="grid grid-cols-2 gap-2 text-sm text-slate-600 sm:flex sm:flex-wrap sm:items-center sm:justify-between [&>div>button]:w-full [&>div>button]:justify-center">
         <ShuffleButton cards count={ready.length} onShuffle={shuffle} />
         {player}
         {hv.control}
-        <button onClick={restart} className="flex min-w-11 items-center justify-center gap-2 rounded-xl hover:bg-slate-100" aria-label="Ôn lại từ đầu" title="Ôn lại từ đầu">
-          <RotateCcw size={16} /> <span className="hidden sm:inline">Ôn lại từ đầu</span>
+        <button onClick={restart} className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 font-bold hover:bg-slate-100" aria-label="Ôn lại từ đầu" title="Ôn lại từ đầu">
+          <RotateCcw size={16} aria-hidden /> Ôn lại từ đầu
         </button>
       </div>
       {persisted.error && <p role="alert">{persisted.error}</p>}
