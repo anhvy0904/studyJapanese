@@ -1,10 +1,10 @@
 "use client";
 
-import { reviewGrammar } from '@/lib/grammarPractice';
+import { useLessonFile, useLessonQuizzes } from '@/components/LessonResource';
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { VerbConjugatorTool } from "@/components/VerbConjugatorTool";
-import { LearningQuizPlayer, LearningQuizItem } from "@/components/LearningQuizPlayer";
+import { LearningQuizPlayer } from "@/components/LearningQuizPlayer";
 import { getLearningProgress } from "@/lib/learningStorage";
 import {
   Sparkles,
@@ -28,27 +28,12 @@ interface VerbCardItem {
 }
 
 export default function VerbFormsHubPage() {
-  const [cards, setCards] = useState<VerbCardItem[]>([]);
-  const [quizzes, setQuizzes] = useState<LearningQuizItem[]>([]);
+  const index = useLessonFile<VerbCardItem[]>('/data/learning/verb-forms/index.json', 'danh mục chia động từ');
+  const cards = index.data ?? [];
+  const { quizzes, notice: quizNotice } = useLessonQuizzes('verb-forms');
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
 
   useEffect(() => {
-    // Load 12 cards metadata
-    fetch("/data/learning/verb-forms/index.json")
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) setCards(data);
-      })
-      .catch((err) => console.error(err));
-
-    // Load quizzes
-    fetch("/data/learning/quizzes/verb-forms-quizzes.json")
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) setQuizzes(reviewGrammar('verb-forms', data));
-      })
-      .catch((err) => console.error(err));
-
     // Load progress
     const p = getLearningProgress();
     setCompletedLessons(p.completedVerbLessons);
@@ -56,6 +41,7 @@ export default function VerbFormsHubPage() {
 
   return (
     <div className="study-page">
+      {index.notice}{quizNotice}
       <div className="space-y-5">
         <Link prefetch={false} href="/learn" className="study-back"><ArrowLeft/>Học bài</Link>
         <header><h1>Các thể động từ</h1>

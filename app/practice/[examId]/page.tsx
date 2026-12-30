@@ -26,6 +26,30 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+function ExamDialog({ title, dismiss, children }: {
+  title: string;
+  dismiss: () => void;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    const previous = document.activeElement;
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, []);
+  return (
+    <dialog ref={ref} className="exam-dialog" aria-label={title}
+      onCancel={event => { event.preventDefault(); dismiss(); }}
+      onClick={event => { if (event.target === event.currentTarget) dismiss(); }}>
+      {children}
+    </dialog>
+  );
+}
+
 function PracticeContent() {
   const params = useParams();
   const searchParams = useSearchParams();
@@ -399,7 +423,7 @@ function PracticeContent() {
             <button
               onClick={() => setShowMobileNavigator(true)}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold shadow-2xs"
-              title="Mở danh sách câu hỏi"
+              title="Mở danh sách câu hỏi" aria-haspopup="dialog" aria-label={`Danh sách câu (${answeredCount}/${exam.questions.length})`}
             >
               <ListFilter className="w-4 h-4 text-indigo-600" />
               <span className="hidden sm:inline">Danh sách câu</span>
@@ -408,7 +432,7 @@ function PracticeContent() {
 
             {/* Submit Button */}
             <button
-              onClick={() => setShowSubmitModal(true)}
+              aria-haspopup="dialog" onClick={() => setShowSubmitModal(true)}
               className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:bg-indigo-700 active:scale-95 transition-all"
             >
               Nộp bài
@@ -538,14 +562,8 @@ function PracticeContent() {
 
       {/* Drawer Navigator Modal (available on both mobile and desktop) */}
       {showMobileNavigator && (
-        <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in"
-          onClick={() => setShowMobileNavigator(false)}
-        >
-          <div
-            className="w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 p-4 sm:p-6 space-y-4 max-h-[88vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <ExamDialog title="Danh sách câu hỏi" dismiss={() => setShowMobileNavigator(false)}>
+          <div className="bg-white p-4 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
               <div className="flex items-center gap-2">
                 <ListFilter className="w-5 h-5 text-indigo-600" />
@@ -554,7 +572,7 @@ function PracticeContent() {
                 </h3>
               </div>
               <button
-                onClick={() => setShowMobileNavigator(false)}
+                aria-label="Đóng danh sách câu hỏi" onClick={() => setShowMobileNavigator(false)}
                 className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
@@ -576,13 +594,13 @@ function PracticeContent() {
               />
             </div>
           </div>
-        </div>
+        </ExamDialog>
       )}
 
       {/* Confirm Submit Modal */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100 space-y-5">
+        <ExamDialog title="Xác nhận nộp bài thi" dismiss={() => setShowSubmitModal(false)}>
+          <div className="bg-white p-4 sm:p-6 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
@@ -606,7 +624,7 @@ function PracticeContent() {
               </div>
             )}
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="grid gap-3 pt-2 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => setShowSubmitModal(false)}
@@ -625,7 +643,7 @@ function PracticeContent() {
               </button>
             </div>
           </div>
-        </div>
+        </ExamDialog>
       )}
     </div>
   );

@@ -1,9 +1,9 @@
 "use client";
 
-import { reviewGrammar } from '@/lib/grammarPractice';
-import React, { useState, useEffect } from "react";
+import { useLessonFile, useLessonQuizzes } from '@/components/LessonResource';
+import React from "react";
 import Link from "next/link";
-import { LearningQuizPlayer, LearningQuizItem } from "@/components/LearningQuizPlayer";
+import { LearningQuizPlayer } from "@/components/LearningQuizPlayer";
 import {
   Crown,
   UserCheck,
@@ -37,35 +37,11 @@ interface SpecialVerbRow {
 }
 
 export default function KeigoHubPage() {
-  const [categories, setCategories] = useState<KeigoCategory[]>([]);
-  const [specialVerbs, setSpecialVerbs] = useState<SpecialVerbRow[]>([]);
-  const [quizzes, setQuizzes] = useState<LearningQuizItem[]>([]);
-
-  useEffect(() => {
-    // Load Keigo index
-    fetch("/data/learning/keigo/index.json")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.categories) setCategories(data.categories);
-      })
-      .catch((err) => console.error(err));
-
-    // Load special verbs
-    fetch("/data/learning/keigo/special-verbs.json")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.verbs) setSpecialVerbs(data.verbs);
-      })
-      .catch((err) => console.error(err));
-
-    // Load quizzes
-    fetch("/data/learning/quizzes/keigo-quizzes.json")
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) setQuizzes(reviewGrammar('keigo', data));
-      })
-      .catch((err) => console.error(err));
-  }, []);
+  const index = useLessonFile<{ categories: KeigoCategory[] }>('/data/learning/keigo/index.json', 'danh mục kính ngữ');
+  const verbs = useLessonFile<{ verbs: SpecialVerbRow[] }>('/data/learning/keigo/special-verbs.json', 'bảng động từ');
+  const categories = index.data?.categories ?? [];
+  const specialVerbs = verbs.data?.verbs ?? [];
+  const { quizzes, notice: quizNotice } = useLessonQuizzes('keigo');
 
   const speak = (text: string) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -78,6 +54,7 @@ export default function KeigoHubPage() {
 
   return (
     <div className="study-page">
+      {index.notice}{verbs.notice}{quizNotice}
       <div className="space-y-5">
         <Link prefetch={false} href="/learn" className="study-back"><ArrowLeft/>Học bài</Link>
         <header><h1>Kính ngữ</h1>

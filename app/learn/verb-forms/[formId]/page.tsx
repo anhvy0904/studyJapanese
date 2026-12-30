@@ -1,13 +1,13 @@
 "use client";
 
 import { revealActivity } from '@/components/activityScroll';
-import { reviewGrammar } from '@/lib/grammarPractice';
+import { useLessonFile, useLessonQuizzes } from '@/components/LessonResource';
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FuriganaToggle } from "@/components/FuriganaToggle";
 import { FuriganaRuby } from "@/components/FuriganaRuby";
-import { LearningQuizPlayer, LearningQuizItem } from "@/components/LearningQuizPlayer";
+import { LearningQuizPlayer } from "@/components/LearningQuizPlayer";
 import { recordLesson } from "@/lib/study";
 import { markLessonCompleted, getLearningProgress } from "@/lib/learningStorage";
 import {
@@ -94,41 +94,21 @@ export default function VerbFormDetailPage() {
   const params = useParams();
   const formId = params?.formId as string;
 
-  const [lesson, setLesson] = useState<VerbLessonDetail | null>(null);
-  const [quizzes, setQuizzes] = useState<LearningQuizItem[]>([]);
-  const [showFurigana, setShowFurigana] = useState(true);
+  const { data: lesson, notice } = useLessonFile<VerbLessonDetail>(
+    `/data/learning/verb-forms/${formId}.json`, 'nội dung bài học'
+  );
+  const { quizzes, notice: quizNotice } = useLessonQuizzes('verb-forms', formId);
   const [isCompleted, setIsCompleted] = useState(false);
-
+  const [showFurigana, setShowFurigana] = useState(true);
   useEffect(() => {
-    if (!formId) return;
-
-    // Load lesson JSON
-    fetch(`/data/learning/verb-forms/${formId}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Không tìm thấy bài học thể này");
-        return res.json();
-      })
-      .then((data: VerbLessonDetail) => {
-        setLesson(data);
-        setIsCompleted(getLearningProgress().completedVerbLessons.includes(formId));
-      })
-      .catch((err) => console.error(err));
-
-    // Load quizzes for this form
-    fetch("/data/learning/quizzes/verb-forms-quizzes.json")
-      .then((res) => res.json())
-      .then((allQuizzes: LearningQuizItem[]) => {
-        if (Array.isArray(allQuizzes)) {
-          // Filter quizzes belonging to this form or general verb quizzes
-          const matched = reviewGrammar('verb-forms', allQuizzes).filter(q => q.formId === formId);
-          setQuizzes(matched);
-        }
-      })
-      .catch((err) => console.error(err));
-
     const p = getLearningProgress();
+    setIsCompleted(p.completedVerbLessons.includes(formId));
     setShowFurigana(p.furiganaVisible);
   }, [formId]);
+
+  if (notice) return <div className="study-page">{notice}
+    <Link className="study-back" href="/learn/verb-forms">Quay lại danh mục</Link>
+  </div>;
 
   const speak = (text: string) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -158,6 +138,7 @@ export default function VerbFormDetailPage() {
 
   return (
     <div className="study-page lesson-page">
+      {quizNotice}
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link prefetch={false} href="/learn/verb-forms" className="study-back"><ArrowLeft/>Các thể động từ</Link>

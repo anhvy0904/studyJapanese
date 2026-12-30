@@ -208,3 +208,28 @@ body:has(.sidebar-drawer[open]) { overflow: hidden; }
   .mode-tabs button svg { flex-shrink: 0; }
   .lesson-page > :is(nav,section,header,div) { margin-top: .6rem; }
 }
+
+/* Exam actions remain reachable with enlarged type and in landscape. */
+.exam-dialog {
+  width: min(34rem, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto; padding: 0; border-radius: 20px;
+  overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere;
+}
+.exam-dialog::backdrop { background: rgb(15 23 42 / .58); }
+body:has(.exam-dialog[open]) { overflow: hidden; }
+.exam-dialog .exam-navigator { padding: 8px; }
+.exam-dialog .exam-navigator > .grid {
+  grid-template-columns: repeat(auto-fill, minmax(max(44px, 2em), 1fr));
+  max-height: none; padding: 6px; overflow: visible;
+}
+.exam-dialog .exam-navigator > .grid button { min-height: 44px; }
+@media (max-width: 760px) {
+  #exam-toolbar { padding: 8px; }
+  #exam-toolbar > div, #exam-toolbar > div > div:last-child { flex-wrap: wrap; gap: 6px; }
+  #exam-toolbar > div > div:last-child { max-width: 100%; margin-left: auto; }
+  #exam-toolbar button, #exam-toolbar a { min-height: 44px; padding: 6px 9px; }
+}
+@media (max-height: 480px) { #exam-toolbar { position: static; } }
