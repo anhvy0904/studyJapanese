@@ -109,6 +109,37 @@ async function run() {
       assert.equal(await row.count(),0);
       console.log('Verified submission, review, reload and unpin',id);
     }
+    // Fast answer changes used to restart the countdown on every render.
+    // Use a separate guest context so the test never changes the other attempts.
+    const timerPage = await browser.newPage();
+    try {
+      const timerPath = base + '/practice/n3-2025-07?mode=exam';
+      await timerPage.goto(timerPath);
+      await timerPage.getByRole('button', {name:'Câu tiếp',exact:true}).waitFor();
+      const elapsed = () => timerPage.evaluate(key => JSON.parse(localStorage.getItem(key))[0].elapsedSeconds, attempts);
+      const before = await elapsed();
+      for (let i=0; i<9; ++i) {
+        await timerPage.keyboard.press('ArrowRight');
+        await timerPage.waitForTimeout(250);
+      }
+      assert.ok(await elapsed() >= before+2, 'clock paused while navigating');
+      await timerPage.evaluate(key => {
+        const rows = JSON.parse(localStorage.getItem(key));
+        rows[0].elapsedSeconds = 5998;
+        localStorage.setItem(key,JSON.stringify(rows));
+      }, attempts);
+      await timerPage.reload();
+      await timerPage.getByRole('button',{name:'Câu tiếp',exact:true}).waitFor();
+      await timerPage.keyboard.press('2');
+      await timerPage.waitForURL('**/results/*');
+      const saved = await timerPage.evaluate(key => JSON.parse(localStorage.getItem(key))[0],attempts);
+      assert.equal(saved.status,'completed');
+      assert.equal(saved.elapsedSeconds,6000);
+      assert.equal(saved.answers[saved.currentQuestionId],'2');
+      console.log('Verified continuous exam timer and automatic submission at the deadline');
+    } finally {
+      await timerPage.close();
+    }
     await go('/dashboard');
     await page.locator('summary').filter({hasText:'Chi tiết luyện đề'}).click();
     await contains('Chờ duyệt');

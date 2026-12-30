@@ -233,30 +233,22 @@ function PracticeContent() {
     router,
   ]);
 
-  // Timer Hook
+  // Keep the clock running when answers, flags or the current question change.
+  const totalSecondsAllowed = (exam?.settings.timeLimitMinutes ?? 0) * 60;
+  const timeUp = mode === "exam" && totalSecondsAllowed > 0 && elapsedSeconds >= totalSecondsAllowed;
   useEffect(() => {
-    if (loading || !exam || isSubmitting || (mode==="exam" && elapsedSeconds >= exam.settings.timeLimitMinutes * 60 && saveFailed)) return;
+    if (loading || !attemptId || isSubmitting || timeUp) return;
 
     const timer = setInterval(() => {
-      setElapsedSeconds((prev) => {
-        const next = prev + 1;
-
-        // Auto-submit if exam mode and time exceeded
-        if (mode === "exam" && exam.settings.timeLimitMinutes > 0) {
-          const maxSeconds = exam.settings.timeLimitMinutes * 60;
-          if (next >= maxSeconds) {
-            clearInterval(timer);
-            handleSubmitExam();
-            return maxSeconds;
-          }
-        }
-
-        return next;
-      });
+      setElapsedSeconds(seconds => seconds + 1);
     }, 1000);
-
     return () => clearInterval(timer);
-  }, [loading, exam, mode, isSubmitting, handleSubmitExam, saveFailed, elapsedSeconds]);
+  }, [loading, attemptId, isSubmitting, timeUp]);
+
+  // Submit only after the final tick and latest answer have reached state.
+  useEffect(() => {
+    if (timeUp && !loading && !isSubmitting && !saveFailed) handleSubmitExam();
+  }, [timeUp, loading, isSubmitting, saveFailed, handleSubmitExam]);
 
   // Current Question and Index
   const currentQuestionIndex = useMemo(() => {
@@ -354,7 +346,6 @@ function PracticeContent() {
   }
 
   // Calculate timer display
-  const totalSecondsAllowed = exam.settings.timeLimitMinutes * 60;
   const remainingSeconds = Math.max(0, totalSecondsAllowed - elapsedSeconds);
   const isTimeCritical = mode === "exam" && remainingSeconds < 300; // < 5 mins
 

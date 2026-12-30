@@ -46,3 +46,12 @@ Kết quả ngày 30/12/2026
 - [x] `npm run test:ui` đạt trên Chromium cục bộ. Kiểm tra gạch chân, lựa chọn ở hai câu đã phục hồi, nộp đề, xem lại, tải lại và bỏ ghim. Không ghi đáp án của đề chờ duyệt thành lỗi sai.
 
 Kết quả cục bộ không xác nhận phiên bản đang chạy trên Vercel.
+
+## Kiểm tra trực tiếp ngày 30/12/2026
+
+[Commit 8a3638b](https://github.com/anhvy0904/studyJapanese/commit/8a3638bac98b23f576dcaa8871e8f3318a3a7b42) đã qua [GitHub Actions](https://github.com/anhvy0904/studyJapanese/actions/runs/52762366591) và [triển khai Vercel](https://vercel.com/anhvy0904s-projects/websitereviewjlpt/GH2TXaPpFJvtvfECJoogEtJDDtJu). Đã kiểm tra tại [tên miền chính](https://websitereviewjlpt.vercel.app/exams) bằng các phiên khách tách biệt.
+
+- [x] So khớp 3 bản nhập, 219 đáp án đề xuất, 219 bản dịch, 876 lời giải và 64 tệp ảnh với bản ở máy kiểm thử. Đáp án được kiểm tra trong dữ liệu mà trang luyện tải về. Giao diện đề nháp vẫn ẩn đáp án và không chấm.
+- [x] Kiểm tra từng câu, lựa chọn, gạch chân và liên kết đoạn trên Chromium máy tính ở chế độ thi, Chromium mô phỏng Pixel 5 và WebKit mô phỏng iPhone 13 ở chế độ luyện. Mỗi cấu hình đạt 219/219 câu. Hai cấu hình di động là mô phỏng trình duyệt.
+- [x] Tải lại, khôi phục đủ câu đã chọn và nộp 3 đề trên mỗi cấu hình. Không phát sinh lỗi sai hoặc kết quả đỗ trượt.
+- [x] Khi thử chuyển 12 câu liên tục, đồng hồ bỏ qua khoảng 5 giây do khởi động lại sau mỗi lần thao tác. Đã tách đồng hồ khỏi thao tác chọn và chuyển câu. Kiểm thử hồi quy trong `scripts/check-learning-ui.cjs` kiểm tra thời lượng, mốc tự nộp và đáp án cuối.
