@@ -1,5 +1,6 @@
 "use client";
 
+import { useLessonAudio } from '@/components/useLessonAudio';
 import React, { useState, useMemo } from "react";
 import {
   KNOWN_VERBS,
@@ -47,19 +48,13 @@ export function VerbConjugatorTool({ initialVerb = "書く", className = "" }: P
   }, [searchQuery]);
 
   // Audio speech
-  const speak = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP";
-    u.rate = 0.9;
-    window.speechSynthesis.speak(u);
-  };
+  const { speak, feedback } = useLessonAudio();
 
   const formKeys = Object.keys(FORM_METADATA) as VerbFormId[];
 
   return (
     <div className={`bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6 ${className}`}>
+      {feedback}
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div className="space-y-1">
@@ -88,7 +83,7 @@ export function VerbConjugatorTool({ initialVerb = "書く", className = "" }: P
             <span>Chọn động từ mẫu để tra cứu:</span>
           </span>
           <div className="relative w-44 sm:w-56">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-2.5" />
             <input
               type="text"
               value={searchQuery}
@@ -110,12 +105,12 @@ export function VerbConjugatorTool({ initialVerb = "書く", className = "" }: P
                 onClick={() => setSelectedKanji(v.kanji)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
                   isSelected
-                    ? "bg-blue-600 text-white shadow-sm scale-105"
+                    ? "bg-blue-700 text-white shadow-sm scale-105"
                     : "bg-white text-slate-700 border border-slate-200 hover:border-blue-300"
                 }`}
               >
                 <span className="font-japanese font-bold">{v.kanji}</span>
-                <span className={`text-[10px] ${isSelected ? "text-blue-100" : "text-slate-400"}`}>
+                <span className={`text-[10px] ${isSelected ? "text-white" : "text-slate-600"}`}>
                   ({v.meaningVi})
                 </span>
               </button>
@@ -193,7 +188,7 @@ export function VerbConjugatorTool({ initialVerb = "書く", className = "" }: P
                   <button
                     type="button"
                     onClick={() => speak(form.hiragana)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-blue-600 transition-colors"
+                    className="p-1 rounded-lg text-slate-600 hover:text-blue-600 transition-colors"
                     title="Nghe phát âm dạng chia"
                   >
                     <Volume2 className="w-3.5 h-3.5" />

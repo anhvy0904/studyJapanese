@@ -304,7 +304,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Retu
                           </span>
                           <span className="min-w-0">
                             <strong>{l.title}</strong>
-                            <small lang="ja" className="block font-japanese text-slate-500">
+                            <small lang="ja" className="block font-japanese text-slate-600">
                               {l.ja}
                             </small>
                             <small className="block text-slate-600 mt-1">
@@ -326,7 +326,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Retu
             Không tìm thấy bài phù hợp. Hãy thử từ khóa khác.
           </p>
         </div>
-        {course === 'ono' && <footer className="border-t pt-4 text-sm text-slate-500">
+        {course === 'ono' && <footer className="border-t pt-4 text-sm text-slate-600">
           {data.sourceUrl ? <a href={data.sourceUrl}>{data.sourceName}</a> : data.sourceName} ·{' '}
           <a href="/data/learning/onomatopoeia/book-template.json" download className="underline">
             Tải mẫu dữ liệu sách
@@ -459,10 +459,10 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Retu
           <h2>Chọn hoạt động</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {available.map((m) => (
-              <button key={m.id} className="mode-choice lesson-choice" aria-label={m.label} onClick={() => go(section, m.id)}>
+              <button key={m.id} className="mode-choice lesson-choice" aria-describedby={`mode-hint-${m.id}`} onClick={() => go(section, m.id)}>
                 <m.icon size={22} />
                 <strong>{m.label}</strong>
-                <span className="text-xs font-semibold text-slate-600">{m.hint}</span>
+                <span id={`mode-hint-${m.id}`} aria-hidden="true" className="text-xs font-semibold text-slate-600">{m.hint}</span>
               </button>
             ))}
           </div>

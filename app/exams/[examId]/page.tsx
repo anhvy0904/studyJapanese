@@ -57,7 +57,7 @@ export default function ExamDetailPage() {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center text-slate-400 text-sm">
+      <div className="max-w-4xl mx-auto px-4 py-20 text-center text-slate-600 text-sm">
         Đang tải thông tin đề thi...
       </div>
     );
@@ -67,7 +67,7 @@ export default function ExamDetailPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
         <h2 className="text-xl font-bold text-slate-800">Không tìm thấy bộ đề</h2>
-        <p className="text-sm text-slate-500">{error || "Đề thi không tồn tại trong hệ thống."}</p>
+        <p className="text-sm text-slate-600">{error || "Đề thi không tồn tại trong hệ thống."}</p>
         <Link
           href="/exams"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
@@ -84,7 +84,7 @@ export default function ExamDetailPage() {
       {/* Back link */}
       <Link
         href="/exams"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-800 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Quay lại Kho đề thi</span>
@@ -101,7 +101,7 @@ export default function ExamDetailPage() {
               {exam.questions.length} câu hỏi
             </span>
             <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <Clock className="w-3.5 h-3.5 text-slate-600" />
               {exam.settings.timeLimitMinutes} phút
             </span>
           </div>
@@ -129,7 +129,7 @@ export default function ExamDetailPage() {
       <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 md:p-9 shadow-sm space-y-5 sm:space-y-6">
         <div>
           <h2 className="text-base sm:text-lg font-bold text-slate-900">Chọn chế độ làm bài</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Tùy theo mục tiêu ôn tập, bạn có thể chọn làm tự do hoặc thi thử chuẩn thời gian
           </p>
         </div>

@@ -1,4 +1,5 @@
 'use client';
+import { useLessonAudio } from '@/components/useLessonAudio';
 import { progressPercent } from '@/lib/study';
 import { spokenReading } from '@/lib/vocabulary';
 import { learnerStorage } from '@/lib/learnerStorage';
@@ -106,9 +107,6 @@ export default function OnomatopoeiaList({
       setNotice('Không đọc được tiến độ đã lưu. Bạn vẫn có thể học trong phiên này.');
     }
     setReady(true);
-    return () => {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    };
   }, [storageKey]);
   function toggleLearned(id: string) {
     const next = learned.includes(id) ? learned.filter((item) => item !== id) : [...learned, id];
@@ -119,27 +117,7 @@ export default function OnomatopoeiaList({
       setNotice('Không lưu được tiến độ trên trình duyệt này.');
     }
   }
-  function speak(word: string) {
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-      setNotice('Trình duyệt chưa hỗ trợ đọc tiếng Nhật.');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = 'ja-JP';
-    utterance.rate = 0.8;
-    const voices = window.speechSynthesis.getVoices();
-    const voice = voices.find((v) => /^ja\b/i.test(v.lang));
-    if (voices.length && !voice) {
-      setNotice('Thiết bị chưa cài giọng tiếng Nhật. Hãy cài giọng Nhật để nghe phát âm.');
-      return;
-    }
-    if (voice) utterance.voice = voice;
-    utterance.onerror = () =>
-      setNotice('Không phát được âm thanh. Hãy kiểm tra giọng tiếng Nhật trên thiết bị.');
-    setNotice('Phát âm bằng giọng tiếng Nhật của thiết bị.');
-    window.speechSynthesis.speak(utterance);
-  }
+  const { speak, feedback } = useLessonAudio(0.8);
   const entries = source.filter(
     (entry) =>
       (normalize(`${entry.word} ${entry.reading} ${entry.meaning}`).includes(normalize(query.trim())) ||
@@ -216,6 +194,7 @@ export default function OnomatopoeiaList({
           Tiến độ được lưu trên trình duyệt này. Tự đánh giá không thay đổi điểm trắc nghiệm.
         </p>
       </details>
+      {feedback}
       {notice && (
         <p role="status" className="text-sm text-amber-800">
           {notice}

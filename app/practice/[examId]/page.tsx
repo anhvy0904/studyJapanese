@@ -26,6 +26,30 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+function ExamDialog({ title, dismiss, children }: {
+  title: string;
+  dismiss: () => void;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    const previous = document.activeElement;
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, []);
+  return (
+    <dialog ref={ref} className="exam-dialog" aria-label={title}
+      onCancel={event => { event.preventDefault(); dismiss(); }}
+      onClick={event => { if (event.target === event.currentTarget) dismiss(); }}>
+      {children}
+    </dialog>
+  );
+}
+
 function PracticeContent() {
   const params = useParams();
   const searchParams = useSearchParams();
@@ -307,7 +331,7 @@ function PracticeContent() {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-24 text-center text-slate-400">
+      <div className="max-w-4xl mx-auto px-4 py-24 text-center text-slate-600">
         Đang chuẩn bị đề thi...
       </div>
     );
@@ -317,7 +341,7 @@ function PracticeContent() {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
         <h2 className="text-xl font-bold text-slate-800">Không thể tải đề thi</h2>
-        <p className="text-sm text-slate-500">{error || "Dữ liệu câu hỏi bị lỗi."}</p>
+        <p className="text-sm text-slate-600">{error || "Dữ liệu câu hỏi bị lỗi."}</p>
         <Link
           href="/exams"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
@@ -356,7 +380,7 @@ function PracticeContent() {
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               href={`/exams/${exam.id}`}
-              className="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0"
+              className="p-1.5 sm:p-2 rounded-xl text-slate-600 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0"
               title="Quay lại chi tiết đề"
             >
               <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -371,7 +395,7 @@ function PracticeContent() {
                   {mode === "practice" ? "Luyện tập" : "Thi thử"}
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[11px] text-slate-500 truncate">
+              <p className="text-[10px] sm:text-[11px] text-slate-600 truncate">
                 Câu {currentQuestionIndex + 1}/{exam.questions.length} • {answeredCount} đã làm
               </p>
             </div>
@@ -389,7 +413,7 @@ function PracticeContent() {
                   : "bg-indigo-50 text-indigo-700 border-indigo-200"
               }`}
             >
-              <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500" />
+              <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-600" />
               <span>
                 {mode === "exam" ? formatTime(remainingSeconds) : formatTime(elapsedSeconds)}
               </span>
@@ -399,16 +423,16 @@ function PracticeContent() {
             <button
               onClick={() => setShowMobileNavigator(true)}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold shadow-2xs"
-              title="Mở danh sách câu hỏi"
+              title="Mở danh sách câu hỏi" aria-haspopup="dialog" aria-label={`Danh sách câu (${answeredCount}/${exam.questions.length})`}
             >
               <ListFilter className="w-4 h-4 text-indigo-600" />
               <span className="hidden sm:inline">Danh sách câu</span>
-              <span className="text-slate-400 font-normal">({answeredCount}/{exam.questions.length})</span>
+              <span className="text-slate-600 font-normal">({answeredCount}/{exam.questions.length})</span>
             </button>
 
             {/* Submit Button */}
             <button
-              onClick={() => setShowSubmitModal(true)}
+              aria-haspopup="dialog" onClick={() => setShowSubmitModal(true)}
               className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-sm hover:bg-indigo-700 active:scale-95 transition-all"
             >
               Nộp bài
@@ -436,7 +460,7 @@ function PracticeContent() {
               {/* Passage Question Stepper if multiple questions belong to this passage */}
               {passageQuestions.length > 1 && (
                 <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-                  <div className="text-xs text-slate-500 font-medium">
+                  <div className="text-xs text-slate-600 font-medium">
                     Câu hỏi của bài này ({passageQuestions.length} câu):
                   </div>
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -538,14 +562,8 @@ function PracticeContent() {
 
       {/* Drawer Navigator Modal (available on both mobile and desktop) */}
       {showMobileNavigator && (
-        <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in"
-          onClick={() => setShowMobileNavigator(false)}
-        >
-          <div
-            className="w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 p-4 sm:p-6 space-y-4 max-h-[88vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <ExamDialog title="Danh sách câu hỏi" dismiss={() => setShowMobileNavigator(false)}>
+          <div className="bg-white p-4 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
               <div className="flex items-center gap-2">
                 <ListFilter className="w-5 h-5 text-indigo-600" />
@@ -554,8 +572,8 @@ function PracticeContent() {
                 </h3>
               </div>
               <button
-                onClick={() => setShowMobileNavigator(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                aria-label="Đóng danh sách câu hỏi" onClick={() => setShowMobileNavigator(false)}
+                className="p-1.5 rounded-xl text-slate-600 hover:text-slate-600 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -576,13 +594,13 @@ function PracticeContent() {
               />
             </div>
           </div>
-        </div>
+        </ExamDialog>
       )}
 
       {/* Confirm Submit Modal */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100 space-y-5">
+        <ExamDialog title="Xác nhận nộp bài thi" dismiss={() => setShowSubmitModal(false)}>
+          <div className="bg-white p-4 sm:p-6 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
@@ -606,7 +624,7 @@ function PracticeContent() {
               </div>
             )}
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="grid gap-3 pt-2 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => setShowSubmitModal(false)}
@@ -625,7 +643,7 @@ function PracticeContent() {
               </button>
             </div>
           </div>
-        </div>
+        </ExamDialog>
       )}
     </div>
   );
@@ -635,7 +653,7 @@ export default function PracticePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-500 text-sm">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 text-sm">
           Đang tải phòng thi...
         </div>
       }

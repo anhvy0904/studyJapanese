@@ -30,6 +30,16 @@ export default function GuidePage() {
       </div>
 
       <section className="study-surface space-y-3">
+        <h2 className="text-xl font-bold">Cài ứng dụng trên điện thoại</h2>
+        <p>Trên trang chủ, nhấn <strong>Cài ứng dụng</strong> ở góc dưới. Bạn cũng có thể tìm nút này ở cuối trang.</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Trên Android, mở bằng Chrome và xác nhận cài đặt. Nếu chưa có hộp thoại, chọn <strong>Thêm vào màn hình chính</strong> trong menu ⋮.</li>
+          <li>Trên iPhone hoặc iPad, mở bằng Safari, nhấn <strong>Chia sẻ</strong>, chọn <strong>Thêm vào Màn hình chính</strong>. Bật <strong>Mở dưới dạng ứng dụng web</strong> nếu có rồi nhấn <strong>Thêm</strong>.</li>
+        </ul>
+        <p>Ứng dụng cần mạng để tải bài. Nếu mất mạng, kết nối lại và nhấn <strong>Thử lại</strong>. Hồ sơ khách có thể tách riêng giữa trình duyệt và ứng dụng. Hãy tải bản sao ở <Link href="/dashboard" className="underline font-bold">Tiến độ</Link> trước khi chuyển, rồi kiểm tra bản xem trước khi khôi phục.</p>
+      </section>
+
+      <section className="study-surface space-y-3">
         <h2 className="text-xl font-bold">Tạo và mở hồ sơ học viên</h2>
         <ol className="list-decimal space-y-2 pl-5">
           <li>Trên máy tính, dùng thanh bên trái. Trên điện thoại, nhấn biểu tượng menu góc trên bên trái.</li>
@@ -166,7 +176,7 @@ export default function GuidePage() {
             <Sparkles className="w-5 h-5 text-[#2E7D32]" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-[#1B5E20]">3. Bảng phím tắt khi làm bài (Keyboard Shortcuts)</h2>
+            <h2 className="text-xl font-bold text-[#1B5E20] [overflow-wrap:anywhere]">3. Bảng phím tắt khi làm bài (Keyboard Shortcuts)</h2>
             <p className="text-xs text-slate-500">Giúp thao tác nhanh chóng như thi trên máy tính</p>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { GrammarPathProvider } from '@/components/GrammarPath';
 import { grammarSteps } from '@/lib/grammarPath';
 import { grammarLessons } from '@/lib/grammarContent';
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import '@fontsource-variable/nunito';
 import "./globals.css";
 import "./pond.css";
@@ -13,13 +13,17 @@ import { AccountProvider } from "@/components/AccountProvider";
 import { Footer } from "@/components/Footer";
 import StudyStorageNotice from '@/components/StudyStorageNotice';
 
+export const viewport: Viewport = { themeColor: '#14513e' };
+
 export const metadata: Metadata = {
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'VuyAnh', statusBarStyle: 'default' },
   title: "Học cùng VuyAnh 🌸 — Học tiếng Nhật JLPT N3, N2, N1",
   description:
     "Chọn cấp độ JLPT N3, N2 hoặc N1, luyện từ vựng, ngữ pháp và dịch câu. Theo dõi lịch học cá nhân, ôn Tango và luyện đề N3.",
   icons: {
     icon: "/images/sen.svg",
-    apple: "/images/sen.svg",
+    apple: { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
 };
 

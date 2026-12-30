@@ -31,7 +31,7 @@ export function ExamNavigator({
   const flaggedCount = flaggedQuestionIds.length;
 
   return (
-    <div className={`bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ${className}`}>
+    <div className={`exam-navigator bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ${className}`}>
       <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
         <div>
           <h3 className="font-bold text-slate-900 text-sm">Danh sách câu hỏi</h3>
@@ -80,6 +80,8 @@ export function ExamNavigator({
               className={`relative h-10 rounded-xl border text-xs font-bold transition-all flex items-center justify-center ${btnClass} ${
                 isCurrent ? "ring-2 ring-indigo-600 ring-offset-2 scale-105 shadow-sm" : ""
               }`}
+              aria-current={isCurrent ? "step" : undefined}
+              aria-label={`Câu ${idx + 1}, ${isAnswered ? "đã trả lời" : "chưa trả lời"}${isFlagged ? ", đã ghim" : ""}`}
               title={`Câu ${idx + 1}`}
             >
               <span>{idx + 1}</span>

@@ -57,7 +57,7 @@ function PondFriend({ defaultPose, level, greeting }: { defaultPose: Pose; level
 
   return (
     <button className="pond-friend" type="button" title={`Chơi cùng ${settings.name}`}
-      aria-label={`Chơi cùng ${settings.name}`} onClick={() => {
+      aria-label={greeting ? `${speech} · Chơi cùng ${settings.name}` : `Chơi cùng ${settings.name}`} onClick={() => {
         const next = reactions[turn.current++ % reactions.length];
         setReaction(next[0] === pose ? reactions[turn.current++ % reactions.length] : next);
       }}>

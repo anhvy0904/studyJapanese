@@ -1,4 +1,5 @@
 'use client';
+import { speakJapanese } from '@/lib/cardPlayback';
 import { revealActivity } from './activityScroll';
 import { progressPercent } from '@/lib/study';
 import { useEffect, useRef, useState } from 'react';
@@ -46,7 +47,7 @@ export default function OnomatopoeiaPractice({
   const [speed, setSpeed] = useState(0.8);
   const [notice, setNotice] = useState('');
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const voiceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const voiceRef = useRef<AbortController | null>(null);
   const generation = useRef(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const current = queue[index];
@@ -112,11 +113,8 @@ export default function OnomatopoeiaPractice({
       audioRef.current.onerror = null;
       audioRef.current = null;
     }
-    if (voiceRef.current) {
-      voiceRef.current.onerror = null;
-      voiceRef.current = null;
-    }
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    voiceRef.current?.abort();
+    voiceRef.current = null;
   }
   useEffect(() => {
     const hidden = () => {
@@ -134,27 +132,16 @@ export default function OnomatopoeiaPractice({
     const token = generation.current;
     const speak = () => {
       if (token !== generation.current) return;
-      if (!('speechSynthesis' in window)) {
-        setNotice('Trình duyệt chưa hỗ trợ giọng đọc. Hãy dùng thiết bị có giọng tiếng Nhật.');
-        return;
-      }
-      const voices = window.speechSynthesis.getVoices();
-      const voice = voices.find((v) => /^ja\b/i.test(v.lang));
-      if (voices.length && !voice) {
-        setNotice('Thiết bị chưa có giọng tiếng Nhật. Hãy cài giọng Nhật rồi nghe lại.');
-        return;
-      }
-      const utterance = new SpeechSynthesisUtterance(current.reading || current.answers[0]);
-      utterance.lang = 'ja-JP';
-      utterance.rate = speed;
-      if (voice) utterance.voice = voice;
-      utterance.onerror = () => {
-        if (token === generation.current)
-          setNotice('Chưa phát được âm thanh. Hãy kiểm tra giọng Nhật trên thiết bị.');
-      };
-      voiceRef.current = utterance;
-      window.speechSynthesis.speak(utterance);
+      const controller = new AbortController();
+      voiceRef.current = controller;
       setNotice('Đang đọc bằng giọng tiếng Nhật của thiết bị.');
+      void speakJapanese(current.reading || current.answers[0], controller.signal, speed, 12000)
+        .then(() => {
+          if (token === generation.current) setNotice('');
+        }).catch(error => {
+          if (token === generation.current && !controller.signal.aborted)
+            setNotice(error.message || 'Chưa phát được âm thanh.');
+        });
     };
     if (!current.audio) {
       speak();

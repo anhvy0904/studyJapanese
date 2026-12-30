@@ -1,11 +1,12 @@
 "use client";
 
+import { useLessonAudio } from '@/components/useLessonAudio';
 import { revealActivity } from '@/components/activityScroll';
-import { reviewGrammar } from '@/lib/grammarPractice';
+import { useLessonFile, useLessonQuizzes } from '@/components/LessonResource';
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { LearningQuizPlayer, LearningQuizItem } from "@/components/LearningQuizPlayer";
+import { LearningQuizPlayer } from "@/components/LearningQuizPlayer";
 import { recordLesson } from "@/lib/study";
 import { markLessonCompleted, getLearningProgress } from "@/lib/learningStorage";
 import {
@@ -25,65 +26,29 @@ export default function KeigoTopicDetailPage() {
   const params = useParams();
   const topicId = params?.topicId as string;
 
-  const [isCompleted,setIsCompleted]=useState(false);
-  const [topicData, setTopicData] = useState<any>(null);
-  const [quizzes, setQuizzes] = useState<LearningQuizItem[]>([]);
-  const [loading, setLoading] = useState(true);
-
+  const { data: topicData, notice } = useLessonFile<any>(
+    `/data/learning/keigo/${topicId}.json`, 'nội dung bài học'
+  );
+  const { quizzes, notice: quizNotice } = useLessonQuizzes('keigo', topicId);
+  const [isCompleted, setIsCompleted] = useState(false);
   useEffect(() => {
-    if (!topicId) return;
-
-    fetch(`/data/learning/keigo/${topicId}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Không tìm thấy chủ đề kính ngữ này");
-        return res.json();
-      })
-      .then((data) => {
-        setTopicData(data);
-        setIsCompleted(getLearningProgress().completedKeigoLessons.includes(topicId));
-      })
-      .catch((err) => console.error(err))
-      .finally(() => setLoading(false));
-
-    // Load quizzes
-    fetch("/data/learning/quizzes/keigo-quizzes.json")
-      .then((res) => res.json())
-      .then((allQuizzes: LearningQuizItem[]) => {
-        if (Array.isArray(allQuizzes)) {
-          const matched = reviewGrammar('keigo', allQuizzes).filter(q => q.topicId === topicId);
-          setQuizzes(matched);
-        }
-      })
-      .catch((err) => console.error(err));
+    const p = getLearningProgress();
+    setIsCompleted(p.completedKeigoLessons.includes(topicId));
   }, [topicId]);
 
-  const speak = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP";
-    u.rate = 0.9;
-    window.speechSynthesis.speak(u);
-  };
+  const { speak, feedback } = useLessonAudio();
+  if (notice) return <div className="study-page">{notice}
+    <Link className="study-back" href="/learn/keigo">Quay lại danh mục</Link>
+  </div>;
 
-  if (loading) {
+
+  if (!topicData) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
           <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin mx-auto" />
           <p className="text-xs text-slate-500">Đang tải kiến thức kính ngữ...</p>
         </div>
-      </div>
-    );
-  }
-
-  if (!topicData) {
-    return (
-      <div className="max-w-4xl mx-auto py-12 px-4 text-center space-y-4">
-        <h2 className="text-xl font-bold text-slate-800">Không tìm thấy nội dung</h2>
-        <Link prefetch={false} href="/learn/keigo" className="text-xs text-emerald-600 font-bold underline">
-          Quay lại danh mục Kính ngữ
-        </Link>
       </div>
     );
   }
@@ -96,6 +61,8 @@ export default function KeigoTopicDetailPage() {
 
   return (
     <div className="study-page lesson-page">
+      {quizNotice}
+      {feedback}
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link prefetch={false} href="/learn/keigo" className="study-back"><ArrowLeft/>Kính ngữ</Link>
@@ -174,7 +141,7 @@ export default function KeigoTopicDetailPage() {
                           <button
                             type="button"
                             aria-label={"Nghe cách đọc " + (ex.result)} onClick={() => speak(ex.result)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-600 transition-colors"
                           >
                             <Volume2 className="w-3.5 h-3.5" />
                           </button>
@@ -248,7 +215,7 @@ export default function KeigoTopicDetailPage() {
                         <button
                           type="button"
                           aria-label={"Nghe cách đọc " + (v.sonkeigo || v.kenjougo || v.base)} onClick={() => speak(v.sonkeigo || v.kenjougo || v.base)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-600 transition-colors"
                         >
                           <Volume2 className="w-4 h-4" />
                         </button>
