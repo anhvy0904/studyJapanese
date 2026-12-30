@@ -18,6 +18,7 @@ async function run() {
   }
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
   try {
+    await require('./check-release-bell.cjs')(browser, base);
     const page = await browser.newPage({viewport:{width:360,height:800}});
     page.setDefaultTimeout(live?30000:16000);
     const errors = [];
@@ -39,6 +40,9 @@ async function run() {
       await button('Nộp bài').waitFor();
       await page.evaluate(({attempts,id})=>{
         const rows=JSON.parse(localStorage.getItem(attempts));
+        if (rows[0].gradingRevision !== 'r1') throw new Error('Missing graded edition');
+        // Simulate an unfinished attempt saved before the scoring release.
+        delete rows[0].gradingRevision;
         rows[0].currentQuestionId=id+'-q031';
         localStorage.setItem(attempts,JSON.stringify(rows));
       },{attempts,id});

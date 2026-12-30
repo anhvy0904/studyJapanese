@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useAccount } from './AccountProvider';
 import { useCompanion } from './companionSettings';
+import { useReleaseBell } from './ReleaseBell';
 import { Frog } from './Frog';
 
 const links = [
@@ -27,6 +28,7 @@ export function Avatar({ name }: { name: string }) {
 
 export function Navbar({ children }: { children: ReactNode }) {
   const path = usePathname();
+  const bell = useReleaseBell(path);
   const { user } = useAccount();
   const { customize } = useCompanion();
   const drawer = useRef<HTMLDialogElement>(null);
@@ -74,6 +76,7 @@ export function Navbar({ children }: { children: ReactNode }) {
       </div>
       <nav aria-label="Điều hướng chính" className="my-6 space-y-1">
         {links.map(item)}
+        {!mobile && bell.desktop}
       </nav>
       <div className="mt-auto space-y-1">
         <button type="button" className="sidebar-item" title="Bạn đồng hành" aria-label="Bạn đồng hành"
@@ -100,14 +103,15 @@ export function Navbar({ children }: { children: ReactNode }) {
   return (
     <div className={collapsed ? 'app-frame compact' : 'app-frame'}>
       <aside className="sidebar hidden lg:flex">{sidebar(false)}</aside>
-      <header className="flex items-center gap-2 border-b bg-white p-2 lg:hidden">
+      <header className="flex items-center gap-1 border-b bg-white px-2 py-2 lg:hidden">
         <button className="p-2.5" aria-label="Mở menu" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>
           <Menu size={22} />
         </button>
-        <Link href="/" className="flex items-center gap-1 font-extrabold text-emerald-900">
-          <Frog className="w-8" />Học cùng VuyAnh
+        <Link href="/" className="flex min-w-0 items-center gap-1 font-extrabold text-emerald-900 max-[359px]:text-sm">
+          <Frog className="w-8 shrink-0 max-[359px]:hidden" /><span className="truncate">Học cùng VuyAnh</span>
         </Link>
-        <Link href={user ? '/profile' : '/login'} className="ml-auto px-2 py-1 text-sm font-semibold text-emerald-800"
+        {bell.mobile}
+        <Link href={user ? '/profile' : '/login'} className="shrink-0 px-1 py-1 text-sm font-semibold text-emerald-800"
           aria-label={user ? 'Hồ sơ của tôi' : 'Đăng nhập'}>
           {user ? <Avatar name={user.name} /> : 'Đăng nhập'}
         </Link>
@@ -116,6 +120,7 @@ export function Navbar({ children }: { children: ReactNode }) {
         onClick={e => { if (e.target === e.currentTarget) drawer.current?.close(); }}>
         <div className="sidebar flex">{sidebar(true)}</div>
       </dialog>
+      {bell.panel}
       {children}
     </div>
   );
