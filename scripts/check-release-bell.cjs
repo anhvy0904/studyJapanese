@@ -2,7 +2,10 @@
 const assert = require('node:assert/strict');
 
 module.exports = async function checkReleaseBell(browser, base) {
-  const page = await browser.newPage({ viewport: { width: 320, height: 740 } });
+  // On WebKit a service worker can bypass the Playwright route mocking a release.
+  const serviceWorkers = browser.browserType().name() === 'webkit' ? 'block' : 'allow';
+  await checkResume(browser, base, serviceWorkers);
+  const page = await browser.newPage({ viewport: { width: 320, height: 740 }, serviceWorkers });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(25000);
@@ -72,3 +75,32 @@ module.exports = async function checkReleaseBell(browser, base) {
     await page.close();
   }
 };
+
+// A foreground check can finish just after a touch, before the first poll.
+// The user should not need a second interaction to apply an idle update.
+async function checkResume(browser, base, serviceWorkers) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers });
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(AbortSignal, 'timeout', { value: undefined });
+      Object.defineProperty(navigator, 'standalone', { value: true });
+    });
+    const version = 'b12345678901';
+    await page.route('**/api/release', route => route.fulfill({json:{version}}));
+    await page.goto(base + '/learn', {waitUntil:'domcontentloaded'});
+    await page.locator('main a').first().waitFor();
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event('pointerdown'));
+      window.dispatchEvent(new Event('online'));
+    });
+    await page.getByRole('button', {name:'Thông báo, có bản cập nhật'}).waitFor();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('jlpt:updates:reload')), null);
+    await page.waitForFunction(expected =>
+      sessionStorage.getItem('jlpt:updates:reload') === expected &&
+      performance.getEntriesByType('navigation')[0]?.type === 'reload', version, {timeout:18000});
+    await page.locator('main a').first().waitFor();
+    console.log('Verified standalone resume after touch without AbortSignal.timeout');
+  } finally {
+    await page.close();
+  }
+}

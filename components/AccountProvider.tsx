@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Profile } from '@/lib/accounts';
+import { fetchAppJson } from '@/lib/fetchAppJson';
 import { selectLearner } from '@/lib/learnerStorage';
 
 type Account = { user: Profile | null; available: boolean };
@@ -36,9 +37,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     let initial = true;
     async function check() {
       try {
-        const res = await fetch('/api/account', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
-        if (!res.ok) throw new Error();
-        const data: Account = await res.json();
+        const data = await fetchAppJson<Account>('/api/account', 'same-origin');
         if (!active) return;
         if (initial) {
           initial = false;
