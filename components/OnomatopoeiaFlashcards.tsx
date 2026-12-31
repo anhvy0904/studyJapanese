@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { shuffleRemaining, orderedCards } from '@/lib/lessonOrder';
+import { ShuffleButton } from './ShuffleButton';
 import { RotateCcw } from 'lucide-react';
 import { useSessionSnapshot, useStudySession } from './useStudy';
 import { dayKey, progressPercent, recordLesson, recordStudyItem, type StudyItem } from '@/lib/study';
@@ -37,7 +39,9 @@ export default function OnomatopoeiaFlashcards({
   const [message, setMessage] = useState('');
   const hv = useHanViet();
   const audio = useCardAudio();
-  const snapshot = { active, flipped, extra };
+  const [order, setOrder] = useState<string[]>([]);
+  const deck = orderedCards(entries, order);
+  const snapshot = { active, flipped, extra, order };
   type Saved = typeof snapshot | { finished: boolean; queue: StudyEntry[]; index: number; flipped: boolean };
   const persisted = useSessionSnapshot<Saved>(
     'jlptn3:v2:session:' + scope,
@@ -48,13 +52,15 @@ export default function OnomatopoeiaFlashcards({
       setActive('queue' in saved ? saved.queue[saved.index].id : saved.active);
       setFlipped(saved.flipped);
       setExtra('extra' in saved ? saved.extra : []);
+      setOrder('order' in saved ? saved.order ?? [] : []);
     },
     (value): value is Saved => {
       const v = value as Saved;
       if (!v || typeof v !== 'object' || typeof v.flipped !== 'boolean') return false;
       if ('queue' in v) return Array.isArray(v.queue) && Number.isInteger(v.index) &&
         typeof v.queue[v.index]?.id === 'string';
-      return typeof v.active === 'string' && Array.isArray(v.extra) && v.extra.every(id => typeof id === 'string');
+      return (v.order === undefined || (Array.isArray(v.order) && v.order.every(id => typeof id === 'string'))) &&
+        typeof v.active === 'string' && Array.isArray(v.extra) && v.extra.every(id => typeof id === 'string');
     },
   );
   const now = Date.now();
@@ -63,7 +69,7 @@ export default function OnomatopoeiaFlashcards({
   const upcoming = entries.map(e => schedule(e)?.dueAt).filter((at): at is number => !!at && at > now);
   const deadline = Math.min(...upcoming);
   useDueClock(deadline);
-  const ready = entries.filter(e => {
+  const ready = deck.filter(e => {
     const s = schedule(e);
     if (!s || extra.includes(e.id)) return true;
     const result = items[prefix + e.id];
@@ -72,7 +78,7 @@ export default function OnomatopoeiaFlashcards({
   });
   const urgent = ready.filter(e => schedule(e)?.dueAt && schedule(e)!.dueAt! <= now)
     .sort((a,b) => schedule(a)!.dueAt! - schedule(b)!.dueAt!);
-  const card = ready.find(e => e.id === active) || urgent[0] || ready.find(e => schedule(e)) || ready[0];
+  const card = ready.find(e => e.id === active) || (order.length ? ready[0] : urgent[0] || ready.find(e => schedule(e)) || ready[0]);
   // A deadline never replaces a card while the learner is reading it.
   useEffect(() => {
     if (persisted.ready && active !== (card?.id || '')) {
@@ -106,7 +112,19 @@ export default function OnomatopoeiaFlashcards({
     if (count === entries.length && count > seen) recordLesson(lessonId, undefined, undefined, false, lessonTitle);
     if (count < entries.length && count > seen && count % 10 === 0) setPaused(true);
   }
+  function shuffle() {
+    if (!card || ready.length < 2) return;
+    audio.stop();
+    touch();
+    const shuffled = shuffleRemaining([card, ...ready.filter(e => e.id !== card.id)]);
+    setOrder(shuffled.map(e => e.id));
+    setActive(shuffled[0].id);
+    setFlipped(false);
+    setMessage('Đã xáo ' + shuffled.length + ' thẻ. Lịch ôn vẫn giữ nguyên.');
+  }
   function restart() {
+    audio.stop();
+    setOrder([]);
     touch();
     setExtra(entries.map(e => e.id));
     setActive(entries[0].id);
@@ -122,7 +140,7 @@ export default function OnomatopoeiaFlashcards({
       example: dialogue && { ja: plainJapanese(dialogue.ja), vi: dialogue.vi },
     };
   }
-  const player = <CardPlayer onOpen={audio.stop} cards={entries} current={card} slide={slide} showHanViet={hv.visible}/>;
+  const player = <CardPlayer onOpen={audio.stop} cards={deck} current={card} slide={slide} showHanViet={hv.visible}/>;
   if (!persisted.ready) return <p role="status">Đang khôi phục thẻ…</p>;
   if (!entries.length) return <p className="study-surface">Bài này chưa có từ vựng.</p>;
   if (paused && !urgent.length)
@@ -148,10 +166,12 @@ export default function OnomatopoeiaFlashcards({
 
   return (
     <section className="deck-panel space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-        <div className="flex flex-wrap items-center gap-2">{player}{hv.control}</div>
-        <button onClick={restart} className="flex min-w-8 items-center justify-center gap-2" aria-label="Ôn lại từ đầu" title="Ôn lại từ đầu">
-          <RotateCcw size={16} /> <span className="hidden sm:inline">Ôn lại từ đầu</span>
+      <div className="grid grid-cols-2 gap-2 text-sm text-slate-600 sm:flex sm:flex-wrap sm:items-center sm:justify-between [&>div>button]:w-full [&>div>button]:justify-center">
+        <ShuffleButton cards count={ready.length} onShuffle={shuffle} />
+        {player}
+        {hv.control}
+        <button onClick={restart} className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 font-bold hover:bg-slate-100" aria-label="Ôn lại từ đầu" title="Ôn lại từ đầu">
+          <RotateCcw size={16} aria-hidden /> Ôn lại từ đầu
         </button>
       </div>
       {persisted.error && <p role="alert">{persisted.error}</p>}

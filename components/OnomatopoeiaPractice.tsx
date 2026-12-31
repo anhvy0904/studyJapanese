@@ -1,4 +1,6 @@
 'use client';
+import { shuffleRemaining } from '@/lib/lessonOrder';
+import { ShuffleButton } from './ShuffleButton';
 import { speakJapanese } from '@/lib/cardPlayback';
 import { revealActivity } from './activityScroll';
 import { progressPercent } from '@/lib/study';
@@ -51,6 +53,18 @@ export default function OnomatopoeiaPractice({
   const generation = useRef(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const current = queue[index];
+  const shuffleFrom = index + Number(checked || input.length > 0);
+  const [shuffleStatus, setShuffleStatus] = useState('');
+  function shuffle() {
+    if (queue.length - shuffleFrom < 2) return;
+    touch();
+    stop();
+    setNotice('');
+    setQueue(shuffleRemaining(queue, shuffleFrom));
+    setShuffleStatus('Đã xáo ' + (queue.length - shuffleFrom) + (shuffleFrom > index
+      ? ' câu tiếp theo. Giữ nguyên câu này.'
+      : mode === 'dictation' ? ' câu. Bấm Nghe để nghe câu mới.' : ' câu chưa làm.'));
+  }
   // Keep the stored activity unchanged so an existing run can still resume.
   const instruction = (item: Activity) => mode !== 'dictation' ? item.prompt :
     course === 'ono' ? 'Viết lại nội dung bạn nghe được.' : 'Viết lại từ tiếng Nhật bạn vừa nghe.';
@@ -163,6 +177,7 @@ export default function OnomatopoeiaPractice({
   }
   function check(answer = input) {
     if (checked || !answer.trim()) return;
+    setShuffleStatus('');
     setInput(answer);
     setChecked(true);
     stop();
@@ -192,6 +207,7 @@ export default function OnomatopoeiaPractice({
   function next() {
     touch();
     stop();
+    setShuffleStatus('');
     setNotice('');
     if (index + 1 === queue.length) {
       setFinished(true);
@@ -213,6 +229,7 @@ export default function OnomatopoeiaPractice({
   function restart(items: Activity[]) {
     touch();
     stop();
+    setShuffleStatus('');
     setQueue(items);
     setIndex(0);
     setInput('');
@@ -300,16 +317,19 @@ export default function OnomatopoeiaPractice({
   const correct = checked && results[results.length - 1]?.correct;
   return (
     <section className="activity-surface rounded-3xl border border-emerald-100 bg-white p-4 sm:p-6 space-y-3">
-      <div className="flex justify-between items-center gap-3 text-sm">
-        <span className="font-bold text-emerald-800">
-          Câu {index + 1} / {queue.length} · {progressPercent(results.length, queue.length)}
-        </span>
-        <span className="text-slate-500">{score} câu đúng</span>
-        <button onClick={() => restart(activities)} className="flex items-center gap-2 text-slate-600">
-          <RotateCcw className="w-4 h-4" />
-          Bắt đầu lại
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <strong className="text-emerald-800">Câu {index + 1} / {queue.length} · {progressPercent(results.length, queue.length)}</strong>
+          <span className="text-slate-600">{score} câu đúng</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <ShuffleButton count={queue.length - shuffleFrom} onShuffle={shuffle} />
+          <button type="button" onClick={() => restart(activities)} className="flex items-center gap-1.5 text-slate-600">
+            <RotateCcw size={16} aria-hidden /> Bắt đầu lại
+          </button>
+        </div>
       </div>
+      {shuffleStatus && <p role="status" className="text-sm text-emerald-800">{shuffleStatus}</p>}
       {persisted.error && <p role="alert">{persisted.error}</p>}
       <progress
         aria-label="Tiến độ lượt luyện"
@@ -413,6 +433,7 @@ export default function OnomatopoeiaPractice({
       )}
       {checked && (
         <div
+          key={current.id}
           role="status"
           className={`rounded-2xl p-5 space-y-3 ${correct ? 'bg-emerald-50' : 'bg-amber-50'}`}
         >

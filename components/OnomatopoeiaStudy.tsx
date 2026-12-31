@@ -1,4 +1,5 @@
 'use client';
+import { LessonSearch } from './LessonSearch';
 import { progressPercent } from '@/lib/study';
 import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
@@ -10,7 +11,6 @@ import {
   ChevronDown,
   ChevronRight,
   BookOpen,
-  Search,
   Layers,
   Headphones,
   ListChecks,
@@ -254,17 +254,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Retu
             </button>
           )}
         </section>
-        <label className="flex items-center gap-3 rounded-xl border bg-white px-4">
-          <Search size={18} />
-          <input
-            className="min-w-0 flex-1 py-3"
-            placeholder="Tìm số bài, chủ đề hoặc từ tiếng Nhật"
-            type="search"
-            aria-label="Tìm bài học"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
+        <LessonSearch label="Tìm bài học" placeholder="Tìm số bài, chủ đề hoặc từ tiếng Nhật" value={query} onChange={setQuery} />
         <div className="space-y-3">
           {chapters.map((name, idx) => {
             const group = lessons.filter((l) => l.chapter === idx);

@@ -2,6 +2,14 @@
 // without new copy still receives a generic notice, never a raw commit message.
 export const releases = [
   {
+    id: 'lesson-tools',
+    date: '31/12/2026',
+    title: 'Xáo thẻ, xáo câu và tìm từ trong bài',
+    body: 'Bạn có thể xáo phần còn lại của lượt học mà vẫn giữ câu đang viết và điểm đã chấm. Mục lục Try N3 luôn chỉ rõ mẫu bạn đang đọc.',
+    href: '/learn',
+    action: 'Mở bài học',
+  },
+  {
     id: 'exams-219',
     date: '30/12/2026',
     title: 'Thêm 3 đề N3 có chấm điểm',

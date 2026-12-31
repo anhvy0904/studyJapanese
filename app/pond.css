@@ -672,3 +672,45 @@ body:has(.install-guide[open]) { overflow: hidden; }
   .study-page input:not([type=checkbox],[type=radio]), .study-page textarea,
   .study-page select { font-size: max(16px, 1rem); }
 }
+
+.lesson-search {
+  display: flex; align-items: center; flex: 1 1 auto; min-width: 0; min-height: 46px;
+  border: 1px solid #b8cebd; border-radius: .85rem; background: #fff;
+}
+.lesson-search:focus-within { border-color: #157453; box-shadow: 0 0 0 3px #15745326; }
+.lesson-search input { font-size: max(1rem,16px); outline: none; padding-right: .35rem; }
+.lesson-search input::-webkit-search-cancel-button { display: none; }
+.lesson-search button { border-radius: .75rem; }
+.lesson-search button:hover { background: #edf6ed; }
+
+.study-page.grammar-reader {
+  display: grid; grid-template-columns: clamp(14rem,21vw,17rem) minmax(0,1fr); align-items: start;
+  gap: 1.5rem; max-width: 76rem;
+}
+.grammar-contents { position: sticky; top: 1rem; z-index: 12; min-width: 0; }
+.contents-panel, .contents-toggle {
+  border: 1px solid var(--study-border); border-radius: 1.15rem; background: #fff;
+  color: var(--forest); box-shadow: 0 4px 16px #294f3510;
+}
+.contents-panel {
+  display: flex; flex-direction: column; gap: .75rem; padding: 1rem .75rem .65rem;
+  max-height: calc(100dvh - 2rem);
+}
+.contents-title, .contents-toggle { display: flex; align-items: center; gap: .5rem; font-weight: 800; }
+.contents-toggle { display: none; width: 100%; padding: .6rem .8rem; }
+.contents-panel .lesson-search { flex: none; }
+.contents-list { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.contents-list .try-step { border-left: 3px solid transparent; gap: .55rem; line-height: 1.45; }
+.contents-list .try-step[aria-current] { border-color: transparent; border-left-color: #22724b; background: #e5f5e3; border-radius: .6rem; }
+.contents-list .try-step:focus-visible { outline-offset: -3px; }
+@media (max-width: 899px) {
+  .study-page.grammar-reader { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .grammar-contents { top: .4rem; }
+  .contents-toggle { display: flex; box-shadow: 0 3px 12px #294f3521; }
+  .contents-toggle[aria-expanded=true] > svg:last-child { transform: rotate(180deg); }
+  .contents-title, .contents-panel { display: none; }
+  .grammar-contents[data-open=true] .contents-panel {
+    display: flex; position: absolute; top: calc(100% + .3rem); inset-inline: 0; padding-top: .75rem;
+    max-height: var(--contents-space,calc(100dvh - 100% - 1.5rem)); box-shadow: 0 12px 32px #193f2a30;
+  }
+}
