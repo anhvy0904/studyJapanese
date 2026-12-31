@@ -39,14 +39,20 @@ module.exports = async function checkReleaseBell(browser, base) {
     const id = 'n3-2025-07';
     await page.goto(base + '/practice/' + id + '?mode=practice', {waitUntil:'domcontentloaded'});
     await button('Câu tiếp').waitFor();
-    await page.keyboard.press('1');
+    const choose = async n => {
+      const option = page.locator('main button span.font-japanese').nth(n - 1);
+      await option.waitFor();
+      if (browser.browserType().name() === 'webkit') await option.click();
+      else await page.keyboard.press(String(n));
+    };
+    await choose(1);
     await page.getByText('CHÍNH XÁC!', {exact:true}).first().waitFor();
     await page.evaluate(() => window.dispatchEvent(new Event('online')));
     await button('Thông báo, có bản cập nhật').click();
     await panel.getByText(/Bạn có thể tiếp tục học/).waitFor();
     await page.keyboard.press('Escape');
     await button('Câu tiếp').click();
-    await page.keyboard.press('4');
+    await choose(4);
     await page.getByText('CHƯA CHÍNH XÁC', {exact:true}).first().waitFor();
     await button('Nộp bài').click();
     await button('Nộp bài ngay').click();
