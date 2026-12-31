@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Bell, CheckCheck, RefreshCw, X } from 'lucide-react';
 import { learnerStorage } from '@/lib/learnerStorage';
+import { fetchAppJson } from '@/lib/fetchAppJson';
 import { releases } from '@/lib/releases';
 
 const version = process.env.NEXT_PUBLIC_RELEASE!;
@@ -19,30 +20,33 @@ function useReleaseCheck(path: string) {
     let lastInput = Date.now();
     let waiting = false;
     let idle: ReturnType<typeof setTimeout>;
+    function checkAfterPause() {
+      clearTimeout(idle);
+      idle = setTimeout(check, 4000);
+    }
     function interacted() {
       lastInput = Date.now();
-      if (waiting && safePages.has(path)) {
-        clearTimeout(idle);
-        idle = setTimeout(check, 4000);
-      }
+      if (waiting && safePages.has(path)) checkAfterPause();
     }
     async function check() {
       if (busy || document.hidden || !navigator.onLine) return;
       busy = true;
       try {
-        const response = await fetch('/api/release', {
-          cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(10000),
-        });
-        if (!response.ok) return;
-        const next = (await response.json()).version;
+        const { version: next } = await fetchAppJson<{ version: unknown }>('/api/release', 'omit');
         if (stopped || typeof next !== 'string' || !/^[a-f0-9]{12}$/.test(next)) return;
         const newer = next !== version;
         waiting = newer;
         setPending(newer);
         // A lesson, practice timer, editor or open dialog must never be interrupted.
         if (!newer || !safePages.has(path) || location.pathname !== path ||
-            document.hidden || !navigator.onLine || Date.now() - lastInput < 3000 ||
-            document.querySelector('dialog[open], details[open] form, [aria-modal="true"], [contenteditable=true]:focus') ||
+            document.hidden || !navigator.onLine) return;
+        // A tap just before the first response did not yet know about the update.
+        // Retry when idle instead of making the learner wait for the next poll.
+        if (Date.now() - lastInput < 3000) {
+          checkAfterPause();
+          return;
+        }
+        if (document.querySelector('dialog[open], details[open] form, [aria-modal="true"], [contenteditable=true]:focus') ||
             Array.from(document.querySelectorAll('input, textarea, select')).some(el =>
               !el.closest('dialog:not([open]), details:not([open])') && el.getClientRects().length &&
               (el === document.activeElement ||
@@ -101,7 +105,11 @@ export function useReleaseBell(path: string) {
   function trigger(mobile: boolean) {
     return <button type="button" aria-label={label} aria-haspopup="dialog" title={label}
       className={mobile ? 'ml-auto grid size-11 shrink-0 place-items-center rounded-full text-emerald-900 hover:bg-emerald-50' : 'sidebar-item'}
-      onClick={() => dialog.current?.showModal()}>
+      onClick={event => {
+        // WebKit can leave focus on the page when a button is tapped.
+        event.currentTarget.focus({ preventScroll: true });
+        dialog.current?.showModal();
+      }}>
       <span className="relative shrink-0 learner-bell">
         <Bell size={20} aria-hidden />
         {(unread || pending) && <i aria-hidden className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-rose-500 ring-2 ring-white" />}
@@ -122,6 +130,9 @@ export function useReleaseBell(path: string) {
           <button aria-label="Đóng thông báo" onClick={() => dialog.current?.close()}
             className="ml-auto rounded-full p-3 hover:bg-emerald-50"><X size={19} /></button>
         </div>
+        {version !== 'local' && <p className="px-5 pt-3 text-xs text-slate-600">
+          Phiên bản đang dùng · <span className="font-mono">{version.slice(0, 7)}</span>
+        </p>}
         {pending && <div role="status" className="m-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-950">
           <p className="mb-1 flex items-center gap-2 font-bold"><RefreshCw size={16} />Đã có bản mới</p>
           {safePages.has(path) ? 'Đóng thông báo để ứng dụng tự cập nhật khi bạn ngừng thao tác.' :

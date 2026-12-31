@@ -2,7 +2,10 @@
 const assert = require('node:assert/strict');
 
 module.exports = async function checkReleaseBell(browser, base) {
-  const page = await browser.newPage({ viewport: { width: 320, height: 740 } });
+  // On WebKit a service worker can bypass the Playwright route mocking a release.
+  const serviceWorkers = browser.browserType().name() === 'webkit' ? 'block' : 'allow';
+  await checkResume(browser, base, serviceWorkers);
+  const page = await browser.newPage({ viewport: { width: 320, height: 740 }, serviceWorkers });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(25000);
@@ -36,14 +39,20 @@ module.exports = async function checkReleaseBell(browser, base) {
     const id = 'n3-2025-07';
     await page.goto(base + '/practice/' + id + '?mode=practice', {waitUntil:'domcontentloaded'});
     await button('Câu tiếp').waitFor();
-    await page.keyboard.press('1');
+    const choose = async n => {
+      const option = page.locator('main button span.font-japanese').nth(n - 1);
+      await option.waitFor();
+      if (browser.browserType().name() === 'webkit') await option.click();
+      else await page.keyboard.press(String(n));
+    };
+    await choose(1);
     await page.getByText('CHÍNH XÁC!', {exact:true}).first().waitFor();
     await page.evaluate(() => window.dispatchEvent(new Event('online')));
     await button('Thông báo, có bản cập nhật').click();
     await panel.getByText(/Bạn có thể tiếp tục học/).waitFor();
     await page.keyboard.press('Escape');
     await button('Câu tiếp').click();
-    await page.keyboard.press('4');
+    await choose(4);
     await page.getByText('CHƯA CHÍNH XÁC', {exact:true}).first().waitFor();
     await button('Nộp bài').click();
     await button('Nộp bài ngay').click();
@@ -72,3 +81,32 @@ module.exports = async function checkReleaseBell(browser, base) {
     await page.close();
   }
 };
+
+// A foreground check can finish just after a touch, before the first poll.
+// The user should not need a second interaction to apply an idle update.
+async function checkResume(browser, base, serviceWorkers) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers });
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(AbortSignal, 'timeout', { value: undefined });
+      Object.defineProperty(navigator, 'standalone', { value: true });
+    });
+    const version = 'b12345678901';
+    await page.route('**/api/release', route => route.fulfill({json:{version}}));
+    await page.goto(base + '/learn', {waitUntil:'domcontentloaded'});
+    await page.locator('main a').first().waitFor();
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event('pointerdown'));
+      window.dispatchEvent(new Event('online'));
+    });
+    await page.getByRole('button', {name:'Thông báo, có bản cập nhật'}).waitFor();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('jlpt:updates:reload')), null);
+    await page.waitForFunction(expected =>
+      sessionStorage.getItem('jlpt:updates:reload') === expected &&
+      performance.getEntriesByType('navigation')[0]?.type === 'reload', version, {timeout:18000});
+    await page.locator('main a').first().waitFor();
+    console.log('Verified standalone resume after touch without AbortSignal.timeout');
+  } finally {
+    await page.close();
+  }
+}
