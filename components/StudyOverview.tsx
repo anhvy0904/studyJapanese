@@ -63,6 +63,12 @@ export default function StudyOverview({
   const [examSessions, setExamSessions] = useState<StudySession[]>([]);
   const [cardIds, setCardIds] = useState<string[]>([]);
   const [filter, setFilter] = useState('Tất cả');
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    const refresh = () => setRevision(n => n + 1);
+    window.addEventListener('progress-restored', refresh);
+    return () => window.removeEventListener('progress-restored', refresh);
+  }, []);
   const [storageError, setStorageError] = useState(false);
   useEffect(() => {
     const error = () => setStorageError(true);
@@ -209,7 +215,7 @@ export default function StudyOverview({
       cancelled = true;
       window.removeEventListener('study-storage-error', error);
     };
-  }, []);
+  }, [revision]);
   const sessions = [
     ...resumable(
       data,

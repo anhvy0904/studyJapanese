@@ -1,3 +1,4 @@
+import { increment } from './progressCounters';
 import { pointItemIds, prefix, type IndexLesson, type Question } from './grammar';
 import { learnerStorage } from './learnerStorage';
 import { needsReview, type StudyData } from './study';
@@ -14,7 +15,7 @@ export function grammarCounts():Counts {
 export function countAttempt(q:Question,correct:boolean,help:boolean){
   const report=grammarCounts();
   const current=report[q.id]??{right:0,help:0,wrong:0};
-  current[help?'help':correct?'right':'wrong']++;
+  increment(current,help?'help':correct?'right':'wrong',1);
   report[q.id]=current;
   learnerStorage.setItem(key,JSON.stringify(report));
 }

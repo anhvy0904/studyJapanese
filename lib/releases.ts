@@ -2,6 +2,14 @@
 // without new copy still receives a generic notice, never a raw commit message.
 export const releases = [
   {
+    id: 'account-progress-sync',
+    date: '31/12/2026',
+    title: 'Học tiếp trên điện thoại và máy tính',
+    body: 'Đăng nhập cùng tài khoản để tự đồng bộ bài học, ghi chú, thẻ và lượt thi. Tiến độ khách vẫn ở riêng trên từng máy.',
+    href: '/dashboard#progress-sync',
+    action: 'Xem tiến độ',
+  },
+  {
     id: 'lesson-tools',
     date: '31/12/2026',
     title: 'Xáo thẻ, xáo câu và tìm từ trong bài',

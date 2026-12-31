@@ -695,7 +695,7 @@ export function AnswerExplanation({
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-800 flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
-                  Ghi chú riêng trên trình duyệt này · {question.id}
+                  Ghi chú cá nhân · {question.id}
                 </span>
                 <button
                   type="button"

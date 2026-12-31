@@ -1,3 +1,4 @@
+import { loadLocalModule } from '../scripts/project-module.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -178,4 +179,63 @@ test('guest, A and B isolate old keys, lesson scans, goals, cards and attempts',
   selectLearner();
   assert.deepEqual(storage.keys(), [keys[0]]);
   assert.equal(storage.getItem(keys[0]), 'guest');
+});
+
+test('sync serializes competing writers and retains the first and six most recent revisions',async()=>{
+  const {request,accounts,db}=setup();
+  const id=(await request(register)).data.user.id;
+  assert.ok(Number((await db.execute('PRAGMA busy_timeout')).rows[0].timeout)>0);
+  const save=(revision,value)=>accounts.progressSnapshot(id,{revision,payload:JSON.stringify({value})});
+  const first=await Promise.all([save(0,'one'),save(0,'two')]);
+  assert.equal(first.filter(Boolean).length,1);
+  const original=await accounts.progressSnapshot(id);
+  const next=await Promise.all([save(1,'three'),save(1,'four')]);
+  assert.equal(next.filter(Boolean).length,1);
+  assert.deepEqual(await accounts.progressSnapshot(id,undefined,2),{revision:2,unchanged:true});
+  assert.deepEqual(await accounts.progressHistory(id,1),original.backup);
+  assert.equal(await accounts.progressHistory('other',1),null);
+  for(let revision=2;revision<12;revision++) await save(revision,revision+1);
+  assert.equal(await save(2,'stale'),null);
+  assert.deepEqual((await accounts.progressHistory(id)).map(v=>v.revision),[11,10,9,8,7,6,1]);
+  assert.deepEqual(await accounts.progressSnapshot(id),{revision:12,backup:{value:12}});
+  await db.execute("CREATE TRIGGER deny_update BEFORE UPDATE ON learner_progress BEGIN SELECT RAISE(ABORT, 'fail'); END");
+  await assert.rejects(save(12,'broken'));
+  assert.equal(await accounts.progressHistory(id,12),null);
+  assert.deepEqual(await accounts.progressSnapshot(id),{revision:12,backup:{value:12}});
+});
+
+test('progress API binds current and historical snapshots to session and owner, never caches them',async()=>{
+  const {request,accounts}=setup();
+  const {cookie,data:{user:{id}}}=await request(register);
+  const route=load('app/api/progress/route.ts',{'@/lib/accounts':accounts,'@/lib/progressBackup':loadLocalModule('progressBackup')});
+  const backup={owner:id,exportedAt:new Date().toISOString(),version:2,entries:{'jlptn3:v1:bookmarks':'["old"]'}};
+  async function call(query,body,status,extra={}) {
+    const method=body?'POST':'GET';
+    const req=new NextRequest('https://example.test/api/progress'+query,{
+      method,body:body?JSON.stringify(body):undefined,headers:{
+        cookie,'Content-Type':'application/json','X-JLPT-Client':'web','X-Learner-Id':id,...extra,
+      },
+    });
+    const res=await route[method](req);
+    assert.equal(res.status,status);
+    assert.match(res.headers.get('cache-control'),/private, no-store/);
+    return res.json();
+  }
+  const first={revision:0,backup};
+  await call('',first,403,{'sec-fetch-site':'cross-site'});
+  await call('',first,401,{'x-learner-id':'wrong'});
+  await call('',{...first,backup:{...backup,owner:'wrong'}},400);
+  await call('',{...first,backup:{...backup,entries:{'jlpt_admin_secret':'{}'}}},400);
+  await call('',{...first,backup:{...backup,entries:{'jlptn3:v2:study':'{broken'}}},400);
+  await call('',first,413,{'content-length':'3500001'});
+  assert.deepEqual(await call('',null,200),{revision:0,backup:null});
+  await call('',first,200);
+  await call('',first,409);
+  await call('',{revision:1,backup},200);
+  assert.deepEqual(await call('?since=2',null,200),{revision:2,unchanged:true});
+  assert.deepEqual(await call('?history=1',null,200),{backup});
+  await call('?history=1',null,401,{cookie:''});
+  await call('?history',null,401,{'x-learner-id':'other'});
+  await call('?history=-1',null,400);
+  await call('?history=1234',null,404);
 });

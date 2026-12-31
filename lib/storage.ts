@@ -498,8 +498,9 @@ export function toggleFlashcard(
 
 export function clearAllFlashcards(): void {
   if (!isLocalStorageAvailable()) return;
-  learnerStorage.removeItem(FLASHCARDS_LIST_KEY);
-  learnerStorage.removeItem(FLASHCARDS_PROGRESS_KEY);
+  // Explicitly empty sets distinguish clearing cards from missing device storage.
+  learnerStorage.setItem(FLASHCARDS_LIST_KEY, '[]');
+  saveFlashcardsProgress({starred: [], mastered: []});
 }
 
 export function clearFlashcardsByExam(examId: string): void {

@@ -228,53 +228,7 @@ async function run() {
     if(!live&&process.env.JLPT_TEST_ACCOUNTS==='1'){
       assert.equal(require('path').basename(process.cwd()),'verify-fixes');
       assert.ok(!process.env.VERCEL&&!process.env.TURSO_DATABASE_URL&&!process.env.TURSO_AUTH_TOKEN);
-      const name='Kiểm thử',email='jlpt-'+Date.now()+'@example.com',password=require('crypto').randomUUID();
-      async function auth(p,register){
-        await p.goto(base+(register?'/register':'/login'));
-        for(const [key,value] of Object.entries(register?{name,email,password,confirm:password}:{email,password}))
-          await p.locator('main input[name='+key+']').fill(value);
-        await p.locator('main form .study-primary').click();
-        await p.waitForURL('**/profile');
-      }
-      await auth(page,true);
-      await page.locator('main input[type=file]').last().setInputFiles({name:'guest.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
-      await contains('Sai phiên bản');
-      await go('/learn/verb-forms/ta');
-      await button('Đánh dấu đã học').click();
-      await contains('Đã học bài này');
-      await go('/learn/grammar/01');
-      await page.locator('#m-start .try-tick input').check();
-      await page.locator('#m-finish').waitFor();
-      await go('/profile');
-      const compare='So sánh với máy chủ',upload='Lưu bản này lên máy chủ';
-      await button(compare).click();
-      await button(upload).click();
-      await contains('Đã lưu trên máy chủ');
-      const second=await browser.newPage();
-      second.setDefaultTimeout(live?30000:16000);
-      await auth(second,false);
-      const other=name=>second.getByRole('button',{name,exact:true});
-      await other(compare).click();
-      await Promise.all([second.waitForEvent('load'),other('Thay tiến độ trên máy này').click()]);
-      await second.goto(base+'/learn/verb-forms/ta');
-      await second.getByText('Đã học bài này').waitFor();
-      await second.goto(base+'/learn/grammar/01');
-      await second.getByText('Đã học 1/9 mẫu').waitFor();
-      assert.ok(await second.locator('#m-start .try-tick input').isChecked());
-      assert.equal(await second.locator('article[id^=m-]').count(),2);
-      await second.goto(base+'/profile');
-      await other(compare).click();
-      await other(upload).waitFor();
-      await button(compare).click();
-      await button(upload).click();
-      await contains('Đã lưu trên máy chủ');
-      await other(upload).click();
-      await second.getByText(/Thiết bị khác vừa lưu/).waitFor();
-      await second.close();
-      await button('Đăng xuất').click();
-      await page.waitForURL(url=>url.pathname!=='/profile');
-      await auth(page,false);
-      console.log('Verified isolated local signup, upload, cross-device restore, conflict, logout and login');
+      await require('./check-progress-sync.cjs')(browser,base,backup);
     }
     await page.emulateMedia({reducedMotion:'reduce'});
     for(const width of [320,360,1366]){

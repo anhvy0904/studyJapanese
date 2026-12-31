@@ -41,7 +41,7 @@ Các khóa localStorage:
 | `jlptn3:v2:tango-location` | Chapter/Unit/chế độ mở gần nhất |
 | `jlptn3:v2:study` | Phiên tiếp tục học, kết quả ôn tập chung và hoạt động theo ngày |
 
-Không đồng bộ giữa trình duyệt, thiết bị hay tên miền. Nếu bộ nhớ bị chặn hoặc đầy, trang báo rõ không lưu được. Nếu tiến độ hoặc phiên cũ không đọc được, dữ liệu gốc không bị ghi đè. Đáp án chưa bấm kiểm tra và lượt học đang mở được khôi phục sau tải lại trang khi lưu trữ hoạt động bình thường và ID vẫn có trong kho hiện tại. Trang chủ có nút **Tiếp tục học** dẫn về phiên đã lưu.
+Đăng nhập cùng tài khoản để tự đồng bộ tiến độ. Dữ liệu khách lưu riêng trên từng trình duyệt. Nếu bộ nhớ bị chặn hoặc đầy, trang báo rõ không lưu được. Nếu tiến độ hoặc phiên cũ không đọc được, dữ liệu gốc không bị ghi đè. Đáp án chưa bấm kiểm tra và lượt học đang mở được khôi phục sau tải lại trang khi lưu trữ hoạt động bình thường và ID vẫn có trong kho hiện tại. Trang chủ có nút **Tiếp tục học** dẫn về phiên đã lưu.
 
 ## JSON và cách thêm nội dung
 

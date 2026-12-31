@@ -88,7 +88,7 @@ export function SurveyModal({
                 <span className="text-xs font-bold uppercase tracking-wider">Khảo sát sau bài thi</span>
               </div>
               <h3 className="text-lg font-bold text-slate-900">Cảm nhận của bạn về đề thi</h3>
-              <p className="text-xs text-slate-500">Đánh giá lưu riêng trên trình duyệt này. Nhóm biên soạn chưa nhận được thông tin.</p>
+              <p className="text-xs text-slate-500">Đánh giá lưu cùng tiến độ cá nhân. Nhóm biên soạn chưa nhận được thông tin.</p>
             </div>
 
             {/* Câu hỏi 1: Độ khó */}

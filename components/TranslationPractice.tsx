@@ -250,7 +250,7 @@ export default function TranslationPractice() {
     // Re-read before saving so importing in another tab cannot silently lose lessons.
     const existing = readCustomLessons(learnerStorage.getItem(CUSTOM_LESSONS_KEY), translationLessons.map((item) => item.id));
     const validated = parseLessonImport(JSON.stringify(incoming), [...translationLessons, ...existing].map((item) => item.id));
-    if (existing.length + validated.length > 100) throw new Error("Kho cá nhân tối đa 100 bài. Hãy giữ bản JSON sao lưu để sử dụng ở trình duyệt khác.");
+    if (existing.length + validated.length > 100) throw new Error("Kho cá nhân tối đa 100 bài. Hãy giữ bản JSON của những bài chưa thêm được.");
     const updated = [...existing, ...validated];
     try { learnerStorage.setItem(CUSTOM_LESSONS_KEY, JSON.stringify(updated)); }
     catch { throw new Error("Chưa lưu được bài: trình duyệt chặn lưu trữ hoặc đã đầy. Hãy giữ lại JSON, kiểm tra bộ nhớ rồi thử lại."); }

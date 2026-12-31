@@ -23,13 +23,22 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadedAttempts = getAllAttempts();
-    setAttempts(loadedAttempts);
-    setSurveys(getAllSurveys());
-
-    loadAttemptExams(loadedAttempts)
-      .then(setExamMap)
-      .finally(() => setLoading(false));
+    let generation = 0;
+    function refresh() {
+      const current = ++generation;
+      const loadedAttempts = getAllAttempts();
+      setAttempts(loadedAttempts);
+      setSurveys(getAllSurveys());
+      loadAttemptExams(loadedAttempts)
+        .then(map => { if (current === generation) setExamMap(map); })
+        .finally(() => { if (current === generation) setLoading(false); });
+    }
+    refresh();
+    window.addEventListener('progress-restored', refresh);
+    return () => {
+      generation++;
+      window.removeEventListener('progress-restored', refresh);
+    };
   }, []);
 
   const completedAttempts = attempts.filter((a) => a.status === "completed");

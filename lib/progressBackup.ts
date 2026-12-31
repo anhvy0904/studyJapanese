@@ -45,6 +45,7 @@ export function validateBackup(input: unknown, owner:string|null): ProgressBacku
   }
   return data;
 }
+export function isProgressKey(key:string) { return allowed.test(key); }
 function readEntries() {
   const entries:Record<string,string>={};
   for (const key of learnerStorage.keys().filter(k=>allowed.test(k)).sort()) {

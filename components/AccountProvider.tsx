@@ -1,6 +1,8 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
+import { startProgressSync, syncLanding, type SyncStatus } from '@/lib/progressSync';
 import type { Profile } from '@/lib/accounts';
 import { fetchAppJson } from '@/lib/fetchAppJson';
 import { selectLearner } from '@/lib/learnerStorage';
@@ -10,6 +12,10 @@ const AccountContext = createContext<Account & { update: (user: Profile) => void
   user: null, available: false, update: () => {},
 });
 export const useAccount = () => useContext(AccountContext);
+
+type Sync = {status:SyncStatus; sync:()=>Promise<void>};
+const SyncContext = createContext<Sync>({status:'idle',sync:async()=>{}});
+export const useProgressStatus = () => useContext(SyncContext);
 
 const changeKey = 'jlpt:identity-changed';
 export async function accountAction(body: object): Promise<Profile | null> {
@@ -30,6 +36,12 @@ export function changeAccount(href: string) {
 
 export function AccountProvider({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<Account>();
+  const path = usePathname();
+  const sync = useRef<ReturnType<typeof startProgressSync>>();
+  const [status,setStatus] = useState<SyncStatus>('idle');
+  useEffect(() => {
+    if (sync.current && syncLanding.has(path)) void sync.current.run();
+  }, [path]);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let active = true;
@@ -43,7 +55,11 @@ export function AccountProvider({ children }: { children: ReactNode }) {
           initial = false;
           identity = data.user?.id;
           selectLearner(identity);
-          setAccount(data);
+          if (identity) {
+            sync.current = startProgressSync(identity,setStatus);
+            await sync.current.hydrate();
+          }
+          if (active) setAccount(data);
         } else if (data.user?.id !== identity) {
           window.location.reload();
         }
@@ -54,17 +70,25 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     function changed(event: StorageEvent) {
       if (event.key === changeKey) window.location.reload();
     }
+    function reconnect() {
+      if (initial) setFailed(false);
+      void check();
+    }
     function refresh() {
       if (!initial && !document.hidden) void check();
     }
     void check();
+    window.addEventListener('online', reconnect);
     window.addEventListener('storage', changed);
     window.addEventListener('pageshow', refresh);
     document.addEventListener('visibilitychange', refresh);
     const timer = window.setInterval(refresh, 5 * 60 * 1000);
     return () => {
       active = false;
+      sync.current?.stop();
+      sync.current = undefined;
       window.clearInterval(timer);
+      window.removeEventListener('online', reconnect);
       window.removeEventListener('storage', changed);
       window.removeEventListener('pageshow', refresh);
       document.removeEventListener('visibilitychange', refresh);
@@ -82,7 +106,9 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   );
   return (
     <AccountContext.Provider value={{ ...account, update: user => setAccount({ ...account, user }) }}>
-      {children}
+      <SyncContext.Provider value={{status,sync:async()=>{await sync.current?.flush();}}}>
+        {children}
+      </SyncContext.Provider>
     </AccountContext.Provider>
   );
 }

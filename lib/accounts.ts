@@ -27,6 +27,9 @@ async function initialize() {
   const db = url
     ? createRemote({ url, authToken: process.env.TURSO_AUTH_TOKEN })
     : (await import('@libsql/client/sqlite3')).createClient({ url: 'file:.jlpt-data/accounts.db' });
+  // Two local Next processes may briefly contend for the same SQLite file.
+  // The HTTP service handles its own locking and does not accept this pragma.
+  if (!url) await db.execute('PRAGMA busy_timeout = 4000');
   await db.batch([
     `CREATE TABLE IF NOT EXISTS learners (
        id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
@@ -146,13 +149,65 @@ export async function signOut(token?: string) {
   await db.execute({ sql: 'DELETE FROM learner_sessions WHERE digest = ?', args: [digest(token)] });
 }
 
-export async function progressSnapshot(id:string, update?:{revision:number;payload:string}) {
-  const db=await database();
-  const result=await db.execute(!update
-    ? {sql:'SELECT revision,payload FROM learner_progress WHERE learner_id=?',args:[id]}
-    : update.revision===0
-      ? {sql:'INSERT INTO learner_progress VALUES (?,1,?) ON CONFLICT DO NOTHING RETURNING revision,payload',args:[id,update.payload]}
-      : {sql:'UPDATE learner_progress SET revision=revision+1,payload=? WHERE learner_id=? AND revision=? RETURNING revision,payload',args:[update.payload,id,update.revision]});
-  const row=result.rows[0];
-  return row ? {revision:Number(row.revision),backup:JSON.parse(String(row.payload))} : null;
+// Keep progress writes isolated from account initialization. The first pre-sync
+// version and the six most recent revisions can be recovered per account.
+async function progressDatabase() {
+  const db = await database();
+  await (historyReady ??= db.execute(`CREATE TABLE IF NOT EXISTS learner_progress_history (
+    learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+    revision INTEGER NOT NULL, payload TEXT NOT NULL, archived_at INTEGER NOT NULL,
+    PRIMARY KEY (learner_id, revision)
+  )`).catch(error => { historyReady = undefined; throw error; }));
+  return db;
+}
+let historyReady: Promise<unknown> | undefined;
+
+export async function progressHistory(id: string, revision?: number) {
+  const db = await progressDatabase();
+  if (revision !== undefined) {
+    const result = await db.execute({
+      sql: 'SELECT payload FROM learner_progress_history WHERE learner_id=? AND revision=?',
+      args: [id, revision],
+    });
+    return result.rows[0] ? JSON.parse(String(result.rows[0].payload)) : null;
+  }
+  const result = await db.execute({
+    sql: 'SELECT revision, archived_at FROM learner_progress_history WHERE learner_id=? ORDER BY revision DESC',
+    args: [id],
+  });
+  return result.rows.map(row => ({revision:Number(row.revision), time:Number(row.archived_at)}));
+}
+
+export async function progressSnapshot(id: string, update?: {revision:number;payload:string}, since = -1) {
+  const db = await database();
+  if (!update) {
+    const { rows: [row] } = await db.execute({
+      sql: 'SELECT revision, CASE WHEN revision <> ? THEN payload END AS payload FROM learner_progress WHERE learner_id=?',
+      args: [since, id],
+    });
+    if (!row) return null;
+    return row.payload === null ? {revision: Number(row.revision), unchanged: true}
+      : {revision: Number(row.revision), backup: JSON.parse(String(row.payload))};
+  }
+  if (update.revision === 0) {
+    const result = await db.execute({
+      sql: 'INSERT INTO learner_progress VALUES (?,1,?) ON CONFLICT DO NOTHING',
+      args: [id,update.payload],
+    });
+    return result.rowsAffected ? {revision:1} : null;
+  }
+
+  // One write transaction. A stale client cannot archive or replace a newer row.
+  await progressDatabase();
+  const [,updated] = await db.batch([
+    {sql:`INSERT OR IGNORE INTO learner_progress_history
+      SELECT learner_id, revision, payload, ? FROM learner_progress WHERE learner_id=? AND revision=?`,
+      args:[Date.now(),id,update.revision]},
+    {sql:'UPDATE learner_progress SET revision=revision+1,payload=? WHERE learner_id=? AND revision=?',
+      args:[update.payload,id,update.revision]},
+    {sql:`DELETE FROM learner_progress_history WHERE learner_id=?
+      AND revision<>(SELECT MIN(revision) FROM learner_progress_history WHERE learner_id=?)
+      AND revision<(SELECT revision-6 FROM learner_progress WHERE learner_id=?)`,args:[id,id,id]},
+  ],'write');
+  return updated.rowsAffected === 1 ? {revision:update.revision+1} : null;
 }
