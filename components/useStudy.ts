@@ -1,4 +1,5 @@
 'use client';
+import { increment } from '@/lib/progressCounters';
 import { learnerStorage } from '@/lib/learnerStorage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { dayKey, emptyStudy, readStudy, saveStudySession, updateStudy, type StudySession } from '@/lib/study';
@@ -63,7 +64,7 @@ export function useStudySession(session: Omit<StudySession, 'updatedAt'>, enable
       if (!visible || seconds <= 0) return;
       updateStudy((data) => {
         const day = (data.days[dayKey()] ||= { seconds: 0, learned: [], reviewed: [] });
-        day.seconds += Math.min(15, seconds);
+        increment(day, 'seconds', Math.min(15, seconds));
       });
     };
     const visibility = () => {

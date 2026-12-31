@@ -74,7 +74,7 @@ export default function FrogCompanion({ children }: { children: ReactNode }) {
               Cho phép ếch chuyển động
             </label>
             {error && <p role="alert" className="text-red-800">Trình duyệt không lưu được tùy chọn này.</p>}
-            <button className="study-primary w-full" disabled={!draft.name.trim()}>Lưu trên trình duyệt này</button>
+            <button className="study-primary w-full" disabled={!draft.name.trim()}>Lưu lựa chọn</button>
           </form>
         </dialog>
       </div>

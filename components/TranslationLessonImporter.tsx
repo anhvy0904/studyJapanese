@@ -33,7 +33,7 @@ export default function TranslationLessonImporter({ existingIds, customLessons, 
   return <details className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-6">
     <summary className="cursor-pointer text-lg font-bold text-emerald-950">Thêm bài bằng JSON <span className="text-sm font-normal text-slate-500">· {customLessons.length} bài tự thêm</span></summary>
     <p className="mt-3 text-sm leading-6 text-slate-600">Dán một bài hoặc một mảng nhiều bài. Sau khi thêm, bạn luyện được cả Việt → Nhật và Nhật → Việt, so sánh và chấm từng câu như bài có sẵn.</p>
-    <p className="mt-2 text-sm leading-6 text-amber-800">Bài tự thêm chỉ lưu trên trình duyệt này, không tự đăng cho mọi người hoặc lên GitHub. Tải JSON để sao lưu hoặc mang sang máy khác.</p>
+    <p className="mt-2 text-sm leading-6 text-amber-800">Bài tự thêm là bài riêng tư. Khi đăng nhập, bài sẽ tự đồng bộ với tài khoản. Nếu học ở chế độ khách, bạn có thể tải JSON để chuyển bài sang máy khác.</p>
     {storageWarning && <p role="alert" className="mt-3 text-sm text-rose-700">{storageWarning}</p>}
     <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div>

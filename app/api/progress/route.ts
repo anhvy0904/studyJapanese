@@ -1,5 +1,5 @@
 import { NextRequest,NextResponse } from 'next/server';
-import { readProfile,progressSnapshot } from '@/lib/accounts';
+import { readProfile,progressSnapshot,progressHistory } from '@/lib/accounts';
 import { validateBackup } from '@/lib/progressBackup';
 
 export const dynamic='force-dynamic';
@@ -12,7 +12,17 @@ export async function GET(req:NextRequest){
   try {
     const id=await owner(req);
     if (!id) return response({},401);
-    return response(await progressSnapshot(id) ?? {revision:0,backup:null});
+    const query = req.nextUrl.searchParams;
+    if (query.has('history')) {
+      if (!query.get('history')) return response({versions:await progressHistory(id)});
+      const revision=Number(query.get('history'));
+      if (!Number.isSafeInteger(revision) || revision<=0) return response({},400);
+      const backup=await progressHistory(id,revision);
+      return backup ? response({backup}) : response({},404);
+    }
+    const since=Number(query.get('since') || -1);
+    return response(await progressSnapshot(id, undefined, Number.isSafeInteger(since)?since:-1)
+      ?? {revision:0,backup:null});
   } catch { return response({},503); }
 }
 export async function POST(req:NextRequest){

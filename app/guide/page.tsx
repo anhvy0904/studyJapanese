@@ -47,11 +47,11 @@ export default function GuidePage() {
           <li>Nếu đã có tài khoản, chọn <Link href="/login" className="font-semibold text-emerald-800 underline">Đăng nhập</Link> và nhập email cùng mật khẩu.</li>
           <li>Nhấn tên hoặc ảnh đại diện để thay đổi tên, ghi mục tiêu cá nhân hoặc đăng xuất.</li>
         </ol>
-        <p>Hồ sơ theo tài khoản trên các thiết bị. Tiến độ học lưu riêng trên từng trình duyệt. Bài học trước khi đăng nhập được giữ trong chế độ khách. Vào Tiến độ để tải bản sao. Khi đã đăng nhập, chọn So sánh với máy chủ và lưu bản cần chuyển. Trên thiết bị khác, đăng nhập cùng tài khoản, so sánh lại rồi chọn Thay tiến độ trên máy này.</p>
+        <p>Đăng nhập cùng tài khoản để tự đồng bộ tiến độ, bài làm, lịch ôn và ghi chú giữa web, iPhone và Android. Khi mất mạng, thay đổi được giữ trên máy và gửi lại khi kết nối. Nếu đang làm bài, hãy về trang chủ để nhận thay đổi từ thiết bị khác. Vào Hồ sơ hoặc Tiến độ để xem trạng thái và tải bản trước khi gộp. Dữ liệu khách vẫn lưu riêng trên từng máy.</p>
       </section>
       <section className="study-surface space-y-3">
         <h2 className="text-xl font-bold">Bắt đầu một buổi học</h2>
-        <p>Chạm vào chú ếch ngồi trên lá sen để chơi cùng. Nhấn vào tên ếch hoặc chọn “Bạn đồng hành” trong menu để đặt biệt danh, đổi tên ếch, chọn phụ kiện và bật hoặc tắt chuyển động. Mỗi hồ sơ có tùy chọn riêng trên trình duyệt này.</p>
+        <p>Chạm vào chú ếch ngồi trên lá sen để chơi cùng. Nhấn vào tên ếch hoặc chọn “Bạn đồng hành” trong menu để đặt biệt danh, đổi tên ếch, chọn phụ kiện và bật hoặc tắt chuyển động. Mỗi hồ sơ có tùy chọn riêng.</p>
         <p>Chọn cấp độ ở Trang chủ, Học bài hoặc Hồ sơ. Từ vựng N3 có Tango và Mimikara với tiến độ riêng. Trong Ngữ pháp N3, chọn Try N3 để học theo bài. Tích “Đã học mẫu này” để mở mẫu kế tiếp. Khi đã tích đủ các mẫu, bạn có thể học bài sau hoặc chọn “Luyện bài”. Điểm luyện được tính riêng. “Lưu mẫu” chỉ đánh dấu mẫu yêu thích. Chọn “Thêm vào tổng ôn” để ôn chung các mẫu đã học của nhiều bài. Mỗi mẫu có nút “Trắc nghiệm 20 câu”. Chọn đáp án A–D rồi nhấn “Kiểm tra” để xem giải thích. Bạn có thể làm tiếp câu đang dở hoặc làm lại các câu sai sau khi xem kết quả. Đóng bằng nút Đóng hoặc phím Esc để đọc tiếp. N2 và N1 hiện chưa có bài riêng. Bạn có thể học các chủ đề chung trong Khám phá nội dung học hoặc mở Luyện đề để làm đề N3.</p>
         <p>Tango, Mimikara và Tượng hình – tượng thanh đều mở từ bài 1. Làm hết trắc nghiệm và đạt ít nhất 80% số từ để mở bài tiếp theo. Bạn có thể kiểm tra lại từ sai. Bài đã mở vẫn được giữ khi ôn lại. Phần trăm đã luyện cho biết số từ bạn đã thực hành, còn điểm kiểm tra tính riêng.</p>
         <p>Ở Trang chủ, chọn một ô trên lịch để xem ngày học, thời gian và số mục đã luyện ở mọi cấp. Bạn có thể cuộn ngang trên điện thoại. Ô xanh đậm dần khi đạt 5, 15 và 30 phút hoặc số mục tương ứng. Chỉ mở trang sẽ không làm đổi màu ô.</p>
@@ -65,7 +65,7 @@ export default function GuidePage() {
         <p>Bật “Hán Việt” để xem gợi ý cho từ có chữ Hán, hoặc tắt để tự nhớ. Lật thẻ để xem cách đọc, nghĩa và các ví dụ, cụm từ có sẵn. Tùy chọn này được lưu riêng cho từng người học.</p>
         <p>Với thẻ mới, chọn “Quên” để gặp lại sau 1 phút, “Khó” sau 6 phút, “Nhớ” sau 10 phút hoặc “Dễ” sau 4 ngày. Khi đã nhớ ở bước 10 phút, lần ôn tiếp theo chuyển sang ngày mai. Mỗi nút luôn hiển thị khoảng thời gian mới.</p>
         <p>Thẻ đến hạn sẽ hiện sau khi bạn chấm thẻ đang đọc. Bạn có thể rời trang khi chờ và quay lại sau trong mục Ôn tập. Để tự ôn sớm thẻ cá nhân, chọn “Tất cả”.</p>
-        <p>Tiến độ lưu trên trình duyệt của thiết bị này. Trang Tiến độ có thống kê theo ngày, các mục hay sai và báo cáo luyện đề.</p>
+        <p>Tiến độ khách lưu trên trình duyệt. Khi đăng nhập, tiến độ của tài khoản tự đồng bộ giữa các thiết bị. Trang Tiến độ có thống kê theo ngày, các mục hay sai và báo cáo luyện đề.</p>
         <Link href="/" className="study-secondary">Về trang chủ để học tiếp</Link>
       </section>
       {/* Phần 1: Cấu trúc bài thi N3 */}

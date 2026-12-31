@@ -30,7 +30,7 @@ AI được hướng dẫn chấp nhận từ đồng nghĩa, cấu trúc đúng
 - Đồng hồ bắt đầu khi bấm **Bắt đầu** hoặc gõ bản dịch; có tạm dừng và đặt lại.
 - Bấm chấm hoặc mở đối chiếu sẽ tạm dừng; gõ tiếp hoặc bấm bắt đầu sẽ chạy lại. Rời tab cũng tạm dừng.
 - Mỗi bài và mỗi chiều dịch có bản nháp, điểm, trạng thái mở đáp án và thời gian riêng, lưu trong `vuyanh-translation-v2:<lessonId>:<direction>`.
-- Tải lại trang khôi phục dữ liệu nhưng đồng hồ không tự chạy lại. Không đồng bộ giữa thiết bị; xóa dữ liệu trình duyệt sẽ xóa tiến độ.
+- Tải lại trang khôi phục dữ liệu nhưng đồng hồ không tự chạy lại. Đăng nhập cùng tài khoản để đồng bộ giữa các thiết bị. Xóa dữ liệu trình duyệt có thể làm mất tiến độ khách và phần chưa đồng bộ.
 - Bản nháp cả đoạn của phiên bản trước vẫn giữ ở khóa `vuyanh-translation-v1:<lessonId>` và được hiển thị trong mục mở rộng để sao chép, không tự chia câu vì có thể làm sai nội dung người học.
 - **Bài tiếp theo** chuyển trong danh sách đã lọc và quay về đầu khi hết bài; nút tắt nếu danh sách chỉ có một bài.
 
@@ -44,7 +44,7 @@ Mở mục **Thêm bài bằng JSON** trên trang luyện dịch, ngay dưới p
 - Dùng JSON thuần với dấu nháy kép, không thêm chú thích, dấu phẩy thừa hoặc dấu markdown bao ngoài.
 - Hệ thống kiểm tra cấu trúc, số câu tương ứng, cú pháp furigana và ID trùng trước khi lưu toàn bộ lô. Không tự ghi đè bài cũ.
 - Bài nhập thành công được mở ngay, xuất hiện trong danh sách và chủ đề tương ứng, dùng được cho cả hai chiều và chấm AI.
-- Bài tự thêm lưu tại `vuyanh-custom-translation-lessons-v1` trong localStorage, chỉ trên trình duyệt/origin này; không tự xuất bản cho người khác hoặc push GitHub.
+- Bài tự thêm lưu tại `vuyanh-custom-translation-lessons-v1` trong localStorage và đồng bộ riêng theo tài khoản nếu đã đăng nhập.
 - Bấm **Tải JSON các bài đã thêm** để sao lưu hoặc nhập sang trình duyệt khác. Nếu xuất hơn 20 bài, chia mảng thành các lô tối đa 20 bài để nhập lại.
 
 Khi chấm bài tự thêm, client gửi thêm `customLesson`; server kiểm tra cùng schema, ID và chỉ số câu. Với bài có sẵn, server luôn dùng dữ liệu chính thức trong mã nguồn. Cấu trúc hợp lệ không bảo đảm bản dịch mẫu đúng về ngôn ngữ, nên hãy tự kiểm tra nội dung trước khi luyện.

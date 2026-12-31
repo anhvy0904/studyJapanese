@@ -29,3 +29,22 @@
 Kiểm tra commit của nhánh `codex/sidebar-learner-profiles`, kết quả của hai dự án Vercel và SHA của `main` trước khi hợp nhất. Xem [lịch sử GitHub](https://github.com/anhvy0904/website_review_JLPT/commits/main/) để đối chiếu bản đã phát hành.
 
 - [ ] Sau khi cấp URL và token, thực hiện lại quy trình hai tài khoản với Turso thật theo [hướng dẫn triển khai](HUONG_DAN_TURSO.md).
+
+## Đồng bộ tiến độ tự động trên nhánh `feat/account-progress-auto-sync`
+
+Các thử nghiệm dưới đây dùng dữ liệu giả của hai tài khoản và hồ sơ khách tách biệt, với SQLite cục bộ. Không tạo hoặc ghi dữ liệu vào tài khoản thật.
+
+- [x] P0 · Kiểm tra quyền trên phiên đăng nhập, mã hồ sơ và bản lưu. Chặn yêu cầu sai chủ sở hữu, sai nguồn, quá lớn hoặc chứa khóa ngoài danh sách.
+- [x] P0 · Đăng nhập trên trình duyệt mới và máy đã có tiến độ. Giữ dữ liệu cũ của từng thiết bị, giữ riêng dữ liệu khách khi đổi tài khoản.
+- [x] P0 · Cho hai máy cùng ghi một phiên bản. Xác nhận phản hồi 409, tự đọc lại và giữ đủ ghi chú cùng dấu trang của hai bên.
+- [x] P0 · Mô phỏng mất mạng, mất phản hồi sau khi máy chủ đã lưu và nhập thêm trong lúc gửi. Kiểm tra lại sau khi tải lại trang.
+- [x] P0 · Gây lỗi ghi giữa chừng do hết dung lượng. Đối chiếu dữ liệu sau hoàn tác, kiểm tra tải lại, bảo vệ dữ liệu hỏng và kiểm tra giao dịch SQL thất bại.
+- [x] P0 · Hai máy chủ cục bộ cùng ghi SQLite. Đã kiểm tra chờ khóa, giữ phiên bản trước, chạy đồng thời hai nhóm trình duyệt và tự thử lại sau mất phản hồi.
+- [x] P1 · Kiểm tra thời gian, bài đã học, mở khóa Try N3, lượt thi, thẻ, lịch ôn, ghi chú, luyện dịch và thứ tự câu hỏi đã xáo.
+- [x] P0 · Sửa cùng ghi chú trên hai máy. Tải và đọc bản của thiết bị trước khi gộp, đối chiếu với bản trên máy chủ.
+- [x] P1 · Kiểm tra lịch sử máy chủ, bản trước khi gộp trên thiết bị và nhận thay đổi sau khi rời bài đang học.
+- [x] P1 · Kiểm tra web, Chromium mô phỏng Pixel 7 và WebKit mô phỏng iPhone 13 với ba vùng lưu trữ độc lập.
+- [x] P1 · Máy ảo Android 15 với Chrome nhận mẫu ngữ pháp từ web. Máy tính và WebKit nhận lại đúng hai mẫu và mặt thẻ Tango sau khi lật trên Android. Android đang mở tự nhận bài động từ học trên WebKit mà không cần tải lại.
+- [x] P2 · 231 kiểm thử đạt. Bản dựng production cục bộ, kiểm tra 194 mục nội dung, giao diện và ngữ pháp đều đạt.
+
+Bộ kiểm thử liên quan gồm `tests/account.test.mjs`, `tests/progress-sync.test.mjs` và `scripts/check-progress-sync.cjs`. Kiểm thử giao diện có tài khoản chỉ chạy trong bản sao thử nghiệm `verify-fixes` với `JLPT_TEST_ACCOUNTS=1`, không có biến kết nối Turso hay Vercel.

@@ -2,7 +2,7 @@
 
 Website học và luyện thi tiếng Nhật dành cho người Việt, xây dựng bằng Next.js, React và TypeScript. Nội dung gồm từ vựng, Kanji, ngữ pháp, đọc hiểu, học chuyên đề và luyện dịch Việt ↔ Nhật theo từng câu.
 
-Đề thi và bài học được lưu trong mã nguồn dưới dạng JSON hoặc mảng JavaScript. Các chức năng học cơ bản chạy không cần khóa API; AI là phần mở rộng tùy chọn. Tiến độ cá nhân được lưu trên trình duyệt, không tự đồng bộ giữa thiết bị.
+Đề thi và bài học được lưu trong mã nguồn dưới dạng JSON hoặc mảng JavaScript. Các chức năng học cơ bản chạy không cần khóa API; AI là phần mở rộng tùy chọn. Tiến độ tài khoản tự đồng bộ giữa web và ứng dụng đã cài trên iOS, Android. Tiến độ khách lưu riêng trên từng thiết bị.
 
 Thanh bên trái gồm **Trang chủ · Học bài · Flashcard · Luyện đề · Ôn tập · Tiến độ**. Dùng **Thu gọn** để chỉ hiện biểu tượng. Trên điện thoại, nhấn nút menu góc trên bên trái để mở thanh này.
 
@@ -104,7 +104,7 @@ Các đường dẫn bên dưới là đường dẫn trong ứng dụng, ví d�
 | `/admin` | Khu vực quản trị, chỉ khi bật trên máy phát triển |
 | `/admin/import` | Nhập đề bằng AI trên máy phát triển |
 
-Thay `[examId]` và `[attemptId]` bằng ID thật. Kết quả một lượt làm bài phụ thuộc dữ liệu lưu trong trình duyệt đang sử dụng.
+Thay `[examId]` và `[attemptId]` bằng ID thật. Đăng nhập cùng tài khoản để mở kết quả đã đồng bộ của lượt làm bài trên thiết bị khác.
 
 ## Công nghệ và cấu trúc mã nguồn
 
@@ -245,7 +245,7 @@ API `/api/ai/translation` sử dụng khóa và model cấu hình ở server nh�
 
 ### Thêm bài bằng JavaScript
 
-Bạn cũng có thể thêm bài ngay trên website: mở **Thêm bài bằng JSON** bên dưới phần chọn bài, sao chép mẫu có sẵn, sửa nội dung rồi dán vào ô nhập và bấm **Kiểm tra & thêm bài**. Mỗi bài có 1–50 cặp câu, một lần nhập tối đa 20 bài. Bài được lưu trên trình duyệt, dùng được cho cả hai chiều và chấm AI; không tự đăng cho mọi người. Nút **Tải JSON các bài đã thêm** giúp sao lưu. Xem chi tiết trong [hướng dẫn luyện dịch](README_LUYEN_DICH.md).
+Bạn cũng có thể thêm bài ngay trên website: mở **Thêm bài bằng JSON** bên dưới phần chọn bài, sao chép mẫu có sẵn, sửa nội dung rồi dán vào ô nhập và bấm **Kiểm tra & thêm bài**. Mỗi bài có 1–50 cặp câu, một lần nhập tối đa 20 bài. Bài tự thêm lưu riêng cùng tiến độ và dùng được cho cả hai chiều và chấm AI. Nút **Tải JSON các bài đã thêm** giúp sao lưu. Xem chi tiết trong [hướng dẫn luyện dịch](README_LUYEN_DICH.md).
 
 Sửa [lib/translation-lessons.js](lib/translation-lessons.js). Thêm object vào mảng `translationLessons`, tại dòng ghi **THÊM OBJECT BÀI MỚI TẠI ĐÂY**. Cuối file đã có mẫu để sao chép.
 
@@ -354,7 +354,7 @@ Hoạt động theo ngày là số liệu ghi nhận từ phiên bản mới. Th
 | Dấu nhớ từ và hoàn thành tượng thanh cũ | `jlptn3:v1:onomatopoeia-learned`, `jlptn3:v1:onomatopoeia-completed-lessons` |
 | Bản nháp, điểm và thời gian dịch | `vuyanh-translation-v2:<lessonId>:<direction>`; bản nháp cũ giữ ở khóa v1 |
 
-Email, tên, mục tiêu cá nhân, ngày tạo và phiên đăng nhập được lưu trong cơ sở dữ liệu tài khoản. Các khóa tiến độ nêu trên giữ nguyên cho khách. Với người đăng nhập, `lib/learnerStorage.ts` thêm tiền tố `jlpt:user:<id>:` cho từng tài khoản. Tiến độ gắn với trình duyệt và origin của website. Đổi thiết bị, trình duyệt, tên miền hoặc cổng local có thể khiến tiến độ không xuất hiện. Xóa dữ liệu website sẽ xóa tiến độ đã lưu.
+Email, tên, mục tiêu cá nhân, ngày tạo và phiên đăng nhập được lưu trong cơ sở dữ liệu tài khoản. Các khóa tiến độ nêu trên giữ nguyên cho khách. Với người đăng nhập, `lib/learnerStorage.ts` thêm tiền tố `jlpt:user:<id>:` cho từng tài khoản. Tiến độ, lịch ôn, ghi chú, bài tự thêm và kết quả được gộp vào tài khoản khi kết nối. Mở từng máy có dữ liệu cũ, đăng nhập đúng tài khoản và kiểm tra trạng thái trong **Hồ sơ → Đồng bộ tiến độ** trước khi xóa bộ nhớ máy. Dữ liệu khách và thay đổi chưa đồng bộ vẫn chỉ có trên thiết bị đó. Xem [cách giữ bản trước khi gộp](HUONG_DAN_TURSO.md#dữ-liệu-và-giới-hạn).
 
 Dữ liệu đề trong `public/` có thể được truy cập trực tiếp, bao gồm lời giải. Chế độ thi thử dùng cho tự luyện. Giới hạn tần suất API AI lưu trong bộ nhớ tiến trình. Bộ đếm đăng nhập và đăng ký được lưu trong cơ sở dữ liệu tài khoản.
 

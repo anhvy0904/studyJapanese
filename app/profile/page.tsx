@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, CalendarDays, LogOut, Save, Target } from 'lucide-react';
-import { accountAction, changeAccount, useAccount } from '@/components/AccountProvider';
+import { accountAction, changeAccount, useAccount, useProgressStatus } from '@/components/AccountProvider';
 import { NameField } from '@/components/AccountForm';
 import { Avatar } from '@/components/Navbar';
 import { useStudyData } from '@/components/useStudy';
@@ -16,6 +16,7 @@ import ProgressBackup from '@/components/ProgressBackup';
 export default function ProfilePage() {
   const { user, update } = useAccount();
   const router = useRouter();
+  const {sync} = useProgressStatus();
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
@@ -52,6 +53,7 @@ export default function ProfilePage() {
     setSaved(false);
     setError('');
     try {
+      await Promise.race([sync(), new Promise(resolve => setTimeout(resolve, 4000))]);
       await accountAction({ action: 'logout' });
       changeAccount('/');
     } catch (err) {
@@ -101,7 +103,7 @@ export default function ProfilePage() {
         <p>Tuần này · <strong>{activeDays.length}/{goals.days} ngày học</strong></p>
         <Link href="/dashboard" className="study-back">Xem tiến độ <ArrowRight /></Link>
         <p className="border-t pt-4 text-sm text-slate-600">
-          Tên và mục tiêu cá nhân theo bạn khi đăng nhập trên thiết bị khác. Trình duyệt tự lưu tiến độ. Để chuyển sang máy khác, dùng bản sao bên dưới.
+          Khi đăng nhập cùng tài khoản, bạn có thể học tiếp trên web, iPhone và Android. Tiến độ của khách vẫn nằm riêng trên từng thiết bị.
         </p>
       </section>
     </div>

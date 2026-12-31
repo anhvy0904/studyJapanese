@@ -89,7 +89,7 @@ export default function AccountForm({ register = false }: { register?: boolean }
         <Link className="study-back" href={register ? '/login' : '/register'}>{register ? 'Đăng nhập' : 'Đăng ký'}</Link>
       </p>
       <p className="mt-2 border-t pt-4 text-xs leading-relaxed text-slate-600">
-        Hồ sơ được lưu trên máy chủ. Tiến độ học lưu riêng theo tài khoản trong trình duyệt này. Bài đã học ở chế độ khách vẫn ở chế độ khách.
+        Khi đăng nhập, tiến độ, ghi chú và bài làm sẽ tự đồng bộ với tài khoản của bạn. Bài học ở chế độ khách vẫn lưu riêng trên thiết bị.
       </p>
     </section>
   </div>;
