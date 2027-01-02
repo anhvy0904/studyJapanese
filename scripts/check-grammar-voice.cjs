@@ -22,10 +22,10 @@ async function run(){
     });
     const start=Date.now();
     await page.goto(contentOrigin() + '/learn/grammar/01#m-start',{waitUntil:'domcontentloaded'});
-    await page.locator('#contents button').first().waitFor();
+    const button=page.locator('#m-start button').filter({hasText:'Nghe'}).first();
+    await button.waitFor();
     console.log('Desktop 1366x768, lesson ready (ms)',Date.now()-start);
     await page.waitForFunction(()=>speechSynthesis.getVoices().some(v=>v.lang.startsWith('ja')&&v.localService));
-    const button=page.locator('#m-start button').filter({hasText:'Nghe'}).first();
     await button.focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(()=>window.voiceTest?.ended||window.voiceTest?.error);
