@@ -1,7 +1,7 @@
 // Compare the public lesson payloads and image bytes to the checked-out build.
 import { readFileSync, readdirSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { origins } from './content-origins.mjs';
+import { contentOrigin } from './content-origins.cjs';
 import { loadLocalModule } from './project-module.mjs';
 
 const read = name => JSON.parse(readFileSync('public/data/'+name+'.json','utf8'));
@@ -36,27 +36,26 @@ for(const file of readdirSync('public'+dir,{recursive:true})){
   tasks.push({group:'WebP',path,check:async response=>
     readFileSync('public'+path).equals(Buffer.from(await response.arrayBuffer()))});
 }
-for(const origin of origins){
-  const pending=tasks.slice();
-  const totals={};
-  async function worker(){
-    while(pending.length){
-      const {group,path,check}=pending.pop();
-      const status=totals[group]??={all:0,matched:0};
-      status.all++;
-      for(let attempt=0;attempt<2;attempt++){
-        try {
-          const r=await fetch(origin+path,{redirect:'error',signal:AbortSignal.timeout(22000)});
-          if(!r.ok){await r.body?.cancel();throw new Error('HTTP '+r.status);}
-          if(!await check(r))throw new Error('Content differs');
-          status.matched++;
-          break;
-        }catch(error){
-          if(attempt){console.error(origin+path,error.message);process.exitCode=1;}
-        }
+const origin = contentOrigin();
+const pending=tasks.slice();
+const totals={};
+async function worker(){
+  while(pending.length){
+    const {group,path,check}=pending.pop();
+    const status=totals[group]??={all:0,matched:0};
+    status.all++;
+    for(let attempt=0;attempt<2;attempt++){
+      try {
+        const r=await fetch(origin+path,{redirect:'error',signal:AbortSignal.timeout(22000)});
+        if(!r.ok){await r.body?.cancel();throw new Error('HTTP '+r.status);}
+        if(!await check(r))throw new Error('Content differs');
+        status.matched++;
+        break;
+      }catch{
+        if(attempt){console.error(path, 'verification failed');process.exitCode=1;}
       }
     }
   }
-  await Promise.all(Array.from({length:4},worker));
-  console.log(origin,totals);
 }
+await Promise.all(Array.from({length:4},worker));
+console.log(totals);

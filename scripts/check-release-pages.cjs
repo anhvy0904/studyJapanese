@@ -1,7 +1,8 @@
 // Public pages only. Results, stored answers and modified progress have their own UI test.
+const { contentOrigin } = require('./content-origins.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const origin='https://websitereviewjlpt.vercel.app';
+const origin=contentOrigin();
 async function run(){
   const {loadLocalModule}=await import('./project-module.mjs');
   const {grammarLessons}=loadLocalModule('grammarContent');

@@ -23,7 +23,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Check for deployment URLs without printing matches
+        run: |
+          if git grep -ilE '[[:alnum:]-]+[.]vercel[.]app' -- .; then
+            echo "::error::Use the configured origin instead of a deployment URL."
+            exit 1
+          fi
       - run: npm ci
+      - name: Restore checked learning content
+        run: node scripts/restore-content.mjs
+        env:
+          JLPT_CONTENT_HOST: ${{ secrets.JLPT_CONTENT_HOST }}
       - run: npm install --prefix ../ui-tools --no-save --package-lock=false playwright@1.62.1
       - run: ../ui-tools/node_modules/.bin/playwright install --with-deps chromium
       - run: npm run verify
@@ -34,3 +44,4 @@ jobs:
         run: npm run verify:release
         env:
           NODE_PATH: ${{ github.workspace }}/ui-tools/node_modules
+          JLPT_CONTENT_HOST: ${{ secrets.JLPT_CONTENT_HOST }}

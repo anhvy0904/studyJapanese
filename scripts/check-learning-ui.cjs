@@ -1,5 +1,6 @@
 // Run after a local production build, or pass --production to check the public release.
 // This test uses a fresh, isolated browser profile and never connects to Turso.
+const { contentOrigin } = require('./content-origins.cjs');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const next = require('next');
@@ -7,8 +8,8 @@ const { chromium } = require('playwright');
 
 async function run() {
   let app,server;
-  let base='https://websitereviewjlpt.vercel.app';
   const live=process.argv.includes('--production');
+  let base=live ? contentOrigin() : undefined;
   if (!live) {
     app=next({dev:false,hostname:'127.0.0.1'});
     await app.prepare();

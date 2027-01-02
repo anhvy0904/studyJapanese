@@ -1,6 +1,6 @@
 # Bàn giao học liệu ngữ pháp N3
 
-[Học trên Vercel](https://websitereviewjlpt.vercel.app/learn/grammar) · [Bảng 395 trang](doi-chieu.csv) · [TODO](../../TODO_NGU_PHAP_N3.md)
+Đường dẫn trên website (`/learn/grammar`) · [Bảng 395 trang](doi-chieu.csv) · [TODO](../../TODO_NGU_PHAP_N3.md)
 
 ## Phạm vi
 
@@ -8,29 +8,29 @@
 
 Dấu [x] xác nhận các bài đã được mở và kiểm tra trên website công khai. [Kết quả phát hành và kiểm tra thiết bị](kiem-tra-vercel.md) ghi riêng từng mục NP08 và NP19.
 
-| Kiểm tra | Bài | Nội dung | Cách dùng | Câu luyện |
+| Kiểm tra | Đường dẫn bài | Nội dung | Cách dùng | Câu luyện |
 |---|---|---|---:|---:|
-| [x] | [01](https://websitereviewjlpt.vercel.app/learn/grammar/01) | Bắt đầu, kết thúc và thuật lại lời dặn | 9 | 19 |
-| [x] | [02](https://websitereviewjlpt.vercel.app/learn/grammar/02) | Điều kiện, mức độ và diễn biến | 10 | 21 |
-| [x] | [03](https://websitereviewjlpt.vercel.app/learn/grammar/03) | Xin phép, sai khiến và bị sai khiến | 10 | 20 |
-| [x] | [04](https://websitereviewjlpt.vercel.app/learn/grammar/04) | Hành động đột ngột và việc định làm | 7 | 14 |
-| [x] | [05](https://websitereviewjlpt.vercel.app/learn/grammar/05) | Phương tiện, đối tượng và mục đích | 7 | 15 |
-| [x] | [06](https://websitereviewjlpt.vercel.app/learn/grammar/06) | Nguồn tin, chủ đề và ví dụ | 6 | 13 |
-| [x] | [07](https://websitereviewjlpt.vercel.app/learn/grammar/07) | Nhượng bộ và nhớ lại trong hội thoại | 2 | 5 |
-| [x] | [08](https://websitereviewjlpt.vercel.app/learn/grammar/08) | Khẳng định, phỏng đoán và nuối tiếc | 7 | 15 |
-| [x] | [09](https://websitereviewjlpt.vercel.app/learn/grammar/09) | So sánh, ví von và thay thế | 5 | 11 |
-| [x] | [10](https://websitereviewjlpt.vercel.app/learn/grammar/10) | Giữ nguyên trạng thái và các mốc hành động | 9 | 19 |
-| [x] | [11](https://websitereviewjlpt.vercel.app/learn/grammar/11) | Cảm ơn, gợi liên tưởng và nêu bổn phận | 5 | 11 |
-| [x] | [12](https://websitereviewjlpt.vercel.app/learn/grammar/12) | Góc nhìn, nguyên nhân và sự lặp lại | 5 | 11 |
-| [x] | [13](https://websitereviewjlpt.vercel.app/learn/grammar/13) | Hướng dẫn và đề xuất lịch sự | 6 | 12 |
-| [x] | [14](https://websitereviewjlpt.vercel.app/learn/grammar/14) | Khoảng thời gian, cơ hội và lời nhờ | 9 | 20 |
-| [x] | [15](https://websitereviewjlpt.vercel.app/learn/grammar/15) | Kính ngữ trong công việc | 6 | 12 |
-| [x] | [16](https://websitereviewjlpt.vercel.app/learn/grammar/16) | Điều kiện bắt buộc và hành động dang dở | 5 | 12 |
-| [x] | [17](https://websitereviewjlpt.vercel.app/learn/grammar/17) | Ôn theo đề chung 17–18 | 5 | 11 |
-| [x] | [18](https://websitereviewjlpt.vercel.app/learn/grammar/18) | Nhận định, trách cứ và dấu hiệu | 8 | 17 |
-| [x] | [19](https://websitereviewjlpt.vercel.app/learn/grammar/19) | Phủ nhận, nhấn mạnh và nét điển hình | 8 | 16 |
-| [x] | [extra](https://websitereviewjlpt.vercel.app/learn/grammar/extra) | Phân biệt する và なる | 9 | 18 |
-| [x] | [n2](https://websitereviewjlpt.vercel.app/learn/grammar/n2) | Các mẫu mở rộng trong tài liệu N2 | 19 | 38 |
+| [x] | `/learn/grammar/01` | Bắt đầu, kết thúc và thuật lại lời dặn | 9 | 19 |
+| [x] | `/learn/grammar/02` | Điều kiện, mức độ và diễn biến | 10 | 21 |
+| [x] | `/learn/grammar/03` | Xin phép, sai khiến và bị sai khiến | 10 | 20 |
+| [x] | `/learn/grammar/04` | Hành động đột ngột và việc định làm | 7 | 14 |
+| [x] | `/learn/grammar/05` | Phương tiện, đối tượng và mục đích | 7 | 15 |
+| [x] | `/learn/grammar/06` | Nguồn tin, chủ đề và ví dụ | 6 | 13 |
+| [x] | `/learn/grammar/07` | Nhượng bộ và nhớ lại trong hội thoại | 2 | 5 |
+| [x] | `/learn/grammar/08` | Khẳng định, phỏng đoán và nuối tiếc | 7 | 15 |
+| [x] | `/learn/grammar/09` | So sánh, ví von và thay thế | 5 | 11 |
+| [x] | `/learn/grammar/10` | Giữ nguyên trạng thái và các mốc hành động | 9 | 19 |
+| [x] | `/learn/grammar/11` | Cảm ơn, gợi liên tưởng và nêu bổn phận | 5 | 11 |
+| [x] | `/learn/grammar/12` | Góc nhìn, nguyên nhân và sự lặp lại | 5 | 11 |
+| [x] | `/learn/grammar/13` | Hướng dẫn và đề xuất lịch sự | 6 | 12 |
+| [x] | `/learn/grammar/14` | Khoảng thời gian, cơ hội và lời nhờ | 9 | 20 |
+| [x] | `/learn/grammar/15` | Kính ngữ trong công việc | 6 | 12 |
+| [x] | `/learn/grammar/16` | Điều kiện bắt buộc và hành động dang dở | 5 | 12 |
+| [x] | `/learn/grammar/17` | Ôn theo đề chung 17–18 | 5 | 11 |
+| [x] | `/learn/grammar/18` | Nhận định, trách cứ và dấu hiệu | 8 | 17 |
+| [x] | `/learn/grammar/19` | Phủ nhận, nhấn mạnh và nét điển hình | 8 | 16 |
+| [x] | `/learn/grammar/extra` | Phân biệt する và なる | 9 | 18 |
+| [x] | `/learn/grammar/n2` | Các mẫu mở rộng trong tài liệu N2 | 19 | 38 |
 | | | **Tổng** | **157** | **330** |
 
 ## Những điểm cần phân biệt khi dùng tài liệu

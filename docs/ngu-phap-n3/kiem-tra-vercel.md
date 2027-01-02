@@ -1,10 +1,10 @@
 # Kiểm tra Ngữ pháp N3 trên Vercel
 
-Ngày 29/12/2026, giờ Việt Nam. [Danh mục học](https://websitereviewjlpt.vercel.app/learn/grammar) · [Bài 01](https://websitereviewjlpt.vercel.app/learn/grammar/01) · [Bảng nguồn](doi-chieu.csv)
+Ngày 29/12/2026, giờ Việt Nam. Danh mục học (`/learn/grammar`) · Bài 01 (`/learn/grammar/01`) · [Bảng nguồn](doi-chieu.csv)
 
 ## NP08 · Đã xác minh bản phát hành
 
-[Commit main 0a6e41f](https://github.com/anhvy0904/studyJapanese/commit/0a6e41fe95f15ba59d28cc4ac2c4815f9b8f5a36) đã được [Vercel triển khai](https://vercel.com/anhvy0904s-projects/websitereviewjlpt/77cdk2cYC9tnN2FFbXV3SXE8CFxt). Kết quả dưới đây lấy trên tên miền công khai với hồ sơ khách tách biệt.
+[Commit main 0a6e41f](https://github.com/anhvy0904/studyJapanese/commit/0a6e41fe95f15ba59d28cc4ac2c4815f9b8f5a36) đã được Vercel triển khai. Kết quả dưới đây lấy trên tên miền công khai với hồ sơ khách tách biệt.
 
 - [x] Khôi phục 37 tệp học liệu bằng checksum trên worktree sạch, đồng bộ 9 bộ đề, chạy 196 kiểm thử và dựng thành công 52 trang. Phạm vi này chỉ gồm bản phát hành ngữ pháp và phần phụ thuộc. Số lượng khác với bản cục bộ đang có nhiều tính năng chưa phát hành.
 - [x] Kiểm tra 395 dòng nguồn và đủ 330 ID câu. Website chỉ dùng nội dung biên soạn, không kèm PDF, PowerPoint, bản quét hoặc bản OCR. Bài 17 được ghi là ôn theo đề chung. Việc kiểm tra đáp án dưới đây đối chiếu với bộ đã soạn, chưa có lượt duyệt độc lập của giáo viên.
@@ -72,9 +72,9 @@ Trên Android ảo mới, một lần phát trả về lỗi tổng hợp giọn
 
 Dùng hồ sơ khách riêng. Ghi loại máy, phiên bản hệ điều hành, trình duyệt, loại mạng và thời gian quan sát. Không ghi tài khoản, số sê-ri hay nội dung riêng.
 
-1. Bật VoiceOver trên Safari hoặc TalkBack trên Chrome. Từ [danh mục](https://websitereviewjlpt.vercel.app/learn/grammar), mở Bài 01 và ghi thời gian đến khi đọc được mẫu đầu.
+1. Bật VoiceOver trên Safari hoặc TalkBack trên Chrome. Từ danh mục (`/learn/grammar`), mở Bài 01 và ghi thời gian đến khi đọc được mẫu đầu.
 2. Vuốt qua hai ví dụ, nghe từng câu và mở bản dịch. Đo từ khi kích hoạt **Nghe** đến âm tiếng Nhật đầu tiên. Thử lại sau khi xoay ngang.
-3. Mở [20 câu của mẫu đầu](https://websitereviewjlpt.vercel.app/learn/grammar/01?target=start-drill#practice), chọn đáp án, chấm, xem giải thích rồi chuyển câu. Tải lại, kiểm tra tiến độ và đóng. Tiêu điểm cần trở về tiêu đề 始める.
+3. Mở 20 câu của mẫu đầu (`/learn/grammar/01?target=start-drill#practice`), chọn đáp án, chấm, xem giải thích rồi chuyển câu. Tải lại, kiểm tra tiến độ và đóng. Tiêu điểm cần trở về tiêu đề 始める.
 4. Học xong các mẫu của bài, vào **Luyện bài**. Trên Android, dùng bàn phím tiếng Nhật trong câu tự điền, xác nhận chuyển đổi chữ trước khi nộp và ghép bốn mảnh ở câu ★.
 
 Phần đối chiếu này nằm ngoài phạm vi nghiệm thu bằng máy ảo. Không dùng số đo giả lập làm số đo của điện thoại thật.

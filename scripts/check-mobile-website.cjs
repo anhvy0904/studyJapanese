@@ -1,12 +1,13 @@
 // Run against the local production build, or pass --production for the public site.
 // Each run uses an ephemeral guest profile. No account or external AI calls.
+const { contentOrigin } = require('./content-origins.cjs');
 const assert = require('node:assert/strict');
 const { chromium, webkit, devices } = require('playwright');
 
 async function run() {
   const iphone = process.argv.includes('--webkit');
   const base = process.argv.includes('--production')
-    ? 'https://websitereviewjlpt.vercel.app' : 'http://127.0.0.1:3128';
+    ? contentOrigin() : 'http://127.0.0.1:3128';
   const browser = iphone ? await webkit.launch() : await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
   });

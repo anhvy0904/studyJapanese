@@ -20,7 +20,7 @@ Hai trang là nguồn ôn thi do cộng đồng biên soạn. Chưa có bảng �
 
 ## Kiểm tra bản r1 trên Vercel
 
-Kết quả trên [kho đề đang chạy](https://websitereviewjlpt.vercel.app/exams) ngày 30/12/2026, phiên bản `e37a39c482df`. Kiểm thử dùng các phiên khách tách biệt.
+Kết quả trên kho đề đang chạy (`/exams`) ngày 30/12/2026, phiên bản `e37a39c482df`. Kiểm thử dùng các phiên khách tách biệt.
 
 | Bộ đề | Thi thử trên máy tính | Luyện trên WebKit mô phỏng iPhone 13 | Luyện trên Chromium mô phỏng Pixel 5 |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Kết quả cục bộ không xác nhận phiên bản đang chạy trên Vercel
 
 Các kết quả dưới đây ghi nhận bản nháp trước khi mở chấm điểm r1.
 
-[Commit 8a3638b](https://github.com/anhvy0904/studyJapanese/commit/8a3638bac98b23f576dcaa8871e8f3318a3a7b42) đã qua [GitHub Actions](https://github.com/anhvy0904/studyJapanese/actions/runs/52762366591) và [triển khai Vercel](https://vercel.com/anhvy0904s-projects/websitereviewjlpt/GH2TXaPpFJvtvfECJoogEtJDDtJu). Đã kiểm tra tại [tên miền chính](https://websitereviewjlpt.vercel.app/exams) bằng các phiên khách tách biệt.
+[Commit 8a3638b](https://github.com/anhvy0904/studyJapanese/commit/8a3638bac98b23f576dcaa8871e8f3318a3a7b42) đã qua [GitHub Actions](https://github.com/anhvy0904/studyJapanese/actions/runs/52762366591) và triển khai Vercel. Đã kiểm tra tại tên miền chính (`/exams`) bằng các phiên khách tách biệt.
 
 - [x] So khớp 3 bản nhập, 219 đáp án đề xuất, 219 bản dịch, 876 lời giải và 64 tệp ảnh với bản ở máy kiểm thử. Đáp án được kiểm tra trong dữ liệu mà trang luyện tải về. Giao diện đề nháp vẫn ẩn đáp án và không chấm.
 - [x] Kiểm tra từng câu, lựa chọn, gạch chân và liên kết đoạn trên Chromium máy tính ở chế độ thi, Chromium mô phỏng Pixel 5 và WebKit mô phỏng iPhone 13 ở chế độ luyện. Mỗi cấu hình đạt 219/219 câu. Hai cấu hình di động là mô phỏng trình duyệt.

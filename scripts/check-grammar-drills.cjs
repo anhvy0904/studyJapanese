@@ -1,4 +1,5 @@
 // Isolated guest browser. Runs locally after build, or against the live site with --production.
+const { contentOrigin } = require('./content-origins.cjs');
 const assert=require('node:assert/strict');
 const http=require('node:http');
 const next=require('next');
@@ -12,10 +13,10 @@ async function run(){
   const {quizUrl}=loadLocalModule('grammar');
   const read=point=>require('../public'+drillFile(point));
   const useTouch=process.argv.includes('--webkit');
-  const browser=useTouch?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   const live=process.argv.includes('--production');
   let app,server;
-  let root='https://websitereviewjlpt.vercel.app';
+  let root=live ? contentOrigin() : undefined;
+  const browser=useTouch?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try{
     if(!live){
       app=next({dev:false,hostname:'127.0.0.1'});

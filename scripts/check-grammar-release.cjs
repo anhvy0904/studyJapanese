@@ -1,9 +1,10 @@
 // End-to-end verification against the public site, with isolated guest storage.
 // Add --webkit for touch coverage, and --all to tap through all 330 questions.
+const { contentOrigin } = require('./content-origins.cjs');
 const assert = require('node:assert/strict');
 const {chromium, webkit, devices} = require('playwright');
 const {finishReading}=require('./grammar-path-steps.cjs');
-const origin = process.env.GRAMMAR_LOCAL==='1'?'http://127.0.0.1:3128':'https://websitereviewjlpt.vercel.app';
+const origin = process.env.GRAMMAR_LOCAL==='1'?'http://127.0.0.1:3128':contentOrigin();
 const useWebKit = process.argv.includes('--webkit');
 const sample = useWebKit && !process.argv.includes('--all');
 const mode = useWebKit ? 'WebKit / iPhone emulation' : 'Chromium / Android emulation';

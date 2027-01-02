@@ -1,8 +1,8 @@
 # Nghiệm thu website JLPT N3 trên Vercel
 
-Kiểm tra ngày 29–30/12/2026, giờ Việt Nam · [Website](https://websitereviewjlpt.vercel.app/) · [Danh sách công việc](../../TODO_KIEM_TRA_WEBSITE.md) · [Ngữ pháp Try N3](../../TODO_NGU_PHAP_N3.md)
+Kiểm tra ngày 29–30/12/2026, giờ Việt Nam · Bản triển khai chính thức · [Danh sách công việc](../../TODO_KIEM_TRA_WEBSITE.md) · [Ngữ pháp Try N3](../../TODO_NGU_PHAP_N3.md)
 
-Bản [485f956](https://github.com/anhvy0904/studyJapanese/commit/485f9564b1d84bc7704f013eeff5174e0a5a3f6a) đưa các thay đổi giao diện, chấm điểm và học liệu lên Vercel. Bản [0098c8b](https://vercel.com/anhvy0904s-projects/websitereviewjlpt/DCBRc1ZLpYCWcoAwTNqykAZKFc6d) áp dụng kết nối Turso. [GitHub Actions](https://github.com/anhvy0904/studyJapanese/actions/runs/52539314979) đã chạy thành công. Bản sạch có 198 kiểm thử đạt, 0 bỏ qua, tạo 189 trang và đường dẫn tĩnh.
+Bản [485f956](https://github.com/anhvy0904/studyJapanese/commit/485f9564b1d84bc7704f013eeff5174e0a5a3f6a) đưa các thay đổi giao diện, chấm điểm và học liệu lên Vercel. Bản 0098c8b áp dụng kết nối Turso. [GitHub Actions](https://github.com/anhvy0904/studyJapanese/actions/runs/52539314979) đã chạy thành công. Bản sạch có 198 kiểm thử đạt, 0 bỏ qua, tạo 189 trang và đường dẫn tĩnh.
 
 ## Tài khoản và vận hành
 
@@ -44,7 +44,7 @@ Trên website công khai, một hồ sơ kiểm thử dùng địa chỉ giả t
 
 ## Ngữ pháp Try N3
 
-Trên [trang Học bài](https://websitereviewjlpt.vercel.app/learn), Try N3 nằm dưới Ngữ pháp N3. Thêm bài điều chỉnh phạm vi Tổng ôn. Luyện bài, Ôn nghĩa và Luyện cách nối mở hộp thoại. Đã kiểm tra đóng bằng nút hoặc Esc, vị trí cuộn, tiêu điểm, mở lại câu đang làm, gõ tiếng Nhật, dùng gợi ý và liên kết cũ.
+Trên trang Học bài (`/learn`), Try N3 nằm dưới Ngữ pháp N3. Thêm bài điều chỉnh phạm vi Tổng ôn. Luyện bài, Ôn nghĩa và Luyện cách nối mở hộp thoại. Đã kiểm tra đóng bằng nút hoặc Esc, vị trí cuộn, tiêu điểm, mở lại câu đang làm, gõ tiếng Nhật, dùng gợi ý và liên kết cũ.
 
 Đối chiếu đủ 21 bộ câu hỏi với nội dung đã dựng. Trên Chromium đã kiểm tra 157 cách dùng, 314 ví dụ và trả lời đủ 330 câu. WebKit mô phỏng iPhone đã thử cảm ứng với câu đầu của từng bài. Năm màn hình mẫu qua axe và trình đọc ảo. NP19 vẫn mở cho VoiceOver và TalkBack trên thiết bị thật.
 
