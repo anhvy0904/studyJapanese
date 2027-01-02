@@ -129,12 +129,15 @@ async function run() {
         await timerPage.waitForTimeout(250);
       }
       assert.ok(await elapsed() >= before+2, 'clock paused while navigating');
+      // Leave the running exam before preparing the saved attempt. A final tick
+      // can otherwise overwrite the fixture while a slow reload is in flight.
+      await timerPage.goto(base+'/exams');
       await timerPage.evaluate(key => {
         const rows = JSON.parse(localStorage.getItem(key));
         rows[0].elapsedSeconds = 5998;
         localStorage.setItem(key,JSON.stringify(rows));
       }, attempts);
-      await timerPage.reload();
+      await timerPage.goto(timerPath);
       await timerPage.getByRole('button',{name:'Câu tiếp',exact:true}).waitFor();
       await timerPage.keyboard.press('2');
       await timerPage.waitForURL('**/results/*');
