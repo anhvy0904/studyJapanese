@@ -124,7 +124,10 @@ function DrillPlayer({bank,onDismiss}:{bank:DrillBank;onDismiss:()=>void}) {
     change(next,true);
     if(next.answers.length===total){
       // Keep the entire drill as one review item. It never grades or unlocks the lesson.
-      recordStudyItem({id:prefix+drillTarget(point),lessonId:prefix+lesson,topic:'Ngữ pháp',
+      const missed=missedQuestions(bank,next)[0];
+      const sample=questions[missed??run.order[run.at]];
+      const selected=next.answers[next.order.indexOf(missed??run.order[run.at])];
+      recordStudyItem({response:{context:sample.question,chosen:sample.options[selected],expected:sample.options[sample.answer]},id:prefix+drillTarget(point),lessonId:prefix+lesson,topic:'Ngữ pháp',
         label:'Trắc nghiệm · '+pattern+' · '+titleOf(lesson),href,correct:missedQuestions(bank,next).length===0});
     }
   }

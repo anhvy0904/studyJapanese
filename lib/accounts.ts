@@ -45,6 +45,10 @@ async function initialize() {
        learner_id TEXT PRIMARY KEY REFERENCES learners(id) ON DELETE CASCADE,
        revision INTEGER NOT NULL, payload TEXT NOT NULL
     )`,
+    `CREATE TABLE IF NOT EXISTS recovery_codes (
+      learner_id TEXT PRIMARY KEY REFERENCES learners(id) ON DELETE CASCADE,
+      digest TEXT NOT NULL, expires_at INTEGER NOT NULL
+    )`,
     `CREATE TABLE IF NOT EXISTS account_limits (
        bucket TEXT PRIMARY KEY, hits INTEGER NOT NULL, resets_at INTEGER NOT NULL
     )`,
@@ -97,6 +101,7 @@ export async function authenticate(email: string, password: string, name?: strin
   const id = randomUUID();
   const statements = [];
   let learner: string = id;
+  let verifiedHash: string | null = null;
   if (name !== undefined) {
     const salt = randomBytes(16).toString('hex');
     const hash = (await derive(password, salt)).toString('hex');
@@ -112,19 +117,20 @@ export async function authenticate(email: string, password: string, name?: strin
     const hash = await derive(password, String(row?.salt ?? randomBytes(16).toString('hex')));
     if (!row || !timingSafeEqual(hash, Buffer.from(String(row.password_hash), 'hex'))) return null;
     learner = String(row.id);
+    verifiedHash = String(row.password_hash);
   }
   // The new UUID is only present if registration succeeded, even for concurrent requests.
   const results = await db.batch([
     ...statements,
     { sql: 'DELETE FROM learner_sessions WHERE expires_at <= ?', args: [now] },
     {
-      sql: `INSERT INTO learner_sessions SELECT ?, id, ? FROM learners WHERE id = ?`,
-      args: [digest(token), now + SESSION_SECONDS * 1000, learner],
+      sql: `INSERT INTO learner_sessions SELECT ?, id, ? FROM learners WHERE id = ? AND (? IS NULL OR password_hash=?)`,
+      args: [digest(token), now + SESSION_SECONDS * 1000, learner, verifiedHash, verifiedHash],
     },
     { sql: 'SELECT id, email, name, goal, created_at FROM learners WHERE id = ?', args: [learner] },
   ], 'write');
   const row = results[results.length - 1].rows[0];
-  return row ? { token, user: profile(row) } : null;
+  return row && results[results.length - 2].rowsAffected ? { token, user: profile(row) } : null;
 }
 
 export async function readProfile(token?: string, edit?: Pick<Profile, 'id' | 'name' | 'goal'>) {
@@ -210,4 +216,45 @@ export async function progressSnapshot(id: string, update?: {revision:number;pay
       AND revision<(SELECT revision-6 FROM learner_progress WHERE learner_id=?)`,args:[id,id,id]},
   ],'write');
   return updated.rowsAffected === 1 ? {revision:update.revision+1} : null;
+}
+
+type Recovery = {action:'reset';email:string;code:string;password:string} |
+  {action:'issue'|'change';id:string;current:string;password?:string};
+export async function managePassword(body:Recovery, token?:string) {
+  const db = await database();
+  const session = 'SELECT learner_id FROM learner_sessions WHERE digest=? AND expires_at>?';
+  // The condition is rechecked by the write transaction after the expensive KDF.
+  let condition:string, args:(string|number)[];
+  if (body.action==='reset') {
+    condition='email=? AND id IN (SELECT learner_id FROM recovery_codes WHERE digest=? AND expires_at>?)';
+    args=[body.email,digest(body.code),Date.now()];
+  } else {
+    if (!token) return null;
+    const {rows:[row]} = await db.execute({
+      sql:'SELECT salt,password_hash FROM learners WHERE id=? AND id=('+session+')',
+      args:[body.id,digest(token),Date.now()]
+    });
+    if (!row || !timingSafeEqual(await derive(body.current,String(row.salt)), Buffer.from(String(row.password_hash),'hex'))) return null;
+    condition='id=? AND password_hash=? AND id=('+session+')';
+    args=[body.id,String(row.password_hash),digest(token),Date.now()];
+    if(body.action==='issue') {
+      const code=randomBytes(24).toString('hex');
+      const result=await db.execute({
+        sql:'INSERT OR REPLACE INTO recovery_codes SELECT id,?,? FROM learners WHERE '+condition,
+        args:[digest(code),Date.now()+365*86400000,...args]
+      });
+      return result.rowsAffected===1 ? {code} : null;
+    }
+  }
+  if(!body.password) return null;
+  const salt=randomBytes(16).toString('hex');
+  const hash=(await derive(body.password,salt)).toString('hex');
+  // Fresh random salt and derived hash identify only the row changed in this batch.
+  const changed='SELECT id FROM learners WHERE salt=? AND password_hash=?';
+  const [updated]=await db.batch([
+    {sql:'UPDATE learners SET salt=?,password_hash=? WHERE '+condition,args:[salt,hash,...args]},
+    {sql:'DELETE FROM learner_sessions WHERE learner_id IN ('+changed+')',args:[salt,hash]},
+    {sql:'DELETE FROM recovery_codes WHERE learner_id IN ('+changed+')',args:[salt,hash]},
+  ],'write');
+  return updated.rowsAffected===1 ? {user:null} : null;
 }

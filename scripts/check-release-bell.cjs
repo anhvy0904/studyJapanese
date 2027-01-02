@@ -18,7 +18,7 @@ module.exports = async function checkReleaseBell(browser, base) {
     const bell = button('Thông báo, có tin mới');
     const panel = page.getByRole('dialog', { name: 'Thông báo' });
     await page.goto(base + '/exams', { waitUntil: 'domcontentloaded' });
-    await button('Đã xuất bản (9)').waitFor();
+    await button('Chưa làm (9)').waitFor();
     assert.equal(await page.getByText(/Có chấm điểm · 73 câu kèm lời giải/).count(), 3);
     await bell.click();
     await panel.getByText('Thêm 3 đề N3 có chấm điểm').waitFor();

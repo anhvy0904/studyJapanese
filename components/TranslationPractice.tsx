@@ -110,6 +110,8 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
 }) {
   const [rows, setRows] = useState<SentenceWork[]>(() => lesson.sentences.map(() => ({ answer: "" })));
   const [legacyDraft, setLegacyDraft] = useState("");
+  const [whole,setWhole]=useState(false);
+  const [focusedSentence,setFocusedSentence] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [running, setRunning] = useState(false);
   const [ready, setReady] = useState(false);
@@ -124,6 +126,8 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
       const saved = JSON.parse(learnerStorage.getItem(storageKey) || "null");
       if (saved && !Array.isArray(saved.rows)) throw new Error('Invalid worksheet');
       if (saved && Array.isArray(saved.rows)) {
+        if(Number.isInteger(saved.cursor)&&saved.cursor>=0&&saved.cursor<lesson.sentences.length)setFocusedSentence(saved.cursor);
+        setWhole(saved.whole===true);
         setRows(lesson.sentences.map((_, index) => {
           const row = saved.rows[index];
           if (!row || typeof row.answer !== "string") return { answer: "" };
@@ -141,10 +145,10 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
   useEffect(() => {
     if (!ready || !canSave.current) return;
     try {
-      learnerStorage.setItem(storageKey, JSON.stringify({ rows, elapsed }));
+      learnerStorage.setItem(storageKey, JSON.stringify({ rows, elapsed, cursor:focusedSentence,whole }));
       setStorageError(false);
     } catch { setStorageError(true); }
-  }, [rows, elapsed, ready, storageKey]);
+  }, [rows, elapsed, ready, storageKey,focusedSentence,whole]);
 
   function pause() {
     if (timerStart.current !== null) {
@@ -174,7 +178,15 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
     };
   }, [running]);
 
-  const [focusedSentence,setFocusedSentence] = useState(0);
+  function jump(index:number){
+    pause();touch();setFocusedSentence(index);
+    const url=new URL(window.location.href);
+    url.searchParams.set('lesson',lesson.id);
+    url.searchParams.set('direction',direction);
+    url.searchParams.set('sentence',String(index));
+    window.history.replaceState(window.history.state,'',url);
+    if(whole)showSentence(index,true);
+  }
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const n = Number(q.get('sentence'));
@@ -210,7 +222,16 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
       </details>
       {storageError && <p role="alert">Không lưu được trên trình duyệt này. Hãy sao chép bản dịch trước khi rời trang.</p>}
       {legacyDraft && <details className="rounded-xl border border-amber-200 bg-amber-50 p-4"><summary className="cursor-pointer font-semibold text-amber-900">Bản nháp cả bài từ phiên bản trước (Nhật → Việt)</summary><p className="mt-3 whitespace-pre-wrap leading-7">{legacyDraft}</p><p className="mt-2 text-sm text-slate-600">Bạn có thể sao chép từng câu sang các ô bên dưới. Bản gốc vẫn được giữ nguyên.</p></details>}
-      {lesson.sentences.map((_, index) => <SentenceCard key={index} index={index} lesson={lesson} direction={direction} furigana={furigana} work={rows[index]} ready={ready}
+      <div className="flex flex-wrap items-center gap-2 py-2">
+        <strong aria-live="polite">Câu {focusedSentence+1}/{rows.length}</strong>
+        <button className={button} disabled={!ready||focusedSentence===0} onClick={()=>jump(focusedSentence-1)}>Trước</button>
+        <button className={button} disabled={!ready||focusedSentence+1===rows.length} onClick={()=>jump(focusedSentence+1)}>Tiếp</button>
+        <button className={button} aria-pressed={whole} onClick={()=>setWhole(!whole)}>{whole?'Từng câu':'Toàn bài'}</button>
+      </div>
+      <details><summary>Câu chưa chấm · {rows.filter(r=>!r.grade).length}</summary>
+        <div className="flex flex-wrap gap-2 py-2">{rows.map((r,i)=>!r.grade&&<button key={i} className={button} onClick={()=>jump(i)}>Câu {i+1}</button>)}</div>
+      </details>
+      {lesson.sentences.map((_, index) => (whole||focusedSentence===index)&&<SentenceCard key={index} index={index} lesson={lesson} direction={direction} furigana={furigana} work={rows[index]} ready={ready}
         onStart={start} onPause={pause} update={(work) => {touch();setFocusedSentence(index); if(work.grade && work.grade!==rows[index].grade)recordStudyItem({id:'translation:'+lesson.id+':'+direction+':'+index,topic:'Luyện dịch',lessonId:'translation:'+lesson.id,label:lesson.title+' · Câu '+(index+1),href:'/learn/translation?lesson='+lesson.id+'&direction='+direction+'&sentence='+index,correct:gradeTotal(work.grade)>=8});setRows((current) => current.map((row, position) => position === index ? work : row));}} />)}
     </section>
 

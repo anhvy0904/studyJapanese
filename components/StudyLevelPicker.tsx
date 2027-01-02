@@ -17,10 +17,10 @@ export function StudyLevelPicker({ level }: { level: StudyLevel }) {
               if (value !== level) updateStudy((data) => { data.level = value; });
             }}
           >
-            {value}{value !== 'N3' && <sup aria-hidden="true">*</sup>}
+            {value}{value !== 'N3' && <small className="block">Nội dung chung</small>}
           </button>
         ))}
       </div>
-    </div><p className="mt-1 text-xs font-semibold text-emerald-950">* N2, N1 chưa có khóa riêng.</p></div>
+    </div><p className="mt-1 text-xs font-semibold text-emerald-950">{level==='N3'?'N3 · Khóa chính':'Học nội dung chung như luyện dịch, kính ngữ. Chọn N3 để về khóa chính. Tiến độ được giữ nguyên.'}</p></div>
   );
 }

@@ -1,9 +1,12 @@
 'use client';
+import {SaveCard} from './SaveCard';
 import { shuffleRemaining } from '@/lib/lessonOrder';
 import { ShuffleButton } from './ShuffleButton';
 import { speakJapanese } from '@/lib/cardPlayback';
 import { revealActivity } from './activityScroll';
-import { progressPercent } from '@/lib/study';
+import Link from 'next/link';
+import { learnerStorage } from '@/lib/learnerStorage';
+import { readStudy, saveStudySession, lessonStatus, progressPercent } from '@/lib/study';
 import { useEffect, useRef, useState } from 'react';
 import { Headphones, RotateCcw, Volume2 } from 'lucide-react';
 import { useSessionSnapshot, useStudySession } from './useStudy';
@@ -78,11 +81,19 @@ export default function OnomatopoeiaPractice({
     snapshot,
     (saved) => {
       if (saved.finished) return;
+      const url=new URL(window.location.href);
+      const resume=!reviewMode && url.searchParams.get('afterReview')===String(saved.index)
+        && saved.checked && saved.index+1<saved.queue.length && saved.results.length===saved.index+1;
+      if(url.searchParams.has('afterReview')){
+        url.searchParams.delete('afterReview');
+        window.history.replaceState(window.history.state,'',url);
+      }
       setQueue(saved.queue);
-      setIndex(saved.index);
-      setInput(saved.input);
+      setIndex(saved.index+Number(resume));
+      if(resume)saveStudySession({id:sessionId,topic,title:lessonTitle,mode,href,position:saved.index+1,total:saved.queue.length});
+      setInput(resume?'':saved.input);
       setResults(saved.results);
-      setChecked(saved.checked);
+      setChecked(!resume && saved.checked);
       setFinished(saved.finished);
       setSpeed(saved.speed);
     },
@@ -188,6 +199,8 @@ export default function OnomatopoeiaPractice({
     const earlierMistake = results.some((r) => r.item.entryId === current.entryId && !r.correct);
     if (!correct || (!earlierMistake && !queue.slice(index + 1).some((a) => a.entryId === current.entryId))) {
       recordStudyItem({
+        response:{chosen:answer.slice(0,160),expected:current.answers[0],context:instruction(current)},
+        ...(entry && {recall:{reading:entry.reading,meaning:entry.meaning}}),
         id: prefix + current.entryId,
         topic,
         lessonId,
@@ -260,11 +273,30 @@ export default function OnomatopoeiaPractice({
   const weak = new Set(wrong.map((a) => a.entryId));
   const count = new Set(queue.map((a) => a.entryId)).size;
   const retry = activities.filter((a) => weak.has(a.entryId));
-  if (finished)
+  const entry = entries.find(e=>e.id===current.entryId);
+  const chosen = entries.filter(e=>e.meaning===input || e.word===input);
+  if (finished) {
+    const study = readStudy();
+    const main = study.sessions[lessonId + ':' + mode];
+    // A learner may leave immediately after grading, before pressing “Câu tiếp theo”.
+    let advance=false;
+    if(main&&reviewMode)try{
+      const source=JSON.parse(learnerStorage.getItem('jlptn3:v2:session:'+main.id)||'null');
+      advance=source?.checked && source.index===main.position && source.index+1<main.total &&
+        source.results?.length===source.index+1 && source.queue?.length===main.total;
+    }catch{/* Keep the original resume link if storage cannot be read. */}
+    const partial = reviewMode || queue.length !== activities.length;
+    const practiced = entries.filter(e=>study.items[prefix+e.id]).length;
     return (
       <section className="study-surface text-center space-y-4" role="status">
         <Frog pose={wrong.length ? 'wink' : 'cheer'} className="w-24 mx-auto" />
-        <p className="eyebrow">Đã làm 100% lượt này</p>
+        <p className="eyebrow">{partial ? 'Đã ôn '+results.length+'/'+queue.length : 'Đã làm 100% lượt này'}</p>
+        {partial && <div className="space-y-2">
+          <p>{lessonTitle} · {lessonStatus(study,lessonId)} · {practiced}/{entries.length} từ</p>
+          {reviewMode && main && !main.finished && <Link href={main.href+(advance?'&afterReview='+main.position:'')} className="study-primary">
+            Tiếp tục câu {Math.min(main.position+1+Number(advance),main.total)}/{main.total}
+          </Link>}
+        </div>}
         <h2>
           {score}/{queue.length} câu đúng · {Math.round((score * 100) / queue.length)}%
         </h2>
@@ -314,6 +346,7 @@ export default function OnomatopoeiaPractice({
         {endControls}
       </section>
     );
+  }
   const correct = checked && results[results.length - 1]?.correct;
   return (
     <section className="activity-surface rounded-3xl border border-emerald-100 bg-white p-4 sm:p-6 space-y-3">
@@ -442,10 +475,17 @@ export default function OnomatopoeiaPractice({
             {correct ? 'Chính xác!' : 'Chưa đúng, cùng ghi nhớ lại nhé.'}
           </h3>
           <p className="text-lg font-semibold text-emerald-900">Đáp án: {current.answers[0]}</p>
+          {!correct && entry && <SaveCard key={entry.id} source={topic+' · '+lessonTitle} entry={entry}/>}
+          {!correct && entry && chosen.length===1 && chosen[0].id!==entry.id && (
+            <p>Bạn chọn {chosen[0].word} = {chosen[0].meaning}. Đáp án {entry.word} = {entry.meaning}.</p>
+          )}
           <details>
             <summary className="cursor-pointer text-sm font-semibold">Xem giải thích</summary>
             <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-700">{current.explanation}</p>
           </details>
+        </div>
+      )}
+      {checked && (<div className="answer-next">
           <button onClick={next} className="rounded-xl bg-emerald-800 px-5 py-3 font-semibold text-white">
             {index + 1 === queue.length ? 'Xem kết quả' : 'Câu tiếp theo'}
           </button>

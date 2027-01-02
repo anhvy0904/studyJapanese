@@ -415,7 +415,7 @@ export function saveFlashcard(
 ): FlashcardItem {
   const cards = getAllFlashcards();
   const existingIndex = cards.findIndex(
-    (c) => c.word === card.word && (card.examId ? c.examId === card.examId : true)
+    (c) => card.id?.startsWith('personal:') ? c.id===card.id : c.word === card.word && (card.examId ? c.examId === card.examId : true)
   );
 
   const today = getTodayDateString();
@@ -475,10 +475,10 @@ export function reviewFlashcard(
   return updatedCard;
 }
 
-export function removeFlashcard(word: string, examId?: string): void {
+export function removeFlashcard(word: string, examId?: string, id?:string): void {
   if (!isLocalStorageAvailable()) return;
   const cards = getAllFlashcards().filter(
-    (c) => !(c.word === word && (examId ? c.examId === examId : true))
+    (c) => id ? c.id!==id : !(c.word === word && (examId ? c.examId === examId : true))
   );
   learnerStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
 }
@@ -611,4 +611,23 @@ export function importUserData(jsonString: string): { success: boolean; message:
   } catch (err: any) {
     return { success: false, message: `Lỗi đọc dữ liệu: ${err.message}` };
   }
+}
+
+export const cardText = (text:string) => text.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+export function savePersonalCard(word:string,reading:string,meaning:string,source:string) {
+  const raw=learnerStorage.getItem(FLASHCARDS_LIST_KEY);
+  if(raw!==null){
+    try {
+      const cards=JSON.parse(raw);
+      if(!Array.isArray(cards)||cards.some(c=>!c||typeof c.word!=='string'||typeof c.meaning!=='string'))throw Error();
+    }catch{throw Error('Bộ thẻ cũ không đọc được. Dữ liệu gốc vẫn được giữ.');}
+  }
+  const key=cardText(word), sense=cardText(meaning);
+  if(!key || !sense) throw Error('Hãy nhập từ và nghĩa.');
+  const existing=getAllFlashcards().find(c=>cardText(c.word)===key && cardText(c.meaning)===sense);
+  if(existing)return existing;
+  const card=saveFlashcard({word:word.trim(),reading:reading.trim()||word.trim(),meaning:meaning.trim(),
+    examTitle:source,examId:'personal:'+source,id:'personal:'+JSON.stringify([key,sense])});
+  if(!getAllFlashcards().some(c=>c.id===card.id))throw Error('Chưa lưu được thẻ. Hãy kiểm tra bộ nhớ.');
+  return card;
 }

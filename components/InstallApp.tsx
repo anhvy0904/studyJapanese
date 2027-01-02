@@ -76,7 +76,7 @@ export function InstallApp() {
   }
 
   const floating = !!platform && !installed && atTop && !dismissed &&
-    ['/', '/learn', '/dashboard', '/guide'].includes(path);
+    ['/learn', '/dashboard', '/guide'].includes(path);
   useEffect(() => {
     const pill = dock.current;
     const main = document.querySelector('main');

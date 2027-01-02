@@ -1,4 +1,5 @@
 'use client';
+import {DownloadLesson} from './DownloadLesson';
 import { LessonSearch } from './LessonSearch';
 import { progressPercent } from '@/lib/study';
 import { learnerStorage } from '@/lib/learnerStorage';
@@ -250,7 +251,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Retu
               className="study-primary"
               onClick={() => go(suggested.id, statusOf(suggested) === 'Cần ôn' ? null : 'list', true)}
             >
-              {statusOf(suggested) === 'Cần ôn' ? 'Củng cố bài' : 'Bắt đầu học'} <ArrowRight />
+              {statusOf(suggested) === 'Cần ôn' ? 'Củng cố bài' : 'Học bài '+suggested.number+' · '+suggested.title} <ArrowRight />
             </button>
           )}
         </section>
@@ -414,6 +415,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Retu
       </header>
       {!mode ? (
         <>
+          <DownloadLesson key={current.key} course={course} section={section} title={topic+' · '+lessonTitle}/>
           <section className="study-banner space-y-3">
             <p className="text-slate-700">
               {canTest
@@ -500,7 +502,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Retu
                 </button>
               </div>
             ) : mode === 'list' ? (
-              <OnomatopoeiaList
+              <OnomatopoeiaList source={topic+' · '+lessonTitle}
                 key={section}
                 lessonId={current.key}
                 dueIds={due.map((e) => e.id)}

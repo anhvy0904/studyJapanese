@@ -15,7 +15,7 @@ import { Frog } from './Frog';
 const links = [
   { href: '/', label: 'Trang chủ', icon: House },
   { href: '/learn', label: 'Học bài', icon: BookOpen },
-  { href: '/flashcards', label: 'Flashcard', icon: Layers3 },
+  { href: '/flashcards', label: 'Thẻ cá nhân', icon: Layers3 },
   { href: '/exams', label: 'Luyện đề', icon: ClipboardList },
   { href: '/review', label: 'Ôn tập', icon: RotateCcw },
   { href: '/dashboard', label: 'Tiến độ', icon: ChartNoAxesCombined },

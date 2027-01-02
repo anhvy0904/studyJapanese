@@ -7,15 +7,109 @@
   <style>
     body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f5faed;color:#163d31;font:1rem/1.6 system-ui}
     main{width:min(85%,26rem);padding-block:2rem}h1{line-height:1.2;font-size:1.7rem}
+    .card{background:white;border:1px solid #bddac6;border-radius:18px;padding:1rem;margin:1rem 0}
+    a{color:#14513e;font-weight:700}audio{width:100%}button{max-width:100%;margin:.25rem;cursor:pointer}button:disabled{opacity:.6}
     button{font:inherit;font-weight:700;color:white;background:#14513e;padding:.75rem 1.5rem;border:0;border-radius:2rem}
   </style>
 </head>
 <body>
   <main>
     <strong>Học cùng VuyAnh</strong>
-    <h1>Chưa có kết nối mạng</h1>
-    <p>Hãy kết nối Wi-Fi hoặc dữ liệu di động rồi thử lại để mở trang này.</p>
-    <button onclick="location.reload()">Thử lại</button>
+    <h1>Kho học ngoại tuyến</h1>
+    <p id="network"></p>
+    <div id="packs"></div>
+    <div id="notice" role="status"></div>
+    <p><a href="/">Về trang chủ và cập nhật tiến độ</a></p>
+    <small>Âm thanh Mei · MMDAgent Project Team, Nagoya Institute of Technology · CC BY 3.0 · Đã điều chỉnh tốc độ và cao độ.</small>
   </main>
+  <script>
+    // Reopening a fallback must not run a cached signed-in app shell.
+    if(location.pathname!=='/offline.html') history.replaceState(null,'','/offline.html');
+    const packs=document.getElementById('packs'),notice=document.getElementById('notice');
+    const tag=localStorage.getItem('jlpt:offline-active');
+    function network(){
+      document.getElementById('network').textContent=navigator.onLine?'Đang có mạng. Về trang chủ để cập nhật kết quả.':'Chưa có kết nối mạng. Bạn có thể ôn các bài đã tải.';
+    }
+    network();addEventListener('online',network);addEventListener('offline',network);
+    function add(parent,type,text,action){
+      const node=document.createElement(type);
+      if(text)node.textContent=text;
+      if(action)node.onclick=action;
+      parent.append(node);return node;
+    }
+    function save(value){
+      try{
+        if(!tag||tag!==localStorage.getItem('jlpt:offline-active'))throw Error();
+        localStorage.setItem('jlpt:pending:'+tag+':'+crypto.randomUUID(),JSON.stringify({...value,at:new Date().toISOString()}));
+        notice.textContent='Đã lưu trên máy · Chờ kết nối với đúng hồ sơ. Lượt ôn không mở khóa bài.';
+      }catch{notice.textContent='Chưa lưu được. Kiểm tra hồ sơ và bộ nhớ.';}
+    }
+    let clipUrl;
+    function releaseClip(){
+      const audio=packs.querySelector('audio');
+      if(audio)audio.pause();
+      if(clipUrl)URL.revokeObjectURL(clipUrl);
+      clipUrl=null;
+    }
+    function show(pack,index=0){
+      releaseClip();
+      packs.replaceChildren();
+      add(packs,'button','← Các bài đã tải',library);
+      const area=add(packs,'div');area.className='card';
+      add(area,'h2',pack.title);
+      const d=pack.dialogue,word=pack.entries?.[index];
+      const options=d?d.options:Array.from(new Set([word.meaning,...pack.entries.filter(e=>e.word!==word.word).map(e=>e.meaning)])).slice(0,4);
+      if(d){
+        const audio=add(area,'audio');audio.controls=true;
+        const bytes=Uint8Array.from(atob(pack.audio.split(',')[1]),c=>c.charCodeAt(0));
+        clipUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+        const exportClip=add(area,'a','Lưu MP3 để nghe bằng trình phát của máy');
+        exportClip.download='N3-'+(pack.part+1)+'.mp3';
+        exportClip.href=clipUrl;
+        audio.onerror=()=>{notice.textContent='Trình duyệt chưa phát được âm thanh. Hãy chọn Lưu MP3 để dùng trình phát trên máy.';};
+        audio.src=navigator.serviceWorker?.controller?'/offline-audio/'+pack.part+'.mp3':clipUrl;
+        add(area,'p',d.question);
+      }else{
+        add(area,'p','Từ '+(index+1)+'/'+pack.entries.length);
+        add(area,'h2',word.word+' · '+word.reading);
+        if(word.example)add(area,'p',word.example);
+        if(window.speechSynthesis)add(area,'button','Nghe từ',()=>{
+          const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('ja'));
+          if(!voice){notice.textContent='Thiết bị chưa có giọng Nhật ngoại tuyến.';return;}
+          const speech=new SpeechSynthesisUtterance(word.reading);speech.lang='ja-JP';speech.voice=voice;speechSynthesis.speak(speech);
+        });
+        for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
+      }
+      const answers=add(area,'div');
+      options.forEach((option,i)=>add(answers,'button',option,()=>{
+        for(const b of answers.children)b.disabled=true;
+        const correct=d?d.options[d.answer]:word.meaning;
+        add(area,'p',(option===correct?'Đúng · ':'Đáp án · ')+correct);
+        if(d){
+          add(area,'p',d.why);
+          for(const line of d.lines)add(area,'p',line);
+          save({part:pack.part,choice:i});
+        }else{
+          save({...word,course:pack.course,section:pack.section,choice:option});
+          if(index+1<pack.entries.length)add(area,'button','Từ tiếp theo',()=>show(pack,index+1));
+          else add(area,'p','Đã ôn hết lượt này.');
+        }
+      }));
+    }
+    async function library(){
+      releaseClip();
+      packs.replaceChildren();
+      try{
+        const cache=await caches.open('jlpt-public-lessons-v1');
+        const requests=await cache.keys();
+        if(!requests.length)add(packs,'p','Chưa tải bài. Khi có mạng, vào bài từ vựng hoặc luyện nghe và chọn Tải bài ngoại tuyến.');
+        for(const request of requests){
+          const pack=await (await cache.match(request)).json();
+          add(packs,'button',pack.title,()=>show(pack));
+        }
+      }catch{notice.textContent='Không đọc được kho bài đã tải.';}
+    }
+    library();
+  </script>
 </body>
 </html>

@@ -289,7 +289,7 @@ export default function FlashcardsPage() {
   // Delete single card
   const handleDeleteCard = (card: FlashcardItem) => {
     if (confirm(`Bạn có chắc muốn xóa từ "${card.word}" khỏi Flashcard?`)) {
-      removeFlashcard(card.word, card.examId);
+      removeFlashcard(card.word, card.examId,card.id);
       reloadCards();
       if (currentIndex >= filteredCards.length - 1) {
         setCurrentIndex(Math.max(0, filteredCards.length - 2));
@@ -393,7 +393,7 @@ export default function FlashcardsPage() {
         </div>
       )}
 
-      <PondHeader title="Flashcard cá nhân" pose="listen" />
+      <PondHeader title="Thẻ cá nhân" pose="listen" />
       <div className="flex flex-wrap gap-2 justify-between items-center">
         <Link href="/review" className="study-back">← Ôn tập</Link>
         <div className="flex flex-wrap items-center gap-2">
@@ -607,7 +607,7 @@ export default function FlashcardsPage() {
               Kho Flashcard hiện đang trống!
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Bạn chưa thêm từ vựng nào vào Flashcard. Khi luyện đề thi, mỗi câu hỏi đều có bảng{" "}
+              Flashcard trong bài có sẵn theo giáo trình. Để tạo bộ thẻ riêng, bấm “+ Thẻ cá nhân” trong danh sách từ, câu sai hoặc bài đọc. Khi luyện đề thi, mỗi câu hỏi đều có bảng{" "}
               <strong className="text-[#1B5E20]">Từ vựng trọng tâm N3</strong> kèm nút{" "}
               <strong className="text-[#1B5E20]">+ Flashcard</strong> để bạn gom từ cần nhớ vào đây và ôn tập theo chu kỳ Anki.
             </p>

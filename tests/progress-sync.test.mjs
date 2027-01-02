@@ -103,3 +103,21 @@ test('notes merge by field, translations by row and randomized quiz sessions sta
   const other={order:[0,1,2],answers:['C'],at:1,selected:'B'};
   assert.deepEqual(merge('jlptn3:v2:session:quiz',undefined,run,other),run);
 });
+
+test('a returning learner keeps previous scores, order, due dates, notes and unlocks after two offline devices reconnect',()=>{
+  const key='jlptn3:v2:session:tango:1-1:quiz';
+  const study=emptyStudy();
+  study.lessons['tango:1-1']={id:'tango:1-1',passed:true,exposed:true,accuracy:.6,coverage:1,updatedAt:'1'};
+  const before=encode({[key]:{queue:[3,1,2],results:[],index:0},
+    [attempts]:[{attemptId:'past',examId:'2021',status:'completed',score:19,answers:{q:'1'}}],
+    [cards]:[{word:'母親',meaning:'mẹ',reading:'ははおや',examId:'test',addedAt:'1',dueDate:'2027-01-01'}],
+    [notes]:{g:{draft:'original'}},[STUDY_KEY]:study});
+  const web={...before,...encode({[key]:{queue:[3,1,2],results:[true],index:1}})};
+  const phone={...before,...encode({[notes]:{g:{draft:'original',saved:true}}})};
+  for(const [a,b] of [[web,phone],[phone,web]]) {
+    const after=mergeProgress(before,a,b).entries;
+    assert.deepEqual({...after},{...web,[notes]:phone[notes]});
+    assert.deepEqual(mergeProgress(before,a,after).entries,after);
+    assert.throws(()=>validateBackup({owner:null,entries:after,version:2,exportedAt:new Date().toISOString()},'A'));
+  }
+});

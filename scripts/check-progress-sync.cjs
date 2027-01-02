@@ -70,6 +70,11 @@ module.exports = async function checkProgressSync(browser,base,guest,iosBrowser=
     await web.locator('#m-finish').waitFor();
     await web.goto(base+'/profile');
     await saved(web);
+    await web.goto(base+'/');
+    await button(web,'15 phút').click();
+    await web.locator('#short-study button').filter({hasText:'Tạm dừng'}).click();
+    await web.goto(base+'/profile');
+    await saved(web);
     const first=await cloud();
     assert.ok(first.backup.entries['jlptn3:v2:study']);
     await android.goto(base+'/login');
@@ -82,6 +87,10 @@ module.exports = async function checkProgressSync(browser,base,guest,iosBrowser=
     assert.ok(!Object.keys(initial).some(k=>k.includes('secret')));
     await auth(ios);
     for (const p of [ios,android]) {
+      await settle(p);
+      await p.goto(base+'/');
+      await p.locator('#short-study').getByText('Tiếp tục buổi học').waitFor();
+      assert.deepEqual((await read(p,prefix+'jlptn3:v2:study')).agenda,JSON.parse(first.backup.entries['jlptn3:v2:study']).agenda);
       await settle(p);
       await p.goto(base+'/learn/verb-forms/ta');
       await p.getByText('Đã học bài này').waitFor();
