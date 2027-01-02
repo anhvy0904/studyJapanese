@@ -1,5 +1,6 @@
 // Optional browser audit with Playwright, axe-core and @guidepup/virtual-screen-reader.
 // The virtual reader checks the live DOM. It does not stand in for physical devices.
+const { contentOrigin } = require('./content-origins.cjs');
 const {chromium,webkit,devices}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -13,7 +14,7 @@ async function run(){
     const page=await browser.newPage({...profile,reducedMotion:'reduce'});
     console.log(iphone?'WebKit / iPhone 13 emulation, virtual reader':'Chromium / 360px, virtual reader');
     const guidepup=fs.readFileSync(require.resolve('@guidepup/virtual-screen-reader/browser.js'),'utf8');
-    const base=process.env.GRAMMAR_LOCAL==='1'?'http://127.0.0.1:3128':'https://websitereviewjlpt.vercel.app';
+    const base=process.env.GRAMMAR_LOCAL==='1'?'http://127.0.0.1:3128':contentOrigin();
     const audit=async(path,selector,expected)=>{
       await page.goto(base+'/learn/grammar'+path,{waitUntil:'domcontentloaded'});
       await page.locator(path?selector+' button':'#grammar-query').first().waitFor();

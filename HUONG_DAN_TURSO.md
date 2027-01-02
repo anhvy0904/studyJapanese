@@ -16,7 +16,7 @@ Sao chép trường URL từ lệnh thứ hai và lưu kết quả lệnh cuối
 
 ## 2. Nối Vercel với Turso
 
-1. Vào [Vercel Dashboard](https://vercel.com/dashboard) và chọn dự án đang phục vụ tên miền của bạn. Dự án đang phục vụ trang này là `websitereviewjlpt`. Cấu hình đúng môi trường Production.
+1. Vào [Vercel Dashboard](https://vercel.com/dashboard) và chọn dự án đang phục vụ tên miền của bạn. Cấu hình đúng môi trường Production.
 2. Mở **Settings → Environment Variables**, chọn **Production**, thêm hai mục trong bảng. Khi dùng **Preview**, nên dùng cơ sở dữ liệu thử riêng.
 3. Lưu biến. Vào **Deployments**, chọn bản mới nhất của `main` rồi **Redeploy**. [Vercel áp dụng biến mới cho lần triển khai tiếp theo](https://vercel.com/docs/environment-variables/managing-environment-variables).
 4. Sau khi triển khai thành công, mở `/register` và tạo tài khoản. Ứng dụng tự khởi tạo bốn bảng `learners`, `learner_sessions`, `learner_progress`, `account_limits` khi kết nối lần đầu. Không cần chạy tệp SQL của Supabase.

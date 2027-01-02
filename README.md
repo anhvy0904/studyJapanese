@@ -172,10 +172,14 @@ README_CAI_TIEN_UX.md        # Thiết kế, logic tiến độ và kết quả 
 Chuẩn bị Node.js và npm tương thích với các gói trong `package-lock.json`, cùng Git. Repository chưa khai báo một phiên bản Node cố định trong trường `engines`; khi triển khai nên thống nhất phiên bản giữa máy phát triển và môi trường build.
 
 ```bash
-git clone https://github.com/anhvy0904/website_review_JLPT.git
-cd website_review_JLPT
+git clone https://github.com/anhvy0904/studyJapanese.git
+cd studyJapanese
 npm ci
-npm run exams:sync
+```
+
+Trên máy mới, chuẩn bị [nguồn học liệu hoặc bản sao cục bộ](docs/learning-content.md#cấu-hình-nguồn-học-liệu) trước lần chạy đầu tiên. Giữ cấu hình địa chỉ và dữ liệu học ngoài Git. Lệnh dưới đây tự khôi phục các tệp còn thiếu và kiểm tra mã SHA-256 của từng tệp tải về.
+
+```bash
 npm run dev
 ```
 

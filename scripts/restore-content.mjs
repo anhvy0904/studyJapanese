@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { origins } from './content-origins.mjs';
+import { contentOrigin } from './content-origins.cjs';
 const backup = process.env.JLPT_CONTENT_BACKUP || '.jlpt-data/content-backup';
 const backupOnly = process.argv.includes('--offline');
 const saveBackup = process.argv.includes('--backup');
@@ -33,23 +33,17 @@ async function restore(line) {
     return;
   }
   if (backupOnly) throw Error('Missing offline backup: ' + file);
-  let failure;
-  for (const origin of origins) {
-    try {
-      const res = await fetch(new URL(file.slice(6), origin), {
-        signal: AbortSignal.timeout(20000), redirect: 'error',
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const text = await res.text();
-      if (hash(text) !== digest) throw new Error('Content checksum mismatch');
-      if (!verifyOnly) {
-        mkdirSync(path.dirname(file), { recursive: true });
-        writeFileSync(file, text, { flag: 'wx' });
-      }
-      return;
-    } catch (error) { failure = error; }
+  const origin = contentOrigin();
+  const res = await fetch(new URL(file.slice(6), origin), {
+    signal: AbortSignal.timeout(20000), redirect: 'error',
+  }).catch(() => { throw Error('Cannot fetch ' + file + '. Check the source or restore from local backup.'); });
+  if (!res.ok) throw Error('Cannot restore ' + file + ' (HTTP ' + res.status + ').');
+  const text = await res.text();
+  if (hash(text) !== digest) throw Error('Content checksum mismatch: ' + file);
+  if (!verifyOnly) {
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, text, { flag: 'wx' });
   }
-  throw new Error('Cannot restore ' + file + ' from the live site. Restore from local backup.', { cause: failure });
 }
 
 await Promise.all(Array.from({ length: 4 }, async () => {

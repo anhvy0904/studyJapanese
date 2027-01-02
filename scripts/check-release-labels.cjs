@@ -1,8 +1,9 @@
 // Optional assistive technology check. Requires @guidepup/virtual-screen-reader.
+const { contentOrigin } = require('./content-origins.cjs');
 const {chromium}=require('playwright');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const origin='https://websitereviewjlpt.vercel.app';
+const origin=contentOrigin();
 async function run(){
   const source=fs.readFileSync(require.resolve('@guidepup/virtual-screen-reader/browser.js'),'utf8');
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});

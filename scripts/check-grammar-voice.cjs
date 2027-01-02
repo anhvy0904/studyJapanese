@@ -1,4 +1,5 @@
 // Measure the browser's actual speech start event, leaving system audio settings untouched.
+const { contentOrigin } = require('./content-origins.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 async function run(){
@@ -20,7 +21,7 @@ async function run(){
       };
     });
     const start=Date.now();
-    await page.goto('https://websitereviewjlpt.vercel.app/learn/grammar/01#m-start',{waitUntil:'domcontentloaded'});
+    await page.goto(contentOrigin() + '/learn/grammar/01#m-start',{waitUntil:'domcontentloaded'});
     await page.locator('#contents button').first().waitFor();
     console.log('Desktop 1366x768, lesson ready (ms)',Date.now()-start);
     await page.waitForFunction(()=>speechSynthesis.getVoices().some(v=>v.lang.startsWith('ja')&&v.localService));

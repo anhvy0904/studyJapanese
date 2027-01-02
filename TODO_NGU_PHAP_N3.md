@@ -25,9 +25,9 @@ Ngày khảo sát 29/12/2026 · [Quy trình soạn bài từ slide](docs/soan-ng
 
 ## Cập nhật Try N3 ngày 30/12/2026
 
-- [x] Mở [Học bài](https://websitereviewjlpt.vercel.app/learn) và xác nhận thẻ Try N3 xuất hiện một lần trong mục Ngữ pháp N3.
-- [x] Trong [Try N3](https://websitereviewjlpt.vercel.app/learn/grammar), chọn hoặc bỏ bài khỏi phạm vi tổng ôn ngay trên thẻ. Luyện bài từ danh mục chỉ tải bộ câu hỏi của bài vừa chọn.
-- [x] Trong [bài 01](https://websitereviewjlpt.vercel.app/learn/grammar/01), kiểm tra Luyện bài, Ôn nghĩa và Luyện cách nối. Đóng bằng Esc hoặc nút Đóng, giữ vị trí đọc và trả tiêu điểm về nút mở.
+- [x] Mở Học bài (`/learn`) và xác nhận thẻ Try N3 xuất hiện một lần trong mục Ngữ pháp N3.
+- [x] Trong Try N3 (`/learn/grammar`), chọn hoặc bỏ bài khỏi phạm vi tổng ôn ngay trên thẻ. Luyện bài từ danh mục chỉ tải bộ câu hỏi của bài vừa chọn.
+- [x] Trong bài 01 (`/learn/grammar/01`), kiểm tra Luyện bài, Ôn nghĩa và Luyện cách nối. Đóng bằng Esc hoặc nút Đóng, giữ vị trí đọc và trả tiêu điểm về nút mở.
 - [x] Kiểm tra liên kết cũ, tải lại câu đang làm, gõ tiếng Nhật và ôn riêng không ghi đè điểm cả bài. Đã thử trên 21 bài, 157 cách dùng và 330 câu luyện.
 - [x] Tài khoản thử lưu tiến độ Try N3 trên máy chủ và khôi phục ở phiên thứ hai. [Xem kết quả](docs/audit-2026-12-27/kiem-tra-vercel.md).
 

@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual as same } from 'node:util';
-import { origins } from './content-origins.mjs';
+import { contentOrigin } from './content-origins.cjs';
 import { loadLocalModule } from './project-module.mjs';
 const { examDetailSchema } = loadLocalModule('validation');
 const { reviewGrammar } = loadLocalModule('grammarPractice');
@@ -171,39 +171,38 @@ for (const m of data('learning/index').modules) {
   console.log(m.id, topics.length, 'topics,', quizzes.length, 'quizzes');
 }
 if (process.argv.includes('--remote')) {
-  for (const origin of origins) {
-    try {
-      const res = await fetch(origin + '/api/account', {redirect:'error',signal:AbortSignal.timeout(15000)});
-      check(res.ok && (await res.json()).available===true, origin + ' account service unavailable');
-    } catch (error) {broken.push(origin+' /api/account '+error.message);}
-    const queue = [...expected];
-    const httpErrors = new Map();
-    let matches = 0;
-    async function worker() {
-      while (queue.length) {
-        const file = queue.pop();
-        try {
-          const r = await fetch(origin + file.slice(6), {redirect:'error', signal:AbortSignal.timeout(20000)});
-          if (!r.ok) {
-            const reason = 'HTTP ' + r.status + ' ' + (r.headers.get('x-vercel-error') ?? '');
-            if (!httpErrors.has(reason)) httpErrors.set(reason, []);
-            httpErrors.get(reason).push(file);
-            await r.body?.cancel();
-            continue;
-          }
-          const remote = await r.json();
-          const equal = file.endsWith('/exams/index.json') ? same(withoutDate(index), withoutDate(remote)) : same(read(file), remote);
-          if (equal) matches++;
-          else broken.push(origin + ' differs: ' + file);
-        } catch (err) { broken.push(origin + ' ' + file + ' ' + err.message); }
-      }
+  const origin = contentOrigin();
+  try {
+    const res = await fetch(origin + '/api/account', {redirect:'error',signal:AbortSignal.timeout(15000)});
+    check(res.ok && (await res.json()).available===true, 'Account service unavailable');
+  } catch {broken.push('/api/account request failed');}
+  const queue = [...expected];
+  const httpErrors = new Map();
+  let matches = 0;
+  async function worker() {
+    while (queue.length) {
+      const file = queue.pop();
+      try {
+        const r = await fetch(origin + file.slice(6), {redirect:'error', signal:AbortSignal.timeout(20000)});
+        if (!r.ok) {
+          const reason = 'HTTP ' + r.status + ' ' + (r.headers.get('x-vercel-error') ?? '');
+          if (!httpErrors.has(reason)) httpErrors.set(reason, []);
+          httpErrors.get(reason).push(file);
+          await r.body?.cancel();
+          continue;
+        }
+        const remote = await r.json();
+        const equal = file.endsWith('/exams/index.json') ? same(withoutDate(index), withoutDate(remote)) : same(read(file), remote);
+        if (equal) matches++;
+        else broken.push('Different contents: ' + file);
+      } catch { broken.push('Remote read failed: ' + file); }
     }
-    await Promise.all(Array.from({length:3},worker));
-    for (const [reason, files] of httpErrors) {
-      broken.push(origin + ' ' + reason + ' ' + (files.length === expected.size ? 'all JSON files' : files.join(', ')));
-    }
-    console.log(origin, matches + '/' + expected.size, 'match (ignoring exam build dates)');
   }
+  await Promise.all(Array.from({length:3},worker));
+  for (const [reason, files] of httpErrors) {
+    broken.push(reason + ' ' + (files.length === expected.size ? 'all JSON files' : files.join(', ')));
+  }
+  console.log(matches + '/' + expected.size, 'match (ignoring exam build dates)');
 }
 console.log(manifest.size, 'manifest entries checked.', broken.length, 'issues');
 if (broken.length) {
