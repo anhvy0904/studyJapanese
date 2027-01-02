@@ -233,7 +233,9 @@ test('partial quiz and repeated IDs cannot create mastery', () => {
     Array.from({ length: 10 }, () => ({ entryId: 'one', correct: true })),
     10,
   );
-  assert.equal(api.lessonStatus(api.readStudy(), item.lessonId), 'Đã học');
+  assert.equal(api.lessonStatus(api.readStudy(), item.lessonId), 'Đang học');
+  assert.equal(api.readStudy().days[api.dayKey()].lessons?.length || 0,0);
+  assert.equal(api.passedQuiz(api.readStudy().lessons[item.lessonId]),false);
 });
 test('partial review cannot erase a previous full assessment', () => {
   const { api } = setup();
@@ -348,7 +350,9 @@ test('a 4/5 quiz with one failed repeated context gives 3/4 words until graded a
 test('a targeted review by itself never creates a complete assessment', () => {
   const { api } = setup();
   api.recordLesson(item.lessonId, [{ entryId: '001', correct: true }], 1, true);
-  assert.equal(api.lessonStatus(api.readStudy(), item.lessonId), 'Đã học');
+  assert.equal(api.lessonStatus(api.readStudy(), item.lessonId), 'Đang học');
+  assert.equal(api.readStudy().days[api.dayKey()].lessons?.length || 0,0);
+  assert.equal(api.passedQuiz(api.readStudy().lessons[item.lessonId]),false);
 });
 test('reading, obsolete empty sessions and finished exams cannot replace the last task', () => {
   const { api } = setup();
@@ -509,4 +513,10 @@ test('retired Tango listening modes resolve to a single dictation without changi
   assert.equal(reviews[0].href, '/learn/tango?lesson=1-1&mode=dictation&review=1&target=c1_u1_1');
   const corrected = { ...reviews[0], correct: true, updatedAt: '2026-02-01' };
   assert.equal(api.reviewItems(legacy, [corrected])[0].correct, true);
+});
+
+test('grammar quiz totals are never reported as vocabulary words',()=>{
+  const {api}=setup();
+  api.recordLesson('grammar:patterns:01',[{entryId:'one',correct:true}],1);
+  assert.equal(api.readStudy().lessons['grammar:patterns:01'].wordTotal,undefined);
 });

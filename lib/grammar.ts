@@ -5,7 +5,7 @@ export type Point = {
 };
 export type GrammarLesson = { id:string; title:string; intro:string; points:Point[] };
 export type IndexLesson = Omit<GrammarLesson,'points'> & {
-  points:Pick<Point,'id'|'meaning'|'pattern'|'reading'>[];
+  points:(Pick<Point,'id'|'meaning'|'pattern'|'reading'|'form'> & {sample: Pick<Example,'ja'|'vi'>})[];
 };
 export type Option = { text:string; reason:string };
 export type Question = {
@@ -24,7 +24,7 @@ export const pointUrl = (unit:string,id:string) => base+'/'+unit+'#m-'+id;
 export const quizUrl = (unit:string,id:string) => base+'/'+unit+'?target='+encodeURIComponent(id)+'#practice';
 export const pointItemIds = (key:string) => [prefix+key+'-meaning',prefix+key+'-form',prefix+key+'-star',prefix+key+'-passage'];
 export function indexOfLessons(lessons:GrammarLesson[]):IndexLesson[] {
-  return lessons.map(l=>({...l,points:l.points.map(({id,meaning,pattern,reading})=>({id,meaning,pattern,reading}))}));
+  return lessons.map(l=>({...l,points:l.points.map(({id,meaning,pattern,reading,form,examples:[{ja,vi}]})=>({id,meaning,pattern,reading,form,sample:{ja,vi}}))}));
 }
 export function questionsFor(unit:GrammarLesson):Question[] {
   return (['meaning','form'] as const).flatMap((kind,k)=>unit.points.map((p,i)=>{

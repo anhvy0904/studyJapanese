@@ -76,7 +76,14 @@ async function run() {
     assert.equal(await add.count(),0);
     await page.locator('#grammar-query').fill('bài 02');
     await first.waitFor({state:'hidden'});
-    assert.equal(await second.locator('a, button').count(),0);
+    // Locked search results expose read-only reference material and bookmarks only.
+    assert.equal(await second.locator('a, input, button:not(.lookup-note button)').count(),0);
+    const saves=second.getByRole('button',{name:'Lưu để xem sau',exact:true});
+    assert.equal(await saves.count(),grammarLessons.find(l=>l.id==='02').points.length);
+    assert.equal(await second.locator('button').count(),await saves.count());
+    await saves.first().click();
+    await second.getByRole('button',{name:'Bỏ lưu',exact:true}).click();
+    assert.equal(await second.locator('a,input').count(),0);
     await go('/learn/grammar/02?target=tara-passage#practice');
     await contains('Bài 02 đang khóa');
     assert.equal(await dialog.count(),0);

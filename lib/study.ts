@@ -22,7 +22,12 @@ export type StudySession = {
   drill?: { checked:number; correct:number };
   engaged?: boolean;
 };
+export type Recall = {meaning:string;reading:string};
+export type PracticeEvent = {eventId?:string;at:string;correct:boolean;chosen?:string;expected?:string;context?:string};
+export type Agenda = {started:string;minutes:number;steps:string[];index:number;paused:boolean;updatedAt:string};
 export type StudyItem = {
+  history?: PracticeEvent[];
+  recall?: Recall;
   id: string;
   topic: string;
   lessonId: string;
@@ -40,6 +45,7 @@ export type StudyLesson = {
   passed?: boolean;
   title?: string;
   exposed: boolean;
+  wordTotal?: number;
   completedPoints?: string[];
   accuracy?: number;
   coverage?: number;
@@ -57,6 +63,8 @@ export const growthDays = 7;
 export type StudyDay = { seconds: number; learned: string[]; reviewed: string[]; lessons?: string[]; tree?: TreeKind };
 export type StudyData = {
   version: 2;
+  agenda?: Agenda;
+  examGoal?: {date:string;days:number;skill:string};
   level?: StudyLevel;
   goals?: Goals;
   seed?: TreeKind;
@@ -103,6 +111,12 @@ export function validStudy(v: unknown): v is StudyData {
   const strings = (x: Record<string, any>, keys: string[]) => keys.every((k) => typeof x[k] === 'string');
   return (
     validTree(v.seed) &&
+    (v.agenda===undefined || (record(v.agenda) && strings(v.agenda,['started','updatedAt']) &&
+      [5,15,30].includes(v.agenda.minutes) && Array.isArray(v.agenda.steps) &&
+      v.agenda.steps.every((i:unknown)=>typeof i==='string') && Number.isInteger(v.agenda.index) &&
+      v.agenda.index>=0 && v.agenda.index<=v.agenda.steps.length)) &&
+    (v.examGoal===undefined || (record(v.examGoal) && strings(v.examGoal,['skill','date']) &&
+      Number.isInteger(v.examGoal.days) && v.examGoal.days>=1 && v.examGoal.days<=7)) &&
     Object.values(v.sessions).every(
       (s) =>
         record(s) &&
@@ -122,7 +136,11 @@ export function validStudy(v: unknown): v is StudyData {
         strings(i, ['id', 'topic', 'lessonId', 'label', 'href', 'due', 'updatedAt']) &&
         i.href.startsWith('/') &&
         (i.correct === null || typeof i.correct === 'boolean') &&
-        Number.isFinite(i.streak),
+        Number.isFinite(i.streak) &&
+        (i.recall===undefined || (record(i.recall) && strings(i.recall,['meaning','reading']))) &&
+        (i.history===undefined || (Array.isArray(i.history) && i.history.every((e:unknown)=>record(e) &&
+          typeof e.at==='string' && typeof e.correct==='boolean' &&
+          ['context','chosen','expected'].every(k=>e[k]===undefined||typeof e[k]==='string')))),
     ) &&
     Object.values(v.lessons).every(
       (l) =>
@@ -190,6 +208,7 @@ export function updateStudy(change: (data: StudyData) => void) {
     learnerStorage.setItem(STUDY_KEY, JSON.stringify(data));
     window.dispatchEvent(new Event('study-updated'));
     if (watered) window.dispatchEvent(new Event('garden-watered'));
+    return true;
   } catch {
     window.dispatchEvent(new Event('study-storage-error'));
   }
@@ -264,30 +283,42 @@ export function resumable(data: StudyData, cardCount: number, activeExamIds: str
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
-type Result = Omit<StudyItem, 'due' | 'streak' | 'updatedAt'>;
+type Result = Omit<StudyItem, 'due' | 'streak' | 'updatedAt'> & {response?:Omit<PracticeEvent,'at'|'correct'>};
 export function recordStudyItems(items: Result[], scheduledDue?: string) {
   if (!items.length) return;
   updateStudy((data) => {
-    const now = new Date();
+    applyResults(data,items,new Date(),scheduledDue);
+  });
+}
+export function applyResults(data:StudyData,items:Result[],now:Date,scheduledDue?:string) {
     const day = (data.days[dayKey(now)] ||= { seconds: 0, learned: [], reviewed: [] });
-    for (const item of items) {
+    for (const {response,...item} of items) {
       const old = data.items[item.id];
+      if(response?.eventId && old?.history?.some(e=>e.eventId===response?.eventId)) continue;
       const streak = item.correct === true ? (old?.streak || 0) + 1 : 0;
       const due = new Date(now);
       due.setDate(due.getDate() + (streak ? 2 ** Math.min(streak, 4) : 0));
       const mistakes = (old?.mistakes ?? (old?.correct === false ? 1 : 0)) + Number(item.correct === false);
       data.items[item.id] = {
         flashcard: old?.flashcard,
+        recall: old?.recall,
         ...item,
+        history: item.correct===null ? old?.history : [...(old?.history||[]),{
+          ...response,at:now.toISOString(),correct:item.correct
+        }].slice(-12),
         mistakes,
         streak,
         due: item.flashcard?.dueDate || scheduledDue || dayKey(due),
         updatedAt: item.flashcard?.lastReviewed || now.toISOString(),
       };
+      // An older offline answer contributes history, but cannot replace a newer grade or schedule.
+      if(old && old.updatedAt>now.toISOString() && response?.eventId) {
+        const history=data.items[item.id].history?.sort((a,b)=>a.at.localeCompare(b.at));
+        data.items[item.id]={...old,history,mistakes};
+      }
       const list = old || item.id.startsWith('card:') ? day.reviewed : day.learned;
       if (!list.includes(item.id)) list.push(item.id);
     }
-  });
 }
 export function recordStudyItem(item: Result, scheduledDue?: string) {
   recordStudyItems([item], scheduledDue);
@@ -328,14 +359,18 @@ export function recordLesson(
     const date = new Date();
     const now = date.toISOString();
     const day: StudyDay = (data.days[dayKey(date)] ||= { seconds: 0, learned: [], reviewed: [] });
-    const lessons = (day.lessons ||= []);
-    if (!lessons.includes(id)) lessons.push(id);
+    const complete = !retest && (!results || (!!total && Object.keys(evidence(results)).length === total));
+    if (complete) {
+      const lessons = (day.lessons ||= []);
+      if (!lessons.includes(id)) lessons.push(id);
+    }
     const previous = data.lessons[id];
     const lesson: StudyLesson = {
       ...previous,
       id,
       title: title || previous?.title,
-      exposed: true,
+      exposed: !!previous?.exposed || complete,
+      ...(/^(tango|mimikara|ono):/.test(id) && total ? {wordTotal:total} : {}),
       updatedAt: now,
     };
     if (results?.length && total) {
@@ -377,7 +412,7 @@ export function lessonStatus(data: StudyData, id: string, legacyCompleted = fals
   if (failed || (l?.accuracy !== undefined && l.accuracy < MASTERY_THRESHOLD)) return 'Cần ôn';
   if (l?.accuracy !== undefined && l.accuracy >= MASTERY_THRESHOLD && l.coverage === 1) return 'Đã nắm';
   if (l?.exposed || legacyCompleted) return 'Đã học';
-  if (l?.completedPoints?.length) return 'Đang học';
+  if (l?.wordTotal || l?.completedPoints?.length) return 'Đang học';
   if (
     Object.values(data.sessions).some(
       (s) => s.id.startsWith(id + ':') && s.total && s.mode !== 'list' && (s.engaged || s.position),

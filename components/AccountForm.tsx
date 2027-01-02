@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { PasswordPanel } from './PasswordPanel';
 import { Frog } from './Frog';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -84,6 +85,7 @@ export default function AccountForm({ register = false }: { register?: boolean }
           {busy ? 'Đang xử lý…' : caption} <ArrowRight />
         </button>
       </form>
+      {!register && <PasswordPanel/>}
       <p className="mt-3 text-center text-sm">
         {register ? 'Đã có tài khoản? ' : 'Chưa có tài khoản? '}
         <Link className="study-back" href={register ? '/login' : '/register'}>{register ? 'Đăng nhập' : 'Đăng ký'}</Link>

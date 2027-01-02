@@ -1,4 +1,5 @@
 'use client';
+import {SaveCard} from './SaveCard';
 import { useLessonAudio } from '@/components/useLessonAudio';
 import { progressPercent } from '@/lib/study';
 import { spokenReading } from '@/lib/vocabulary';
@@ -63,11 +64,12 @@ function Japanese({ text, furigana }: { text: string; furigana: boolean }) {
 export default function OnomatopoeiaList({
   entries: source,
   lessonId,
-  dueIds,
+  dueIds,source:cardSource,
 }: {
   entries: Entry[];
   lessonId: string;
   dueIds: string[];
+  source:string;
 }) {
   const course = lessonId.split(':')[0];
   const storageKey = 'jlptn3:v1:' + (course === 'ono' ? 'onomatopoeia' : course) + '-learned';
@@ -256,6 +258,7 @@ export default function OnomatopoeiaList({
                   <Volume2 className="h-5 w-5" />
                 </button>
               </div>
+              <SaveCard entry={entry} source={cardSource}/>
               {meaningVisible && <p className="text-base font-medium text-slate-700">{entry.meaning}</p>}
               <button
                 disabled={!ready}

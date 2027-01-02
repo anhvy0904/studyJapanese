@@ -1,5 +1,8 @@
 "use client";
 
+import {QuickExam} from '@/components/QuickExam';
+import {loadAttemptExams} from '@/lib/learnerExams';
+import {attemptPath} from '@/lib/examEditions';
 import { learnerIndex, editionIds } from '@/lib/examEditions';
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
@@ -11,24 +14,42 @@ import {Search,BookOpen,Clock,ArrowRight} from "lucide-react";
 
 export default function ExamsPage() {
   const index = useLessonFile<ExamIndexItem[]>('/data/exams/index.json', 'danh sách đề thi');
-  const exams = useMemo(() => index.data?.map(learnerIndex) ?? [], [index.data]);
+  const exams = useMemo(() => index.data?.map(learnerIndex).filter(e=>e.status==='published') ?? [], [index.data]);
   const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSection, setSelectedSection] = useState<string>("all");
-  const [selectedStatus, setSelectedStatus] = useState<string>("published");
+  const [selectedStatus, setSelectedStatus] = useState<string>("Tất cả");
   const [selectedSort, setSelectedSort] = useState<string>("default");
 
   useEffect(() => {
     setAttempts(getAllAttempts());
   }, []);
 
+  const [weak,setWeak]=useState<string[]>([]);
+  useEffect(()=>{
+    let active=true;
+    const done=attempts.filter(a=>a.status==='completed').sort((a,b)=>(b.submittedAt||'').localeCompare(a.submittedAt||''))
+      .filter((a,i,all)=>all.findIndex(b=>b.examId===a.examId)===i);
+    void loadAttemptExams(done).then(map=>{
+      if(active)setWeak(done.filter(a=>map[attemptPath(a)]?.questions.some(q=>q.correctOptionId && q.correctOptionId!==a.answers[q.id])).map(a=>a.examId));
+    });
+    return ()=>{active=false;};
+  },[attempts]);
+  function matches(id:string,status:string) {
+    const rows=attempts.filter(a=>a.examId===id);
+    const started=rows.some(a=>a.status==='in_progress'&&(Object.keys(a.answers).length||a.flaggedQuestionIds?.length));
+    const done=rows.some(a=>a.status==='completed');
+    return status==='Tất cả'||(status==='Cần ôn' ? weak.includes(id) :
+      status==='Đang làm'?started:status==='Đã nộp'?done:!started&&!done);
+  }
+
   // Filtered and sorted exams
   const filteredExams = useMemo(() => {
     return exams.filter((exam) => {
       // Status filter
-      if (selectedStatus !== "all" && exam.status !== selectedStatus) return false;
+      if (!matches(exam.id,selectedStatus)) return false;
 
       // Search query
       if (searchQuery.trim()) {
@@ -53,7 +74,7 @@ export default function ExamsPage() {
       if (selectedSort === "time-desc") return b.timeLimitMinutes - a.timeLimitMinutes;
       return 0;
     });
-  }, [exams, searchQuery, selectedSection, selectedStatus, selectedSort]);
+  }, [exams, searchQuery, selectedSection, selectedStatus, selectedSort,attempts,weak]);
 
   // Determine user status for an exam
   const getExamUserStatus = (examId: string) => {
@@ -72,11 +93,15 @@ export default function ExamsPage() {
     <div className="study-page space-y-5">
       <PondHeader title="Luyện đề N3" pose="think" />
       <p className="text-slate-600">Chọn đề tổng hợp hoặc luyện riêng Kanji. Các đề hiện chưa có phần nghe.</p>
+      <div className="flex flex-wrap gap-2">
+        <Link className="study-secondary" href="/learn/listening">Luyện nghe N3 · 10 hội thoại</Link>
+      </div>
+      <QuickExam/>
       <section className="study-surface space-y-3" aria-label="Tìm và lọc đề">
         <div className="flex flex-wrap gap-2 text-sm">
-          {['published','draft','all'].map((status,i)=><button key={status} aria-pressed={selectedStatus===status}
+          {['Tất cả','Chưa làm','Đang làm','Đã nộp','Cần ôn'].map((status)=><button key={status} aria-pressed={selectedStatus===status}
             className={selectedStatus===status?'study-primary':'study-secondary'} onClick={()=>setSelectedStatus(status)}>
-            {['Đã xuất bản','Bản nháp','Tất cả'][i]} ({exams.filter(e=>status==='all'||e.status===status).length})
+            {status} ({exams.filter(e=>matches(e.id,status)).length})
           </button>)}
         </div>
         <div className="mobile-selects grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">

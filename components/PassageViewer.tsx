@@ -1,5 +1,6 @@
 "use client";
 
+import {SaveCard} from './SaveCard';
 import React, { useState, useEffect } from "react";
 import { ExamPassage } from "@/lib/types";
 import { BookOpen, FileText, Image as ImageIcon, ChevronDown, ChevronUp, AlertCircle, ZoomIn } from "lucide-react";
@@ -213,6 +214,7 @@ export function PassageViewer({
           </article>
         ) : null}
 
+        {hasText && <SaveCard key={passage.id} source={'Bài đọc · '+(passage.title || passage.id)}/>}
         {/* MODE 2: ORIGINAL EXAM SCANNED IMAGES (Render ALL images in sequential order) */}
         {(mode === "image" || (!hasText && hasImage)) && hasImage && !allImagesFailed ? (
           <div className="space-y-5">

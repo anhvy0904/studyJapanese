@@ -11,6 +11,8 @@ import { useStudyData } from '@/components/useStudy';
 import { studyLevel, studyPlan } from '@/lib/study';
 import { StudyLevelPicker } from '@/components/StudyLevelPicker';
 
+import {PasswordPanel} from '@/components/PasswordPanel';
+import {GuestImport} from '@/components/GuestImport';
 import ProgressBackup from '@/components/ProgressBackup';
 
 export default function ProfilePage() {
@@ -107,6 +109,8 @@ export default function ProfilePage() {
         </p>
       </section>
     </div>
+    <GuestImport id={id}/>
+    <PasswordPanel id={id}/>
     <ProgressBackup/>
   </div>;
 }

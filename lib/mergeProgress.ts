@@ -62,13 +62,20 @@ function lesson(old: Row, a: Row, b: Row, key: string) {
 
 function study(old: Row, a: Row, b: Row) {
   const result = records(old, a, b);
+  result.agenda = choose(old.agenda,a.agenda,b.agenda,(_,x,y)=>
+    x.started===y.started && x.index!==y.index ? (x.index>y.index?x:y) : (x.updatedAt>y.updatedAt?x:y));
   result.goals = choose(old.goals, a.goals, b.goals, (o,x,y) => records(o,x,y));
   result.lessons = records(old.lessons, a.lessons, b.lessons, lesson);
   result.sessions = records(old.sessions, a.sessions, b.sessions, newer);
   result.items = records(old.items, a.items, b.items, (_, x, y) => {
     const item = x.updatedAt > y.updatedAt ? x : y;
     const card = (x.flashcard?.lastReviewed || '') > (y.flashcard?.lastReviewed || '') ? x.flashcard : y.flashcard;
-    return { ...item, ...(card && { flashcard: card }), mistakes: Math.max(x.mistakes || 0, y.mistakes || 0) };
+    const events = new Map<string,Row>();
+    for(const entry of [...(x.history||[]),...(y.history||[])]) events.set(JSON.stringify(entry),entry);
+    const ordered=Array.from(events.values()).sort((u,v)=>u.at.localeCompare(v.at));
+    return { ...item, ...(card && { flashcard: card }), recall:item.recall || x.recall || y.recall,
+      ...(ordered.length && {history:ordered.slice(-12)}),
+      mistakes: Math.max(x.mistakes || 0, y.mistakes || 0,ordered.filter(e=>!e.correct).length) };
   });
   result.days = records(old.days, a.days, b.days, (_,x,y) => ({
     ...x, ...y,
@@ -83,6 +90,7 @@ function study(old: Row, a: Row, b: Row) {
 function list(key: string, base: Row[] = [], a: Row[], b: Row[]) {
   function id(row: Row) {
     if (row.attemptId && (key.endsWith(':attempts') || key.endsWith(':surveys'))) return row.attemptId;
+    if (key.endsWith(':flashcards_list') && row.id?.startsWith('personal:')) return row.id;
     if (key.endsWith(':flashcards_list')) return JSON.stringify([row.examId || '',row.word]);
     if (key === 'vuyanh-tango-n3-custom-data-v1') return row.chapterId ?? JSON.stringify(row);
     return row.id || JSON.stringify(row);
@@ -151,7 +159,10 @@ function combineEntry(key: string, old: any, a: any, b: any) {
       if (!base.rows?.[i] && x.answer && !y.answer) return x;
       return choose(base.rows?.[i],x,y);
     });
-    return { ...b, rows, elapsed: Math.max(a.elapsed || 0,b.elapsed || 0) };
+    return { ...b, rows, cursor:choose(base.cursor,a.cursor,b.cursor),whole:choose(base.whole,a.whole,b.whole), elapsed: Math.max(a.elapsed || 0,b.elapsed || 0) };
+  }
+  if (key.endsWith(':session:recall') || key.endsWith(':session:quick-exam') || key.endsWith(':session:listening')) {
+    if (a.started!==b.started) return (a.started||'')>(b.started||'') ? a : b;
   }
   if (key.includes(':session:') || key.endsWith(':personal-flashcards')) return session(base,a,b);
   return records(base,a,b);

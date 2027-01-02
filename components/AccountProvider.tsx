@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { startProgressSync, syncLanding, type SyncStatus } from '@/lib/progressSync';
 import type { Profile } from '@/lib/accounts';
 import { fetchAppJson } from '@/lib/fetchAppJson';
+import {activateOffline,unbindOffline} from '@/lib/offlineStudy';
 import { selectLearner } from '@/lib/learnerStorage';
 
 type Account = { user: Profile | null; available: boolean };
@@ -19,6 +20,9 @@ export const useProgressStatus = () => useContext(SyncContext);
 
 const changeKey = 'jlpt:identity-changed';
 export async function accountAction(body: object): Promise<Profile | null> {
+  return (await accountRequest(body)).user;
+}
+export async function accountRequest(body: object) {
   const response = await fetch('/api/account', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-JLPT-Client': 'web' },
@@ -26,10 +30,11 @@ export async function accountAction(body: object): Promise<Profile | null> {
   }).catch(() => null);
   const data = await response?.json().catch(() => null);
   if (!response?.ok || !data) throw new Error(data?.error || 'Không kết nối được máy chủ. Hãy thử lại.');
-  return data.user;
+  return data;
 }
 
 export function changeAccount(href: string) {
+  unbindOffline();
   try { localStorage.setItem(changeKey, String(Date.now())); } catch { /* Recheck on focus. */ }
   window.location.replace(href);
 }
@@ -59,12 +64,16 @@ export function AccountProvider({ children }: { children: ReactNode }) {
             sync.current = startProgressSync(identity,setStatus);
             await sync.current.hydrate();
           }
-          if (active) setAccount(data);
+          if (active) {activateOffline();setAccount(data);}
         } else if (data.user?.id !== identity) {
           window.location.reload();
-        }
+        } else {activateOffline();}
       } catch {
-        if (active && initial) setFailed(true);
+        if(active && initial){
+          setFailed(true);
+          if(!navigator.onLine && navigator.serviceWorker?.controller && !location.pathname.startsWith('/admin'))
+            location.replace('/offline.html');
+        }
       }
     }
     function changed(event: StorageEvent) {
@@ -101,6 +110,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       {failed ? <>
         <p className="mb-4">Chưa xác định được phiên đăng nhập. Hãy kiểm tra kết nối.</p>
         <button className="study-primary" onClick={() => window.location.reload()}>Thử lại</button>
+        <a href="/offline.html" className="study-back ml-3">Mở kho ngoại tuyến</a>
       </> : 'Đang mở góc học tập…'}
     </div>
   );

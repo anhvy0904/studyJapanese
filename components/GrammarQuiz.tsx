@@ -111,7 +111,7 @@ function Practice({id,title,questions,single,mixed,onFull,onDismiss}:Props&{sing
     const item=prefix+q.id;
     const prior=readStudy().items[item];
     if(!help&&!s.retry&&(!prior||!correct||needsReview(prior))){
-      recordStudyItem({id:item,lessonId:prefix+q.unit,topic:'Ngữ pháp',label:q.pattern+' · '+q.meaning,href:quizUrl(q.unit,q.id),correct});
+      recordStudyItem({response:{chosen:s.value.slice(0,160),expected:q.order?q.order.join('／'):s.typed?q.example.answer:q.answer,context:q.example.ja},id:item,lessonId:prefix+q.unit,topic:'Ngữ pháp',label:q.pattern+' · '+q.meaning,href:quizUrl(q.unit,q.id),correct});
     }
     if(!single&&!mixed&&!s.retry&&Object.keys(marks).length===total){
       recordLesson(unit,Object.entries(marks).map(([entryId,m])=>({entryId,correct:m.correct&&!m.help})),total,false,title);

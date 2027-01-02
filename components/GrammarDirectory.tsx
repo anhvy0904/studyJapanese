@@ -16,7 +16,7 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
   const path=useGrammarPath(data);
   const [query,setQuery]=useState('');
   const [filter,setFilter]=useState('Tất cả');
-  const {notes,error}=useNotebook();
+  const {notes,error,change,ready:notesReady}=useNotebook();
   const [scope,setScope]=useState<string[]>([]);
   const [practice,setPractice]=useState<IndexLesson>();
   function toggleLesson(id:string){
@@ -130,7 +130,7 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
         <h2 id={'lesson-'+l.id}>{unit.open?<Link prefetch={false} href={unit.href}>{l.title}</Link>:l.title}</h2>
         {!unit.open?<div className="space-y-2 text-sm text-slate-600">
           <p>Hoàn thành {previous&&titleOf(previous.id)} để mở bài này · {unit.points.length} mẫu</p>
-          {term&&<p>{l.points.map(p=>p.pattern).join(' · ')}</p>}
+
         </div>:<>
           <p className="text-sm text-slate-600">{l.intro}</p>
           {lesson?.accuracy!==undefined&&<p className="text-sm font-bold text-emerald-800">Luyện bài · {passedQuiz(lesson)?'Đã đạt':'Cần ôn'} · Lần gần nhất {Math.round(lesson.accuracy*100)}%</p>}
@@ -163,6 +163,13 @@ export function GrammarDirectory({lessons}:{lessons:IndexLesson[]}) {
             Đã chọn {scope.length} bài để tổng ôn. {picks.length>0&&<Link className="font-bold underline" prefetch={false} href={reviewUrl}>Bắt đầu ôn {picks.length} câu →</Link>}
           </div>}
         </>}
+        {(term || filter==='Đã lưu') && l.points.map(p=><section key={p.id} className="lookup-note space-y-2">
+          <h3><strong lang="ja">{p.pattern}</strong> · {p.meaning}</h3>
+          <p>Cách nối · {p.form}</p>
+          <p lang="ja">{p.sample.ja}</p><p className="text-sm">{p.sample.vi}</p>
+          <button disabled={!notesReady || !!error} className="study-secondary" aria-pressed={!!notes[p.id]?.saved}
+            onClick={()=>change(p.id,{saved:!notes[p.id]?.saved})}>{notes[p.id]?.saved?'Bỏ lưu':'Lưu để xem sau'}</button>
+        </section>)}
       </article>;
     })}</div>
     {practice&&path.lookup.get(practice.id)?.complete&&<GrammarDialog key={practice.id} id={practice.id} title={titleOf(practice.id)+' · '+practice.title} onDismiss={()=>setPractice(undefined)}/>}

@@ -102,6 +102,7 @@ export default function OnomatopoeiaFlashcards({
       href: path + '?lesson=' + encodeURIComponent(lessonId.slice(course.length + 1)) +
         '&mode=flashcards&review=1&target=' + encodeURIComponent(card.id),
       correct: rating === 'again' ? false : rating === 'hard' ? null : true,
+      recall:{meaning:card.meaning,reading:card.reading},
       flashcard: next,
     });
     setPaused(false);
@@ -109,7 +110,7 @@ export default function OnomatopoeiaFlashcards({
     setExtra(previous => previous.filter(id => id !== card.id));
     setActive('');
     setFlipped(false);
-    if (count === entries.length && count > seen) recordLesson(lessonId, undefined, undefined, false, lessonTitle);
+    if (!reviewMode && count === entries.length && count > seen) recordLesson(lessonId, undefined, undefined, false, lessonTitle);
     if (count < entries.length && count > seen && count % 10 === 0) setPaused(true);
   }
   function shuffle() {

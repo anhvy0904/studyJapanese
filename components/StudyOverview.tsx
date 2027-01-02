@@ -1,4 +1,6 @@
 'use client';
+import {ExamGoal} from './ExamGoal';
+import {StudyCoach,MistakeBook} from './StudyCoach';
 import { canGrade } from '@/lib/scoring';
 import { loadAttemptExams } from '@/lib/learnerExams';
 import { attemptPath } from '@/lib/examEditions';
@@ -37,6 +39,7 @@ import { gradeSchema, gradeTotal } from '@/lib/translation-grading';
 const modeNames: Record<string, string> = {
   read: 'Học mẫu',
   list: 'Danh sách',
+  listen: 'Nghe hội thoại',
   quiz: 'Trắc nghiệm',
   flashcards: 'Flashcard',
   dictation: 'Chép chính tả',
@@ -320,7 +323,7 @@ export default function StudyOverview({
           <p>{suggestion.description}</p>
           <div className="flex flex-wrap gap-2">
             <Link href={suggestion.href} className="study-primary">
-              Bắt đầu học <ArrowRight />
+              {suggestion.id === 'tango' ? 'Xem lộ trình Tango' : 'Bắt đầu học'} <ArrowRight />
             </Link>
             <Link className="study-secondary" href="/learn">
               Chọn bài khác
@@ -383,9 +386,17 @@ export default function StudyOverview({
             {total && active ? review : plan}
           </div>
           {!!total && !!active && plan}
+          <nav aria-label="Học nhanh" className="quick-lessons">
+            {level==='N3' && <><Link href="/learn/tango">Từ vựng</Link>
+              <Link href={path.next?.href || '/learn/grammar'}>Try N3 · Ngữ pháp</Link></>}
+            <Link href="/review">Ôn tập</Link>
+            {level==='N3' && <Link href="/learn/listening">Nghe N3</Link>}
+          </nav>
+          <StudyCoach data={data} due={reviews} sessions={sessions} next={suggestion} link={link}/>
           <StudyCalendar data={data} />
         </>
       )}
+      {variant==='progress' && level==='N3' && <ExamGoal data={data}/>}
       {variant === 'progress' && (
         <div className={'grid gap-4 ' + (total || active ? 'md:grid-cols-2' : '')}>
           {plan}
@@ -395,6 +406,7 @@ export default function StudyOverview({
       {variant === 'home' && catalog && <LearningCards catalog={catalog} data={data} />}
       {variant === 'review' && (
         <section className="space-y-4">
+          <MistakeBook items={items.filter(i=>included(i.id)&&canResume(data,catalog,i.lessonId))} link={link}/>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2>Việc cần ôn hôm nay</h2>
             <Link href="/flashcards" className="study-secondary">
@@ -475,6 +487,7 @@ export default function StudyOverview({
                         <strong>
                           {title(l.id)} · {grammar&&!grammar.open?'Chưa mở · Đã lưu tiến độ cũ':lessonStatus(data, l.id)}
                         </strong>
+                        {l.wordTotal && <p>{Object.values(data.items).filter(i=>i.lessonId===l.id).length}/{l.wordTotal} từ đã luyện</p>}
                         {grammar&&<p className="text-sm">{grammar.count}/{grammar.points.length} mẫu đã học</p>}
                         {l.accuracy !== undefined && (
                           <p className="text-sm">

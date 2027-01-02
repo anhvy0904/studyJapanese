@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
-  accountConfigured, allowAttempt, authenticate, readProfile, SESSION_SECONDS, signOut,
+  accountConfigured, allowAttempt, managePassword, authenticate, readProfile, SESSION_SECONDS, signOut,
 } from '@/lib/accounts';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +17,9 @@ const requestBody = z.discriminatedUnion('action', [
   z.strictObject({ action: z.literal('register'), ...credentials, name }),
   z.strictObject({ action: z.literal('login'), ...credentials }),
   z.strictObject({ action: z.literal('edit'), id: z.string().uuid(), name, goal: z.string().trim().max(160) }),
+  z.strictObject({ action:z.literal('issue'), id:z.string().uuid(), current:credentials.password }),
+  z.strictObject({ action:z.literal('change'), id:z.string().uuid(), current:credentials.password, password:credentials.password }),
+  z.strictObject({ action:z.literal('reset'), ...credentials, code:z.string().trim().toLowerCase().regex(/^[a-f0-9]{48}$/) }),
   z.strictObject({ action: z.literal('logout') }),
 ]);
 
@@ -61,10 +64,18 @@ export async function POST(req: NextRequest) {
       const user = await readProfile(token, body);
       return user ? json({ user }) : json({ error: expired }, 401);
     }
-    if (await readProfile(token)) return json({ error: expired }, 409);
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local';
-    if (!await allowAttempt(ip, body.email)) {
+    const active = await readProfile(token);
+    if ('id' in body ? body.id !== active?.id : !!active) return json({ error: expired }, 409);
+    if (!await allowAttempt(ip, 'email' in body ? body.email : active!.email)) {
       return json({ error: 'Bạn đã thử nhiều lần. Vui lòng đợi một phút rồi thử lại.' }, 429);
+    }
+    if (body.action==='issue' || body.action==='change' || body.action==='reset') {
+      const result=await managePassword(body,token);
+      if(!result) return json({error:'Không xác minh được mật khẩu hoặc mã khôi phục.'},401);
+      const response=json(result);
+      if(body.action!=='issue') response.cookies.set(cookie,'',{...options,maxAge:0});
+      return response;
     }
     const result = await authenticate(body.email, body.password, body.action === 'register' ? body.name : undefined);
     if (!result) {

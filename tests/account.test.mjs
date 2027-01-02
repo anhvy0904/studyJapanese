@@ -239,3 +239,26 @@ test('progress API binds current and historical snapshots to session and owner, 
   await call('?history=-1',null,400);
   await call('?history=1234',null,404);
 });
+
+test('verified code rotation, one concurrent reset, password change and revocation preserve the learner',async()=>{
+  const {request,accounts,db}=setup();
+  const {cookie,data:{user:{id}}}=await request(register);
+  const issue={action:'issue',id,current:login.password};
+  await accounts.progressSnapshot(id,{revision:0,payload:'{"kept":true}'});
+  assert.equal((await request({...issue,current:'wrong-current'},cookie)).status,401);
+  const first=(await request(issue,cookie)).data.code;
+  const code=(await request(issue,cookie)).data.code;
+  assert.notEqual(first,code);
+  assert.doesNotMatch(JSON.stringify((await db.execute('SELECT * FROM recovery_codes')).rows),new RegExp(code));
+  const reset={action:'reset',email:login.email,code,password:require('node:crypto').randomUUID()};
+  assert.equal((await request({...reset,code:first})).status,401);
+  assert.deepEqual((await Promise.all([request(reset),request(reset)])).map(x=>x.status).sort(),[200,401]);
+  assert.equal((await request(undefined,cookie)).data.user,null);
+  await db.execute('DELETE FROM account_limits');
+  assert.equal((await request(login)).status,401);
+  const next=await request({...login,password:reset.password});
+  assert.equal(next.data.user.id,id);
+  assert.equal((await request({action:'change',id,current:reset.password,password:login.password},next.cookie)).status,200);
+  assert.equal((await request(undefined,next.cookie)).data.user,null);
+  assert.equal((await accounts.progressSnapshot(id)).backup.kept,true);
+});

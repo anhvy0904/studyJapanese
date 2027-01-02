@@ -71,3 +71,15 @@ export function restoreProgress(input:unknown, before:ProgressBackup) {
     throw Error('Không đủ bộ nhớ. Đã giữ lại dữ liệu cũ.');
   }
 }
+
+export function guestSnapshot() {
+  const entries:Record<string,string>={};
+  for(let i=0;i<localStorage.length;i++) {
+    const key=localStorage.key(i);
+    if(key && isProgressKey(key)) {
+      const raw=localStorage.getItem(key);
+      if(raw!==null)entries[key]=raw;
+    }
+  }
+  return validateBackup({owner:null,version:2,exportedAt:new Date().toISOString(),entries},null);
+}
